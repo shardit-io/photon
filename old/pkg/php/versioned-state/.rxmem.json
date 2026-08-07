@@ -1,0 +1,7 @@
+{
+	"project_slug": "versioned-state",
+	"name": "init/versioned-state",
+	"entry_type": "package",
+	"scope": "package:init/versioned-state",
+	"package_name": "init/versioned-state"
+}

@@ -1,0 +1,8 @@
+# graphify scan excludes for the shared package workspace.
+# node_modules/dist are auto-skipped by graphify; listed here explicitly plus
+# Composer vendor/ (each php/* package vendors its own deps) so nothing leaks.
+node_modules/
+.pnpm-store/
+vendor/
+*.min.js
+*.map

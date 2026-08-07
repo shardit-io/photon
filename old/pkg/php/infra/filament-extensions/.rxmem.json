@@ -1,0 +1,7 @@
+{
+	"project_slug": "filament-extensions",
+	"name": "init/filament-extensions",
+	"entry_type": "package",
+	"scope": "package:init/filament-extensions",
+	"package_name": "init/filament-extensions"
+}

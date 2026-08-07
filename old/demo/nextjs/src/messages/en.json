@@ -1,0 +1,245 @@
+{
+	"photon": {
+		"brand": "Photon",
+		"localeSwitcher": {
+			"label": "Language"
+		},
+		"palette": {
+			"title": "Palette",
+			"searchPlaceholder": "Find blocks, categories, modules",
+			"categories": {
+				"content": "Content",
+				"conversion": "Conversion",
+				"evidence": "Evidence",
+				"hero": "Hero",
+				"layout": "Layout",
+				"media": "Media",
+				"publication": "Publication",
+				"siteFrame": "Site Frame",
+				"system": "System"
+			}
+		},
+		"fieldGroups": {
+			"content": "Content",
+			"style": "Style",
+			"layout": "Layout",
+			"data": "Data",
+			"misc": "Other"
+		},
+		"pageBrowser": {
+			"title": "Page Browser",
+			"description": "Switch between profile pages, publications and template sources without leaving the website surface.",
+			"newPage": "New Page",
+			"listLabel": "Photon page browser",
+			"unmappedRoute": "Unmapped route",
+			"groups": {
+				"pages": "Pages",
+				"publications": "Publications",
+				"templates": "Template Sources"
+			}
+		},
+		"search": {
+			"hint": "Type at least 2 characters to search across static pages and publications.",
+			"loading": "Searching the live site surface…",
+			"matches": "{count} matches across the live site.",
+			"open": "Search the website"
+		},
+		"toolbar": {
+			"revertDraft": "Revert local draft",
+			"collapseAll": "Collapse all blocks",
+			"expandAll": "Expand all blocks"
+		},
+		"editor": {
+			"contentLocale": {
+				"label": "Content"
+			},
+			"interfaceLocale": {
+				"label": "Interface"
+			}
+		},
+		"studio": {
+			"inspector": {
+				"title": "Inspector",
+				"blockTab": "Block",
+				"pageTab": "Page",
+				"templateTab": "Template Source"
+			}
+		},
+		"system": {
+			"module": {
+				"label": "Photon System"
+			},
+			"splitLayout": {
+				"label": "Split Layout",
+				"description": "Nested horizontal layout container with independent sticky columns and stackable child blocks."
+			},
+			"design": {
+				"panel": {
+					"label": "Design",
+					"description": "Shared typography, color and spacing tokens applied to the live site surface."
+				},
+				"bodyFontFamily": {
+					"label": "Body font family",
+					"description": "Any valid CSS font-family stack."
+				},
+				"headingFontFamily": {
+					"label": "Heading font family",
+					"description": "Used by system header/footer shells and any package that opts into the shared site tokens."
+				},
+				"backgroundColor": {
+					"label": "Page background"
+				},
+				"surfaceColor": {
+					"label": "Surface color"
+				},
+				"textColor": {
+					"label": "Text color"
+				},
+				"mutedTextColor": {
+					"label": "Muted text color"
+				},
+				"accentColor": {
+					"label": "Accent color"
+				},
+				"borderColor": {
+					"label": "Border color"
+				},
+				"siteMaxWidth": {
+					"label": "Site max width",
+					"description": "CSS width value used by the main content rail, for example 1280px or 92rem."
+				},
+				"pageGutter": {
+					"label": "Page gutter",
+					"description": "Horizontal spacing applied around the live page surface."
+				},
+				"sectionGap": {
+					"label": "Section gap",
+					"description": "Vertical spacing between top-level blocks in the page region."
+				},
+				"radius": {
+					"label": "Radius",
+					"description": "Shared radius token consumed by the system shells."
+				},
+				"headerOffset": {
+					"label": "Header offset",
+					"description": "Extra top offset applied to sticky site headers on top of the builder dock."
+				},
+				"appearance": {
+					"light": "Light",
+					"dark": "Dark"
+				},
+				"currentSetup": {
+					"presetLabel": "Profile preset source",
+					"colorSchemeLabel": "Active color scheme",
+					"customValue": "Custom mix",
+					"customDescription": "Manual token edits are active. Pick any preset source below to reset the profile design language before branching or merging further changes.",
+					"customColorsDescription": "Color tokens have been adjusted manually. Apply any scheme below to restore a complete palette."
+				},
+				"presets": {
+					"intro": "Use design presets as reusable profile policy and preset sources, swap color schemes independently, then fine-tune individual tokens below.",
+					"sectionTitle": "Design presets",
+					"sectionDescription": "Each preset source applies typography, spacing, radius and default component variants for the current profile without replacing the selected template source.",
+					"applyButton": "Apply preset",
+					"defaultBadge": "Starter profile",
+					"appliedBadge": "Applied",
+					"customizedBadge": "Customized"
+				},
+				"colorSchemes": {
+					"sectionTitle": "Color schemes",
+					"sectionDescription": "Swap the site palette without changing the active structural preset.",
+					"applyButton": "Apply colors",
+					"appliedBadge": "Applied",
+					"customizedBadge": "Customized"
+				},
+				"manual": {
+					"sectionTitle": "Manual tokens",
+					"sectionDescription": "Advanced overrides stay editable here after applying any preset or color scheme."
+				}
+			},
+			"siteHeader": {
+				"showLocaleSwitcher": {
+					"label": "Show locale switcher"
+				},
+				"block": {
+					"label": "Site Header Shell",
+					"description": "Shared live-site header with utility links, search, contact actions and an admin sign-in entrypoint."
+				}
+			},
+			"siteFooter": {
+				"block": {
+					"label": "Site Footer Shell",
+					"description": "Shared footer with editorial brand copy, subscription card, navigation columns and legal row."
+				}
+			}
+		}
+	},
+	"settingsPhoton": {
+		"module": {
+			"label": "Settings Photon"
+		},
+		"locales": {
+			"panel": {
+				"label": "Locales",
+				"description": "Global locale registry for the photon and frontend runtime."
+			},
+			"code": {
+				"label": "Code"
+			},
+			"label": {
+				"label": "Label"
+			},
+			"status": {
+				"label": "Status",
+				"active": {
+					"label": "Active"
+				},
+				"draft": {
+					"label": "Draft"
+				},
+				"inactive": {
+					"label": "Inactive"
+				}
+			},
+			"sortOrder": {
+				"label": "Sort order"
+			},
+			"default": {
+				"label": "Default"
+			},
+			"makeDefault": {
+				"label": "Make default"
+			},
+			"remove": {
+				"label": "Remove"
+			},
+			"description": "Active locales are public. Draft locales are editable but hidden from the frontend. Inactive locales stay parked until they are re-enabled.",
+			"publicCount": "{count} public",
+			"editableCount": "{count} editable",
+			"totalCount": "{count} total",
+			"add": {
+				"label": "Add locale"
+			}
+		}
+	},
+	"publicationPhoton": {
+		"module": {
+			"label": "Publication Photon"
+		},
+		"articleShell": {
+			"label": "Publication Article Shell",
+			"description": "Single publication page where builder structure stays shared and content binds to the current record."
+		},
+		"archiveFeed": {
+			"label": "Publication Archive Feed",
+			"description": "Archive intro plus live publication cards for the current entity route."
+		}
+	},
+	"seoPhoton": {
+		"module": {
+			"label": "SEO Photon"
+		},
+		"panel": {
+			"label": "SEO"
+		}
+	}
+}

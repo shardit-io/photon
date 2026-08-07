@@ -1,0 +1,19 @@
+groups:
+  - name: photon-rebuild-lag
+    rules:
+      - alert: RebuildLagGrowing
+        expr: delta(photon_projection_lag{phase="catch_up"}[10m]) > 0
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: Photon rebuild lag is growing
+          description: Catch-up lag increased for ten minutes; replay throughput is below the live write rate.
+      - alert: RebuildLagStale
+        expr: time() - photon_rebuild_lag_sample_timestamp_seconds > 300
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: Photon rebuild lag sample is stale
+          description: No fresh lag sample has been recorded within the configured rebuild lag TTL.

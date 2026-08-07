@@ -1,0 +1,16 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{ base_namespace }}\Filament\Pages;
+
+use Filament\Resources\Pages\CreateRecord;
+use Init\Photon\Filament\Concerns\DispatchesEventSourcedMutations;
+use {{ base_namespace }}\Filament\{{ aggregate }}Resource;
+
+final class Create{{ aggregate }} extends CreateRecord
+{
+    use DispatchesEventSourcedMutations;
+
+    protected static string $resource = {{ aggregate }}Resource::class;
+}

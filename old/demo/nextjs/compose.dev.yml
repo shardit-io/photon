@@ -1,0 +1,38 @@
+name: ${DOCKER_NAME:-photon-nextjs-dev}
+services:
+  next:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+      args:
+        UID: "${UID:-1000}"
+        GID: "${GID:-1000}"
+    env_file:
+      - .env
+    working_dir: /workspace/nextjs
+    volumes:
+      - ..:/workspace
+      - ${PKG_DIR:-/home/user/ws/apps/photon/pkg}:/home/user/ws/apps/photon/pkg
+      - pnpm_store:/pnpm-store
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: no
+    ports:
+      - "${EXTERNAL_NEXTJS_PORT:-3100}:3000"
+    command: >
+      sh -c "if [ ! -d 'node_modules' ]; then
+               corepack enable pnpm && pnpm config set store-dir /pnpm-store && pnpm i;
+             fi;
+             trap 'exit 0' TERM INT; sleep infinity & wait"
+    networks:
+      - next
+      - default
+
+networks:
+  next:
+
+
+volumes:
+  pnpm_store:
+    external: true
+    name: universal_pnpm_store

@@ -1,0 +1,7 @@
+{
+	"project_slug": "review",
+	"name": "init/review",
+	"entry_type": "package",
+	"scope": "package:init/review",
+	"package_name": "init/review"
+}

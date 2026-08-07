@@ -1,0 +1,268 @@
+Reusing configuration cache.
+> Task :platform-security:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :platform-cache:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :bootstrap:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :platform-temporal:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :platform-observability:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :photon-core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :platform-tenancy:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :platform-eventsourcing:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :platform-eventsourcing:processResources UP-TO-DATE
+> Task :photon-core:processResources UP-TO-DATE
+> Task :platform-cache:processResources UP-TO-DATE
+> Task :platform-tenancy:processResources UP-TO-DATE
+> Task :platform-temporal:processResources UP-TO-DATE
+> Task :platform-observability:processResources UP-TO-DATE
+> Task :platform-persistence:processResources UP-TO-DATE
+> Task :platform-security:processResources UP-TO-DATE
+> Task :platform-web:processResources UP-TO-DATE
+> Task :platform-persistence:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :modules:localization:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :modules:media:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :modules:publishing:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :modules:content:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :platform-web:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :modules:localization:processResources UP-TO-DATE
+> Task :platform-storage:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :modules:publishing:processResources UP-TO-DATE
+> Task :modules:content:processResources UP-TO-DATE
+> Task :modules:public-delivery:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :modules:site:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :bootstrap:processResources UP-TO-DATE
+> Task :platform-samplekit:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :modules:site:processResources UP-TO-DATE
+> Task :platform-samplekit:processResources UP-TO-DATE
+> Task :modules:base-kit:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :modules:auth-identity:processResources UP-TO-DATE
+> Task :modules:seo:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :modules:base-kit:processResources UP-TO-DATE
+> Task :modules:seo:processResources UP-TO-DATE
+> Task :platform-storage:processResources UP-TO-DATE
+> Task :modules:auth-identity:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :platform-eventsourcing:compileKotlin UP-TO-DATE
+> Task :modules:media:processResources UP-TO-DATE
+> Task :platform-persistence:compileKotlin UP-TO-DATE
+> Task :photon-core:compileKotlin UP-TO-DATE
+> Task :platform-eventsourcing:compileJava UP-TO-DATE
+> Task :platform-cache:compileKotlin UP-TO-DATE
+> Task :platform-security:compileKotlin UP-TO-DATE
+> Task :platform-persistence:compileJava NO-SOURCE
+> Task :platform-observability:compileKotlin UP-TO-DATE
+> Task :platform-eventsourcing:classes UP-TO-DATE
+> Task :platform-persistence:classes UP-TO-DATE
+> Task :photon-core:compileJava UP-TO-DATE
+> Task :photon-core:classes UP-TO-DATE
+> Task :platform-cache:compileJava NO-SOURCE
+> Task :platform-cache:classes UP-TO-DATE
+> Task :platform-security:compileJava NO-SOURCE
+> Task :platform-observability:compileJava NO-SOURCE
+> Task :platform-observability:classes UP-TO-DATE
+> Task :modules:public-delivery:processResources UP-TO-DATE
+> Task :platform-eventsourcing:jar UP-TO-DATE
+> Task :platform-persistence:jar UP-TO-DATE
+> Task :platform-storage:compileKotlin UP-TO-DATE
+> Task :platform-security:classes UP-TO-DATE
+> Task :photon-core:jar UP-TO-DATE
+> Task :platform-cache:jar UP-TO-DATE
+> Task :platform-security:jar UP-TO-DATE
+> Task :platform-observability:jar UP-TO-DATE
+> Task :platform-storage:compileJava NO-SOURCE
+> Task :platform-storage:classes UP-TO-DATE
+> Task :platform-storage:jar UP-TO-DATE
+> Task :platform-samplekit:compileKotlin UP-TO-DATE
+> Task :platform-web:compileKotlin UP-TO-DATE
+> Task :platform-tenancy:compileKotlin UP-TO-DATE
+> Task :platform-samplekit:compileJava NO-SOURCE
+> Task :platform-samplekit:classes UP-TO-DATE
+> Task :platform-web:compileJava NO-SOURCE
+> Task :platform-web:classes UP-TO-DATE
+> Task :platform-samplekit:jar UP-TO-DATE
+> Task :platform-web:jar UP-TO-DATE
+> Task :platform-tenancy:compileJava UP-TO-DATE
+> Task :platform-tenancy:classes UP-TO-DATE
+> Task :platform-tenancy:jar UP-TO-DATE
+> Task :modules:base-kit:compileKotlin UP-TO-DATE
+> Task :modules:public-delivery:compileKotlin UP-TO-DATE
+> Task :modules:localization:compileKotlin UP-TO-DATE
+> Task :platform-temporal:compileKotlin UP-TO-DATE
+> Task :platform-temporal:compileJava NO-SOURCE
+> Task :platform-temporal:classes UP-TO-DATE
+> Task :modules:public-delivery:compileJava UP-TO-DATE
+> Task :modules:auth-identity:compileKotlin UP-TO-DATE
+> Task :platform-temporal:jar UP-TO-DATE
+> Task :modules:public-delivery:classes UP-TO-DATE
+> Task :modules:localization:compileJava UP-TO-DATE
+> Task :modules:base-kit:compileJava UP-TO-DATE
+> Task :modules:localization:classes UP-TO-DATE
+> Task :modules:base-kit:classes UP-TO-DATE
+> Task :modules:localization:jar UP-TO-DATE
+> Task :modules:base-kit:jar UP-TO-DATE
+> Task :modules:public-delivery:jar UP-TO-DATE
+> Task :modules:auth-identity:compileJava UP-TO-DATE
+> Task :modules:auth-identity:classes UP-TO-DATE
+> Task :modules:auth-identity:jar UP-TO-DATE
+> Task :modules:media:compileKotlin UP-TO-DATE
+> Task :modules:publishing:compileKotlin UP-TO-DATE
+> Task :modules:media:compileJava UP-TO-DATE
+> Task :modules:publishing:compileJava UP-TO-DATE
+> Task :modules:media:classes UP-TO-DATE
+> Task :modules:publishing:classes UP-TO-DATE
+> Task :modules:publishing:jar UP-TO-DATE
+> Task :modules:media:jar UP-TO-DATE
+> Task :modules:content:compileKotlin UP-TO-DATE
+> Task :modules:seo:compileKotlin UP-TO-DATE
+> Task :modules:content:compileJava UP-TO-DATE
+> Task :modules:content:classes UP-TO-DATE
+> Task :modules:content:jar UP-TO-DATE
+> Task :modules:seo:compileJava UP-TO-DATE
+> Task :modules:seo:classes UP-TO-DATE
+> Task :modules:seo:jar UP-TO-DATE
+> Task :modules:site:compileKotlin UP-TO-DATE
+> Task :modules:site:compileJava UP-TO-DATE
+> Task :modules:site:classes UP-TO-DATE
+> Task :modules:site:jar UP-TO-DATE
+> Task :bootstrap:compileKotlin UP-TO-DATE
+> Task :bootstrap:compileJava NO-SOURCE
+> Task :bootstrap:classes UP-TO-DATE
+> Task :bootstrap:resolveMainClassName UP-TO-DATE
+
+> Task :bootstrap:bootRun
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.0)
+
+2026-08-07T18:56:21.127+05:00  INFO 1578096 --- [photon] [           main] com.photon.PhotonApplicationKt           : Starting PhotonApplicationKt using Java 21.0.12 with PID 1578096 (/home/user/ws/apps/photon/new/kotlin/bootstrap/build/classes/kotlin/main started by user in /home/user/ws/apps/photon/new/kotlin/bootstrap)
+2026-08-07T18:56:21.128+05:00 DEBUG 1578096 --- [photon] [           main] com.photon.PhotonApplicationKt           : Running with Spring Boot v4.1.0, Spring v7.0.8
+2026-08-07T18:56:21.128+05:00  INFO 1578096 --- [photon] [           main] com.photon.PhotonApplicationKt           : The following 1 profile is active: "dev"
+2026-08-07T18:56:21.915+05:00  INFO 1578096 --- [photon] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-08-07T18:56:21.917+05:00  INFO 1578096 --- [photon] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-08-07T18:56:22.011+05:00  INFO 1578096 --- [photon] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 86 ms. Found 0 Redis repository interfaces.
+2026-08-07T18:56:22.366+05:00  INFO 1578096 --- [photon] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-08-07T18:56:22.374+05:00  INFO 1578096 --- [photon] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-08-07T18:56:22.374+05:00  INFO 1578096 --- [photon] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.22]
+2026-08-07T18:56:22.401+05:00  INFO 1578096 --- [photon] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1253 ms
+2026-08-07T18:56:22.491+05:00  WARN 1578096 --- [photon] [           main] c.p.tenancy.TenancyAutoConfiguration     : photon.tenancy.enabled=true but no ControlPlane/TenantRegistry bean is defined — using an EMPTY in-memory control-plane (no tenants). Provide a control-plane-backed ControlPlane (§17.5) before serving traffic.
+2026-08-07T18:56:22.515+05:00 DEBUG 1578096 --- [photon] [           main] c.p.t.internal.TenantContextFilter       : Filter 'tenantContextFilter' configured for use
+2026-08-07T18:56:22.561+05:00  INFO 1578096 --- [photon] [         task-1] com.tngtech.archunit.core.PluginLoader   : Detected Java version 21.0.12
+2026-08-07T18:56:28.015+05:00  INFO 1578096 --- [photon] [           main] c.p.e.EventSourcingAutoConfiguration     : Scanning [com.photon] for @Aggregate -> found [Branch, Profile, DocumentBody, Document, Release]
+2026-08-07T18:56:28.054+05:00  INFO 1578096 --- [photon] [           main] c.p.e.registry.HandlerRegistry           : Event-sourcing HandlerRegistry: 5 aggregate(s), 27 command handler(s), 29 event type(s), 27 projection method(s)
+2026-08-07T18:56:28.234+05:00  INFO 1578096 --- [photon] [           main] c.p.storage.StorageAutoConfiguration     : Configuring S3 client for endpoint 'http://localhost:9000' (bucket 'photon').
+2026-08-07T18:56:28.785+05:00  WARN 1578096 --- [photon] [           main] c.p.identity.internal.OAuthStateCodec    : photon.auth.oauth.state-secret is not set — using an EPHEMERAL OAuth state key. A multi-node deployment MUST configure a shared secret or Google login will fail across nodes.
+2026-08-07T18:56:28.805+05:00  INFO 1578096 --- [photon] [           main] c.p.o.ObservabilityAutoConfiguration     : Sentry disabled (no photon.sentry.dsn configured).
+2026-08-07T18:56:29.194+05:00  INFO 1578096 --- [photon] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 15 endpoints beneath base path '/actuator'
+2026-08-07T18:56:29.289+05:00  INFO 1578096 --- [photon] [           main] o.s.m.s.b.SimpleBrokerMessageHandler     : Starting...
+2026-08-07T18:56:29.289+05:00  INFO 1578096 --- [photon] [           main] o.s.m.s.b.SimpleBrokerMessageHandler     : BrokerAvailabilityEvent[available=true, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@53c7c937]]
+2026-08-07T18:56:29.290+05:00  INFO 1578096 --- [photon] [           main] o.s.m.s.b.SimpleBrokerMessageHandler     : Started.
+2026-08-07T18:56:29.293+05:00  INFO 1578096 --- [photon] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-08-07T18:56:29.303+05:00  INFO 1578096 --- [photon] [           main] com.photon.PhotonApplicationKt           : Started PhotonApplicationKt in 8.568 seconds (process running for 8.726)
+2026-08-07T18:56:29.337+05:00  INFO 1578096 --- [photon] [           main] com.photon.PhotonTenantSeeder            : Seeding tenant 'photon' (domain 'photon.ln') through the real write path…
+2026-08-07T18:56:29.338+05:00  INFO 1578096 --- [photon] [           main] c.p.t.c.LoggingControlAuditSink          : control-plane audit: tenant='photon' action=RESERVE 
+2026-08-07T18:56:29.338+05:00  INFO 1578096 --- [photon] [           main] c.p.t.c.LoggingControlAuditSink          : control-plane audit: tenant='photon' action=REGISTER null -> PROVISIONING 
+2026-08-07T18:56:29.338+05:00  INFO 1578096 --- [photon] [           main] c.p.t.p.DefaultTenantProvisioningSteps   : Reserved tenant 'photon' (PROVISIONING, db='photon', cluster='local').
+2026-08-07T18:56:29.424+05:00  INFO 1578096 --- [photon] [           main] c.p.t.p.TenantDatabaseProvisioner        : Tenant database 'photon' already exists on cluster 'local' — skipping create.
+2026-08-07T18:56:29.514+05:00  INFO 1578096 --- [photon] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:5434/photon (PostgreSQL 17.9)
+2026-08-07T18:56:29.548+05:00  INFO 1578096 --- [photon] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 4 migrations (execution time 00:00.013s)
+2026-08-07T18:56:29.566+05:00  INFO 1578096 --- [photon] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 4
+2026-08-07T18:56:29.567+05:00  INFO 1578096 --- [photon] [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2026-08-07T18:56:29.586+05:00  INFO 1578096 --- [photon] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:5434/photon (PostgreSQL 17.9)
+2026-08-07T18:56:29.596+05:00  INFO 1578096 --- [photon] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 7 migrations (execution time 00:00.004s)
+2026-08-07T18:56:29.611+05:00  INFO 1578096 --- [photon] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 2.5
+2026-08-07T18:56:29.611+05:00  INFO 1578096 --- [photon] [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2026-08-07T18:56:29.628+05:00  INFO 1578096 --- [photon] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:5434/photon (PostgreSQL 17.9)
+2026-08-07T18:56:29.638+05:00  INFO 1578096 --- [photon] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 7 migrations (execution time 00:00.004s)
+2026-08-07T18:56:29.652+05:00  INFO 1578096 --- [photon] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 7
+2026-08-07T18:56:29.653+05:00  INFO 1578096 --- [photon] [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2026-08-07T18:56:29.669+05:00  INFO 1578096 --- [photon] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:5434/photon (PostgreSQL 17.9)
+2026-08-07T18:56:29.678+05:00  INFO 1578096 --- [photon] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 4 migrations (execution time 00:00.003s)
+2026-08-07T18:56:29.693+05:00  INFO 1578096 --- [photon] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 4
+2026-08-07T18:56:29.693+05:00  INFO 1578096 --- [photon] [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2026-08-07T18:56:29.711+05:00  INFO 1578096 --- [photon] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:5434/photon (PostgreSQL 17.9)
+2026-08-07T18:56:29.720+05:00  INFO 1578096 --- [photon] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 3 migrations (execution time 00:00.003s)
+2026-08-07T18:56:29.734+05:00  INFO 1578096 --- [photon] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 3
+2026-08-07T18:56:29.734+05:00  INFO 1578096 --- [photon] [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2026-08-07T18:56:29.751+05:00  INFO 1578096 --- [photon] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:5434/photon (PostgreSQL 17.9)
+2026-08-07T18:56:29.759+05:00  INFO 1578096 --- [photon] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 4 migrations (execution time 00:00.003s)
+2026-08-07T18:56:29.774+05:00  INFO 1578096 --- [photon] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 4
+2026-08-07T18:56:29.774+05:00  INFO 1578096 --- [photon] [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2026-08-07T18:56:29.790+05:00  INFO 1578096 --- [photon] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:5434/photon (PostgreSQL 17.9)
+2026-08-07T18:56:29.798+05:00  INFO 1578096 --- [photon] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 3 migrations (execution time 00:00.003s)
+2026-08-07T18:56:29.814+05:00  INFO 1578096 --- [photon] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 3
+2026-08-07T18:56:29.814+05:00  INFO 1578096 --- [photon] [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2026-08-07T18:56:29.830+05:00  INFO 1578096 --- [photon] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:5434/photon (PostgreSQL 17.9)
+2026-08-07T18:56:29.837+05:00  INFO 1578096 --- [photon] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 2 migrations (execution time 00:00.002s)
+2026-08-07T18:56:29.853+05:00  INFO 1578096 --- [photon] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 2
+2026-08-07T18:56:29.853+05:00  INFO 1578096 --- [photon] [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2026-08-07T18:56:29.869+05:00  INFO 1578096 --- [photon] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:5434/photon (PostgreSQL 17.9)
+2026-08-07T18:56:29.877+05:00  INFO 1578096 --- [photon] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 4 migrations (execution time 00:00.003s)
+2026-08-07T18:56:29.891+05:00  INFO 1578096 --- [photon] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 4
+2026-08-07T18:56:29.892+05:00  INFO 1578096 --- [photon] [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2026-08-07T18:56:29.907+05:00  INFO 1578096 --- [photon] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:5434/photon (PostgreSQL 17.9)
+2026-08-07T18:56:29.917+05:00  INFO 1578096 --- [photon] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 7 migrations (execution time 00:00.004s)
+2026-08-07T18:56:29.931+05:00  INFO 1578096 --- [photon] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 7
+2026-08-07T18:56:29.932+05:00  INFO 1578096 --- [photon] [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2026-08-07T18:56:29.933+05:00  INFO 1578096 --- [photon] [           main] c.photon.tenancy.TenantFlywayMigrator    : Tenant 'photon' migrated: 0 migration(s) across 10 line(s); baseline -> , modules: flyway_history_content->, flyway_history_delivery->, flyway_history_localization->, flyway_history_publishing->, flyway_history_site->, flyway_history_basekit->, flyway_history_identity->, flyway_history_media->, flyway_history_seo->
+2026-08-07T18:56:29.934+05:00  INFO 1578096 --- [photon] [           main] c.p.t.c.LoggingControlAuditSink          : control-plane audit: tenant='photon' action=UPDATE_DATASOURCE 
+2026-08-07T18:56:29.934+05:00  INFO 1578096 --- [photon] [           main] c.p.t.c.LoggingControlAuditSink          : control-plane audit: tenant='photon' action=TRANSITION PROVISIONING -> ACTIVE 
+2026-08-07T18:56:29.934+05:00  INFO 1578096 --- [photon] [           main] c.p.t.DeferredTenantSubscriptionManager  : TenantSubscriptionManager (deferred): 'photon' marked active — no LISTEN loop opened (photon.tenancy.subscriptions.mode=off, §17.6).
+2026-08-07T18:56:29.934+05:00  INFO 1578096 --- [photon] [           main] c.p.t.p.DefaultTenantProvisioningSteps   : Activated tenant 'photon' (ACTIVE, datasource attached, owner ensured).
+2026-08-07T18:56:29.934+05:00  INFO 1578096 --- [photon] [           main] c.photon.tenancy.TenantBootstrapService  : Provisioned tenant 'photon' (db='photon', ACTIVE, datasource attached).
+2026-08-07T18:56:29.934+05:00  INFO 1578096 --- [photon] [           main] c.p.t.c.LoggingControlAuditSink          : control-plane audit: tenant='photon' action=BIND_DOMAIN photon.ln
+2026-08-07T18:56:29.934+05:00  INFO 1578096 --- [photon] [           main] c.photon.tenancy.TenantBootstrapService  : Bound host 'photon.ln' → tenant 'photon' in the control-plane (public perimeter edge).
+2026-08-07T18:56:29.934+05:00  INFO 1578096 --- [photon] [           main] c.p.t.c.LoggingControlAuditSink          : control-plane audit: tenant='photon' action=BIND_DOMAIN api.photon.ln
+2026-08-07T18:56:29.934+05:00  INFO 1578096 --- [photon] [           main] c.photon.tenancy.TenantBootstrapService  : Bound additional host 'api.photon.ln' → tenant 'photon' in the control-plane.
+2026-08-07T18:56:29.934+05:00  INFO 1578096 --- [photon] [           main] c.p.t.c.LoggingControlAuditSink          : control-plane audit: tenant='photon' action=BIND_DOMAIN studio.photon.ln
+2026-08-07T18:56:29.935+05:00  INFO 1578096 --- [photon] [           main] c.photon.tenancy.TenantBootstrapService  : Bound additional host 'studio.photon.ln' → tenant 'photon' in the control-plane.
+2026-08-07T18:56:29.935+05:00  INFO 1578096 --- [photon] [           main] c.p.t.c.LoggingControlAuditSink          : control-plane audit: tenant='photon' action=BIND_DOMAIN localhost
+2026-08-07T18:56:29.935+05:00  INFO 1578096 --- [photon] [           main] c.photon.tenancy.TenantBootstrapService  : Bound additional host 'localhost' → tenant 'photon' in the control-plane.
+2026-08-07T18:56:29.935+05:00  INFO 1578096 --- [photon] [           main] c.p.t.c.LoggingControlAuditSink          : control-plane audit: tenant='photon' action=BIND_DOMAIN 127.0.0.1
+2026-08-07T18:56:29.935+05:00  INFO 1578096 --- [photon] [           main] c.photon.tenancy.TenantBootstrapService  : Bound additional host '127.0.0.1' → tenant 'photon' in the control-plane.
+2026-08-07T18:56:29.964+05:00  INFO 1578096 --- [photon] [           main] org.jooq.Constants                       : 
+                                      
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@  @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@  @@  @@    @@@@@@@@@@
+@@@@@@@@@@  @@@@  @@  @@    @@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@    @@  @@  @@@@  @@@@@@@@@@
+@@@@@@@@@@    @@  @@  @@@@  @@@@@@@@@@
+@@@@@@@@@@        @@  @  @  @@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@  @@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@  Thank you for using jOOQ 3.21.5 (Build date: 2026-06-04T07:54:48Z)
+                                      
+2026-08-07T18:56:29.964+05:00  INFO 1578096 --- [photon] [           main] org.jooq.Constants                       : 
+
+jOOQ tip of the day: Views (and table valued functions) are the most underrated SQL feature! They work very well together with jOOQ and jOOQ's code generator! https://www.jooq.org/doc/latest/manual/code-generation/codegen-advanced/codegen-config-database/codegen-database-table-valued-functions/
+
+2026-08-07T18:56:29.986+05:00 DEBUG 1578096 --- [photon] [           main] c.p.tenancy.internal.TenantPoolCache     : Creating tenant pool for 'photon' (tier=SHARED, size=2)
+2026-08-07T18:56:29.990+05:00  INFO 1578096 --- [photon] [           main] com.zaxxer.hikari.HikariDataSource       : tenant-photon - Starting...
+2026-08-07T18:56:30.010+05:00  INFO 1578096 --- [photon] [           main] com.zaxxer.hikari.pool.HikariPool        : tenant-photon - Added connection org.postgresql.jdbc.PgConnection@2c0e0ab9
+2026-08-07T18:56:30.011+05:00  INFO 1578096 --- [photon] [           main] com.zaxxer.hikari.HikariDataSource       : tenant-photon - Start completed.
+2026-08-07T18:56:30.014+05:00  WARN 1578096 --- [photon] [           main] o.j.i.D.logVersionSupport                : Version mismatch         : Database version is older than what dialect SQLDialect.POSTGRES supports: 17.9. Consider https://www.jooq.org/download/support-matrix to see what jOOQ version and edition supports which RDBMS versions.
+2026-08-07T18:56:30.136+05:00  INFO 1578096 --- [photon] [omcat-handler-0] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-08-07T18:56:30.136+05:00  INFO 1578096 --- [photon] [omcat-handler-0] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-08-07T18:56:30.138+05:00  INFO 1578096 --- [photon] [omcat-handler-0] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-08-07T18:56:30.232+05:00  INFO 1578096 --- [photon] [           main] com.photon.PhotonTenantSeeder            : Content locale 'en' already configured — skipping locale seed (idempotent).
+2026-08-07T18:56:30.268+05:00  INFO 1578096 --- [photon] [           main] com.photon.PhotonTenantSeeder            : A site profile already exists — skipping profile creation (idempotent).
+2026-08-07T18:56:30.604+05:00  INFO 1578096 --- [photon] [           main] com.photon.PhotonTenantSeeder            : Stamped site design preset 'aurora-current' on the site-settings axis.
+2026-08-07T18:56:30.610+05:00  INFO 1578096 --- [photon] [           main] com.photon.PhotonTenantSeeder            : The home page ('home') already exists — skipping create (idempotent).
+2026-08-07T18:56:30.612+05:00  INFO 1578096 --- [photon] [           main] com.photon.PhotonTenantSeeder            : The standard page 'about' ('about') already exists — skipping create (idempotent).
+2026-08-07T18:56:30.613+05:00  INFO 1578096 --- [photon] [           main] com.photon.PhotonTenantSeeder            : The standard page 'services' ('services') already exists — skipping create (idempotent).
+2026-08-07T18:56:30.614+05:00  INFO 1578096 --- [photon] [           main] com.photon.PhotonTenantSeeder            : The standard page 'contacts' ('contacts') already exists — skipping create (idempotent).
+2026-08-07T18:56:30.617+05:00  INFO 1578096 --- [photon] [           main] com.photon.PhotonTenantSeeder            : The frame region 'header' ('site-header') already exists — skipping create (idempotent).
+2026-08-07T18:56:30.618+05:00  INFO 1578096 --- [photon] [           main] com.photon.PhotonTenantSeeder            : The frame region 'footer' ('site-footer') already exists — skipping create (idempotent).
+2026-08-07T18:56:30.620+05:00  INFO 1578096 --- [photon] [           main] com.photon.PhotonTenantSeeder            : Site 'default' already serves a compiled release — skipping publish (idempotent).
+2026-08-07T18:56:30.620+05:00  INFO 1578096 --- [photon] [           main] com.photon.PhotonTenantSeeder            : Seed complete — an anonymous resolve for Host 'photon.ln' now serves route '/'.
+2026-08-07T18:57:29.255+05:00  INFO 1578096 --- [photon] [MessageBroker-1] o.s.w.s.c.WebSocketMessageBrokerStats    : WebSocketSession[0 current WS(0)-HttpStream(0)-HttpPoll(0), 0 total, 0 closed abnormally (0 connect failure, 0 send limit, 0 transport error)], stompSubProtocol[processed CONNECT(0)-CONNECTED(0)-DISCONNECT(0)], stompBrokerRelay[null], inboundChannel[thread-per-task], outboundChannel[thread-per-task], sockJsScheduler[pool size = 3, active threads = 1, queued tasks = 2, completed tasks = 0]

@@ -1,0 +1,7 @@
+{
+	"project_slug": "photon-nextjs",
+	"name": "@init/photon-nextjs",
+	"entry_type": "package",
+	"scope": "package:@init/photon-nextjs",
+	"package_name": "@init/photon-nextjs"
+}

@@ -1,0 +1,23 @@
+{
+    "agents": [
+        "codex",
+        "copilot"
+    ],
+    "guidelines": true,
+    "herd_mcp": false,
+    "mcp": true,
+    "packages": [
+        "spatie/laravel-medialibrary",
+        "filament/filament"
+    ],
+    "sail": false,
+    "skills": [
+        "laravel-best-practices",
+        "configuring-horizon",
+        "socialite-development",
+        "volt-development",
+        "pest-testing",
+        "tailwindcss-development",
+        "medialibrary-development"
+    ]
+}

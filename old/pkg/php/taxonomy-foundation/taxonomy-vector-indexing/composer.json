@@ -1,0 +1,67 @@
+{
+	"name": "init/taxonomy-vector-indexing",
+	"description": "Taxonomy term vector index definitions and semantic search for init/taxonomy",
+	"type": "library",
+	"license": "MIT",
+	"authors": [
+		{
+			"name": "Init",
+			"email": "dev@init.com"
+		}
+	],
+	"repositories": [
+		{
+			"type": "composer",
+			"url": "https://satis.init.red"
+		}
+	],
+	"require": {
+		"php": "^8.4",
+		"laravel/framework": "^12.0",
+		"init/taxonomy": "^2.0",
+		"init/vector-indexing": "^1.0",
+		"init/core-database": "^1.0",
+		"init/core-filament": "^1.0",
+		"init/qdrant": "^1.0",
+		"spatie/laravel-package-tools": "^1.16"
+	},
+	"autoload": {
+		"psr-4": {
+			"Init\\TaxonomyVectorIndexing\\": "src/"
+		}
+	},
+	"autoload-dev": {
+		"psr-4": {
+			"Tests\\": "tests/"
+		}
+	},
+	"require-dev": {
+		"orchestra/testbench": "^10.0",
+		"pestphp/pest": "^4.2",
+		"pestphp/pest-plugin-laravel": "^4.0"
+	},
+	"extra": {
+		"laravel": {
+			"providers": ["Init\\TaxonomyVectorIndexing\\RootServiceProvider"]
+		},
+		"merge-plugin": {
+			"include": ["composer.local.json"],
+			"recurse": true,
+			"replace": true,
+			"ignore-duplicates": false,
+			"merge-dev": true,
+			"merge-extra": false,
+			"merge-extra-deep": false,
+			"merge-scripts": false
+		}
+	},
+	"minimum-stability": "stable",
+	"prefer-stable": true,
+	"config": {
+		"allow-plugins": {
+			"pestphp/pest-plugin": true,
+			"php-http/discovery": true,
+			"tbachert/spi": true
+		}
+	}
+}

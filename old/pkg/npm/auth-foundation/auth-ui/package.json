@@ -1,0 +1,33 @@
+{
+	"name": "@init/auth-ui",
+	"version": "0.1.0",
+	"description": "Reusable auth UI components for init auth runtime.",
+	"type": "module",
+	"main": "./src/index.tsx",
+	"module": "./src/index.tsx",
+	"types": "./src/index.tsx",
+	"exports": {
+		".": "./src/index.tsx"
+	},
+	"dependencies": {
+		"@hookform/resolvers": "^5.2.2",
+		"clsx": "^2.1.1",
+		"react-hook-form": "^7.68.0",
+		"zod": "^4.1.13"
+	},
+	"peerDependencies": {
+		"@init/auth": "^0.1.0",
+		"@init/ui": "^0.1.0",
+		"react": "^19.0.0",
+		"react-dom": "^19.0.0"
+	},
+	"devDependencies": {
+		"@init/auth": "file:../auth",
+		"@init/ui": "file:../../ui-foundation/ui",
+		"@types/node": "^20.19.39",
+		"@types/react": "^19.2.14",
+		"@types/react-dom": "^19.2.3",
+		"next": "16.0.8",
+		"typescript": "^5.9.3"
+	}
+}

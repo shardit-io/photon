@@ -1,0 +1,7 @@
+{
+	"project_slug": "settings",
+	"name": "init/settings",
+	"entry_type": "package",
+	"scope": "package:init/settings",
+	"package_name": "init/settings"
+}

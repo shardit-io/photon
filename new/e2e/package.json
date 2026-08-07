@@ -1,0 +1,13 @@
+{
+  "name": "@photon/e2e",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Photon v2 runtime + browser E2E harnesses (driven by run.sh --check / --browser-check).",
+  "type": "module",
+  "scripts": {
+    "browser-check": "node browser-checklist.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.61.1"
+  }
+}

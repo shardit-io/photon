@@ -1,0 +1,40 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{ base_namespace }};
+
+use Illuminate\Database\Eloquent\Model;
+use Init\Photon\VersionedState\ReadOnlyProjection;
+
+final class {{ aggregate }}Projection extends Model
+{
+    use ReadOnlyProjection;
+
+    protected $table = '{{ table }}';
+
+    protected $guarded = [];
+
+    public $incrementing = false;
+
+    protected $keyType = 'string';
+
+    protected function casts(): array
+    {
+        return [
+            'payload' => 'array',
+            'draft_payload' => 'array',
+            'draft_stale_since' => 'immutable_datetime',
+        ];
+    }
+
+    public function getTitleAttribute(): string
+    {
+        return (string) ($this->payload['title'] ?? '');
+    }
+
+    public function getVersionAttribute(): int
+    {
+        return (int) ($this->attributes['current_aggregate_version'] ?? 0);
+    }
+}

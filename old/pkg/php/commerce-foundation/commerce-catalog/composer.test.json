@@ -1,0 +1,98 @@
+{
+    "name": "init/commerce-catalog",
+    "description": "Commerce catalog foundation package with product and service offers",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Init",
+            "email": "dev@init.com"
+        }
+    ],
+    "repositories": [
+        {
+            "type": "path",
+            "url": "/var/pkg/photon-foundation/photon",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "/var/pkg/settings-foundation/settings",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "/var/pkg/infra/spatie-medialibrary-temporary-uploads",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "composer",
+            "url": "https://satis.init.red"
+        }
+    ],
+    "require": {
+        "php": "^8.4",
+        "laravel/framework": "^12.0",
+        "spatie/laravel-package-tools": "^1.16",
+        "init/core-database": "^1",
+        "init/core-filament": "^1",
+        "init/core-feature-manager": "^1",
+        "init/core-support": "0.*",
+        "init/photon": "dev-main",
+        "init/spatie-medialibrary": "^1",
+        "spatie/laravel-sluggable": "^3.7",
+        "init/settings": "dev-main",
+        "init/spatie-medialibrary-temporary-uploads": "dev-main"
+    },
+    "autoload": {
+        "psr-4": {
+            "Init\\Commerce\\": "compat/",
+            "Init\\Commerce\\Catalog\\": "src/",
+            "Init\\Commerce\\Catalog\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Init\\Commerce\\Catalog\\RootServiceProvider"
+            ]
+        },
+        "merge-plugin": {
+            "include": [
+                "composer.local.json"
+            ],
+            "recurse": true,
+            "replace": true,
+            "ignore-duplicates": false,
+            "merge-dev": true,
+            "merge-extra": false,
+            "merge-extra-deep": false,
+            "merge-scripts": false
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "config": {
+        "allow-plugins": {
+            "php-http/discovery": true,
+            "tbachert/spi": true,
+            "pestphp/pest-plugin": true
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "require-dev": {
+        "orchestra/testbench": "^10.0",
+        "pestphp/pest": "^4.2",
+        "pestphp/pest-plugin-laravel": "^4.0"
+    }
+}

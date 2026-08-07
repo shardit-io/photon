@@ -1,0 +1,104 @@
+name: ${DEV_COMPOSE_NAME}
+
+services:
+  laravel:
+    restart: no
+    build:
+      context: .
+      dockerfile: ./Dockerfile.dev
+      args:
+        UID: "${UID:-1000}"
+        GID: "${GID:-1000}"
+    env_file:
+      - .env.example
+    environment:
+      - XDG_CONFIG_HOME=/home/laravel/.config
+    ports:
+      - "127.0.0.1:${APP_HOST_PORT:-8100}:8000"
+      - "127.0.0.1:${VITE_PORT:-5173}:${VITE_PORT:-5173}"
+    healthcheck:
+      disable: true
+    volumes:
+      - .:/var/www
+      - /home/user/ws/apps/photon/pkg/php:/var/pkg:ro
+      - ../../demo/laravel:/var/demo/laravel:ro
+      - .vscode-server:/home/laravel/.vscode-server
+      - ${COMPOSER_AUTH:-~/.config/composer/auth.json}:/home/laravel/.composer/auth.json:ro
+    networks:
+      - laravel
+      - default
+    depends_on:
+      postgres:
+        condition: service_healthy
+      postgres_test:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  redis:
+    image: redis:8.4-alpine
+    restart: no
+    command: redis-server --appendonly yes
+    networks:
+      - laravel
+    volumes:
+      - redis_data:/data
+
+  postgres:
+    image: postgis/postgis:16-3.5
+    restart: no
+    environment:
+      - POSTGRES_DB=${DB_DATABASE:-photon_e2e_db}
+      - POSTGRES_USER=${DB_USERNAME:-project_user}
+      - POSTGRES_PASSWORD=${DB_PASSWORD:-secret}
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${DB_USERNAME:-project_user} -d ${DB_DATABASE:-photon_e2e_db}",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - laravel
+
+  postgres_test:
+    image: postgis/postgis:16-3.5
+    restart: no
+    environment:
+      - POSTGRES_DB=${TEST_DB_DATABASE:-laravel_test_db}
+      - POSTGRES_USER=${TEST_DB_USERNAME:-project_user}
+      - POSTGRES_PASSWORD=${TEST_DB_PASSWORD:-secret}
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${TEST_DB_USERNAME:-project_user} -d ${TEST_DB_DATABASE:-laravel_test_db}",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - postgres_test_data:/var/lib/postgresql/data
+    networks:
+      - laravel
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    restart: no
+    ports:
+      - "127.0.0.1:${QDRANT_HOST_PORT:-6333}:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+networks:
+  laravel:
+
+volumes:
+  redis_data:
+  postgres_data:
+  postgres_test_data:
+  qdrant_data:

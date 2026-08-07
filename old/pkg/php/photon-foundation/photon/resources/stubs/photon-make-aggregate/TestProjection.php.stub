@@ -1,0 +1,44 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Feature\VersionedState\Generated\{{ aggregate }};
+
+use Init\Photon\Generated\{{ aggregate }}\{{ aggregate }}Projection;
+use Init\Photon\Generated\{{ aggregate }}\{{ aggregate }}Projector;
+use Init\Photon\Generated\{{ aggregate }}\Events\{{ aggregate }}Created;
+use Init\Photon\Generated\{{ aggregate }}\Events\{{ aggregate }}Updated;
+use Init\Photon\Sdk\AppendContext;
+use Init\Photon\Sdk\EventStore;
+use Init\Photon\Sdk\Testing\ProjectionTestCase;
+
+final class {{ aggregate }}ProjectionTest extends ProjectionTestCase
+{
+    public function test_it_projects_the_latest_payload(): void
+    {
+        $id = '{{ aggregate_type }}-projection-test';
+        $store = app(EventStore::class);
+
+        $store->append(
+            new {{ aggregate }}Created($id, ['title' => 'First {{ aggregate }}']),
+            '{{ aggregate_type }}',
+            $id,
+            0,
+            new AppendContext,
+        );
+        $store->append(
+            new {{ aggregate }}Updated($id, ['title' => 'Second {{ aggregate }}']),
+            '{{ aggregate_type }}',
+            $id,
+            1,
+            new AppendContext,
+        );
+
+        $this->project(app({{ aggregate }}Projector::class), $store->loadStream('{{ aggregate_type }}', $id));
+
+        $record = {{ aggregate }}Projection::query()->find($id);
+
+        $this->assertNotNull($record);
+        $this->assertSame('Second {{ aggregate }}', $record?->title);
+    }
+}

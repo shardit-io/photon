@@ -1,0 +1,54 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{ namespace }};
+
+use Illuminate\Support\Facades\DB;
+use Init\Photon\VersionedState\Migration\LegacyImportAppend;
+use Init\Photon\VersionedState\Migration\LegacyImportDefinition;
+use Init\Photon\VersionedState\Migration\LegacyImporter;
+use Init\Photon\VersionedState\Migration\LegacyImportSource;
+use Init\Photon\VersionedState\Migration\LegacyRecordIdentity;
+use LogicException;
+
+final class {{ command_class }} extends LegacyImporter
+{
+    protected $signature = '{{ command_signature }}
+        {--source=csv : Choose csv, eloquent, or sql as the legacy reader}
+        {--csv= : Optional CSV path override when --source=csv.}';
+
+    protected $description = 'Import legacy {{ plural_importer }} data into versioned-state events for {{ package_name }}.';
+
+    protected function definition(): LegacyImportDefinition
+    {
+        return LegacyImportDefinition::make('{{ operation_kind }}')
+            ->source(match ((string) $this->option('source')) {
+                'eloquent' => LegacyImportSource::eloquent(
+                    '{{ legacy_source }}',
+                    DB::query()->from('{{ legacy_table }}')->orderBy('id'),
+                ),
+                'sql' => LegacyImportSource::sql(
+                    '{{ legacy_source }}',
+                    sql: 'select * from {{ legacy_table }} order by id',
+                ),
+                default => LegacyImportSource::csv(
+                    '{{ legacy_source }}',
+                    path: (string) ($this->option('csv') ?: base_path('imports/{{ csv_filename }}')),
+                ),
+            })
+            ->batchSize(250);
+    }
+
+    protected function mapRow(array $row): LegacyImportAppend
+    {
+        $identity = new LegacyRecordIdentity(
+            '{{ legacy_source }}',
+            (string) ($row['id'] ?? ''),
+        );
+
+        throw new LogicException(
+            'Replace the scaffolded aggregate type, aggregate id, and legacy-import event before running this importer.',
+        );
+    }
+}

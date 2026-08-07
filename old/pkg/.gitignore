@@ -1,0 +1,24 @@
+# Vendored package workspace, tracked as part of the photon monorepo.
+# Only source + prebuilt dist/ are tracked; install/build artifacts are not.
+# These patterns mirror forbiddenInstallArtifactPattern in
+# tests/nextjs/contracts/support/package-api-artifacts.ts so the
+# "package git artifact hygiene" contract stays green.
+
+# npm / pnpm
+**/node_modules/
+.pnpm-store/
+**/.pnpm-store/
+**/.yarn/
+**/.turbo/
+**/.next/
+**/storybook-static/
+
+# php / composer
+**/vendor/
+
+# misc build/test artifacts
+**/coverage/
+**/.ignored/
+
+# NOTE: dist/ is intentionally NOT ignored — consumers load prebuilt dist/*.js
+# at runtime, and the "dist export tracking" contract asserts it is committed.

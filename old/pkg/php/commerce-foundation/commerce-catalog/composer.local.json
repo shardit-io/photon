@@ -1,0 +1,30 @@
+{
+	"repositories": [
+		{
+			"type": "path",
+			"url": "/var/pkg/photon-foundation/photon",
+			"options": {
+				"symlink": true
+			}
+		},
+		{
+			"type": "path",
+			"url": "/var/pkg/settings-foundation/settings",
+			"options": {
+				"symlink": true
+			}
+		},
+		{
+			"type": "path",
+			"url": "/var/pkg/infra/spatie-medialibrary-temporary-uploads",
+			"options": {
+				"symlink": true
+			}
+		}
+	],
+	"require": {
+		"init/photon": "dev-main",
+		"init/settings": "dev-main",
+		"init/spatie-medialibrary-temporary-uploads": "dev-main"
+	}
+}

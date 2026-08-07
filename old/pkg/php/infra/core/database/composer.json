@@ -1,0 +1,48 @@
+{
+	"name": "init/core-database",
+	"description": "Database utilities for Init Core",
+	"type": "library",
+	"license": "MIT",
+	"repositories": [
+		{
+			"type": "composer",
+			"url": "https://satis.shardit.io"
+		}
+	],
+	"autoload": {
+		"psr-4": {
+			"Init\\Core\\Database\\": "src/"
+		}
+	},
+	"autoload-dev": {
+		"psr-4": {
+			"Tests\\": "tests/"
+		}
+	},
+	"authors": [
+		{
+			"name": "Init Core Team",
+			"email": "dev@init.core"
+		}
+	],
+	"require": {
+		"php": "^8.2",
+		"illuminate/database": "^10.0|^11.0|^12.0",
+		"illuminate/support": "^10.0|^11.0|^12.0"
+	},
+	"extra": {
+		"laravel": {
+			"providers": ["Init\\Core\\Database\\RootServiceProvider"]
+		}
+	},
+	"require-dev": {
+		"pestphp/pest": "^4.2"
+	},
+	"config": {
+		"allow-plugins": {
+			"pestphp/pest-plugin": true
+		}
+	},
+	"minimum-stability": "stable",
+	"prefer-stable": true
+}

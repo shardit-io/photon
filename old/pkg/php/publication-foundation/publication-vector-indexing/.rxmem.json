@@ -1,0 +1,7 @@
+{
+	"project_slug": "publication-vector-indexing",
+	"name": "init/publication-vector-indexing",
+	"entry_type": "package",
+	"scope": "package:init/publication-vector-indexing",
+	"package_name": "init/publication-vector-indexing"
+}

@@ -1,0 +1,7 @@
+{
+	"project_slug": "view",
+	"name": "init/view",
+	"entry_type": "package",
+	"scope": "package:init/view",
+	"package_name": "init/view"
+}

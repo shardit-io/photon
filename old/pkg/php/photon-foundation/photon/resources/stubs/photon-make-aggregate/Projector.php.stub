@@ -1,0 +1,95 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{ base_namespace }};
+
+use Illuminate\Database\ConnectionInterface;
+use Init\Photon\VersionedState\EventStore;
+use Init\Photon\VersionedState\Projector;
+use {{ base_namespace }}\Events\{{ aggregate }}Corrected;
+use {{ base_namespace }}\Events\{{ aggregate }}Created;
+use {{ base_namespace }}\Events\{{ aggregate }}Deleted;
+use {{ base_namespace }}\Events\{{ aggregate }}Updated;
+
+final class {{ aggregate }}Projector extends Projector
+{
+    public function __construct(
+        private readonly ConnectionInterface $db,
+        private readonly EventStore $eventStore,
+    ) {}
+
+    protected function apply{{ aggregate }}Created({{ aggregate }}Created $event): void
+    {
+        $record = {{ aggregate }}Projection::query()->find($event->aggregateId) ?? new {{ aggregate }}Projection();
+
+        $record->forceFill([
+            'id' => $event->aggregateId,
+            'payload' => $event->payload,
+            'current_aggregate_version' => $this->aggregateVersionFor($event->eventId),
+            'draft_payload' => null,
+            'draft_aggregate_version' => null,
+            'draft_base_event_id' => null,
+            'draft_stale_since' => null,
+        ]);
+
+        $record->save();
+    }
+
+    protected function apply{{ aggregate }}Updated({{ aggregate }}Updated $event): void
+    {
+        $record = {{ aggregate }}Projection::query()->find($event->aggregateId) ?? new {{ aggregate }}Projection();
+
+        $record->forceFill([
+            'id' => $event->aggregateId,
+            'payload' => $event->payload,
+            'current_aggregate_version' => $this->aggregateVersionFor($event->eventId),
+        ]);
+
+        $record->save();
+    }
+
+    protected function apply{{ aggregate }}Corrected({{ aggregate }}Corrected $event): void
+    {
+        $aggregate = {{ aggregate }}Aggregate::reconstitute(
+            $this->eventStore->loadStream('{{ aggregate_type }}', $event->aggregateId),
+        );
+
+        if (! $aggregate->exists) {
+            {{ aggregate }}Projection::query()->whereKey($event->aggregateId)->delete();
+
+            return;
+        }
+
+        $record = {{ aggregate }}Projection::query()->find($event->aggregateId) ?? new {{ aggregate }}Projection();
+
+        $record->forceFill([
+            'id' => $event->aggregateId,
+            'payload' => $aggregate->payload,
+            'current_aggregate_version' => $aggregate->version(),
+            'draft_payload' => $record->draft_payload,
+            'draft_aggregate_version' => $record->draft_aggregate_version,
+            'draft_base_event_id' => $record->draft_base_event_id,
+            'draft_stale_since' => $record->draft_stale_since,
+        ]);
+
+        $record->save();
+    }
+
+    protected function apply{{ aggregate }}Deleted({{ aggregate }}Deleted $event): void
+    {
+        $record = {{ aggregate }}Projection::query()->find($event->aggregateId);
+
+        if ($record !== null) {
+            $record->delete();
+        }
+    }
+
+    private function aggregateVersionFor(string $eventId): int
+    {
+        return (int) $this->db
+            ->table(EventStore::TABLE)
+            ->where('event_id', $eventId)
+            ->value('aggregate_version');
+    }
+}

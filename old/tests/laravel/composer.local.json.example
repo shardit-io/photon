@@ -1,0 +1,318 @@
+{
+    "repositories": [
+        {
+            "type": "path",
+            "url": "/var/pkg/.skeleton",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "/var/pkg/auth",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "/var/pkg/comment",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "/var/pkg/commerce-foundation/commerce-cart",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "/var/pkg/commerce-foundation/commerce-catalog",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "/var/pkg/commerce-foundation/commerce-order",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "/var/pkg/commerce-foundation/commerce-stock",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "/var/pkg/commerce-foundation/commerce-photon",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "/var/pkg/infra/filament-extensions",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "/var/pkg/infra/qdrant",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "/var/pkg/infra/spatie-medialib",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "/var/pkg/infra/spatie-medialibrary-temporary-uploads",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "/var/pkg/infra/vector-indexing",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "/var/pkg/locations-foundation/locations",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "/var/pkg/locations-foundation/locations-vector-indexing",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "/var/pkg/parties-foundation/parties",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "/var/pkg/parties-foundation/parties-listing",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "/var/pkg/parties-foundation/parties-listing-review",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "/var/pkg/parties-foundation/parties-listing-seo",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "/var/pkg/parties-foundation/parties-location",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "/var/pkg/parties-foundation/parties-membership",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "/var/pkg/publication-foundation/publication",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "/var/pkg/publication-foundation/publication-ai",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "/var/pkg/publication-foundation/publication-review",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "/var/pkg/publication-foundation/publication-seo",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "/var/pkg/publication-foundation/publication-seo-photon",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "/var/pkg/publication-foundation/publication-vector-indexing",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "/var/pkg/publication-foundation/publication-photon",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "/var/pkg/reaction",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "/var/pkg/review",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "/var/pkg/seo",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "/var/pkg/seo-photon",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "/var/pkg/settings-foundation/settings",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "/var/pkg/settings-foundation/settings-photon",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "/var/pkg/taxonomy-foundation/taxonomy",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "/var/pkg/taxonomy-foundation/taxonomy-seo",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "/var/pkg/taxonomy-foundation/taxonomy-vector-indexing",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "/var/pkg/view",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "/var/pkg/photon-foundation/photon",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "/var/pkg/photon-foundation/photon-demo-kit",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "/var/pkg/visitor-session",
+            "options": {
+                "symlink": true
+            }
+        }
+    ],
+    "require": {
+        "init/auth": "dev-main as 1.0.0",
+        "init/comment": "dev-main as 1.0.0",
+        "init/commerce-cart": "dev-main as 1.0.0",
+        "init/commerce-catalog": "dev-main as 1.0.0",
+        "init/commerce-order": "dev-main as 1.0.0",
+        "init/commerce-stock": "dev-main as 1.0.0",
+        "init/commerce-photon": "dev-main as 1.0.0",
+        "init/filament-extensions": "dev-main as 1.0.0",
+        "init/parties": "dev-main as 1.0.0",
+        "init/publication": "dev-main as 2.0.0",
+        "init/publication-seo": "dev-main as 1.0.0",
+        "init/publication-seo-photon": "dev-main as 1.0.0",
+        "init/publication-photon": "dev-main as 1.0.0",
+        "init/reaction": "dev-main as 1.0.0",
+        "init/seo": "dev-main as 1.0.0",
+        "init/seo-photon": "dev-main as 1.0.0",
+        "init/settings": "dev-main as 1.0.0",
+        "init/settings-photon": "dev-main as 1.0.0",
+        "init/spatie-medialibrary": "dev-main as 1.0.0",
+        "init/spatie-medialibrary-temporary-uploads": "dev-main as 1.0.0",
+        "init/taxonomy": "dev-main as 2.0.0",
+        "init/view": "dev-main as 1.0.0",
+        "init/photon": "dev-main as 1.0.0",
+        "init/photon-demo-kit": "dev-main as 1.0.0",
+        "init/visitor-session": "dev-main as 1.0.0"
+    }
+}

@@ -1,0 +1,8 @@
+.git
+vendor
+node_modules
+storage
+
+composer.local.json
+bootstrap/cache/*.php
+!bootstrap/cache/.gitignore

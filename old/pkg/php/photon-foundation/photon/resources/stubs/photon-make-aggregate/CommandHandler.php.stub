@@ -1,0 +1,52 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{ base_namespace }};
+
+use Init\Photon\Contracts\PhotonMutationAccess;
+use Init\Photon\Sdk\Event;
+use Init\Photon\Sdk\EventMetadata;
+use Init\Photon\Sdk\EventStore;
+use {{ base_namespace }}\Events\{{ aggregate }}Created;
+use {{ base_namespace }}\Events\{{ aggregate }}Deleted;
+use {{ base_namespace }}\Events\{{ aggregate }}Updated;
+
+final class {{ aggregate }}CommandHandler
+{
+    public function __construct(
+        private readonly EventStore $eventStore,
+        private readonly PhotonMutationAccess $mutationAccess,
+    ) {}
+
+    public function handle({{ aggregate }}Command $command): void
+    {
+        $actor = $this->mutationAccess->authorize($command->aggregateType());
+
+        $event = match ($command->action) {
+            'create' => new {{ aggregate }}Created($command->aggregateId, $command->payload),
+            'update' => new {{ aggregate }}Updated($command->aggregateId, $command->payload),
+            'delete' => new {{ aggregate }}Deleted($command->aggregateId),
+            default => throw new \InvalidArgumentException(sprintf('Unsupported {{ aggregate }} action [%s].', $command->action)),
+        };
+
+        $this->eventStore->append(
+            $this->stampActor($event, $actor),
+            $command->aggregateType(),
+            $command->aggregateId,
+            $command->expectedAggregateVersion,
+        );
+    }
+
+    private function stampActor(Event $event, string $actor): Event
+    {
+        if ($event->metadata->actor === $actor) {
+            return $event;
+        }
+
+        return $event->withMetadata(EventMetadata::fromArray(array_merge(
+            $event->metadata->toArray(),
+            ['actor' => $actor],
+        )));
+    }
+}

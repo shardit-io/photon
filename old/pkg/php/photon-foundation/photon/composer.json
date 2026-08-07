@@ -1,0 +1,72 @@
+{
+    "name": "init/photon",
+    "version": "dev-main",
+    "description": "Foundation Laravel package for Photon manifest contracts and integration registries.",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Init",
+            "email": "dev@init.com"
+        }
+    ],
+    "repositories": [
+        {
+            "type": "composer",
+            "url": "https://satis.init.red"
+        },
+        {
+            "type": "path",
+            "url": "../../settings-foundation/settings",
+            "options": {
+                "symlink": true
+            }
+        }
+    ],
+    "require": {
+        "php": "^8.4",
+        "init/core-database": "^1.0",
+        "init/settings": "dev-main || ^1.0",
+        "init/spatie-medialibrary-temporary-uploads": "dev-main || ^1.0",
+        "laravel/framework": "^12.0",
+        "spatie/laravel-medialibrary": "^11.21",
+        "spatie/laravel-data": "^4.20",
+        "spatie/laravel-package-tools": "^1.16",
+        "filament/filament": "^5.0",
+        "init/core-filament": "^1.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Init\\Photon\\": "src/",
+            "Init\\Photon\\PhpStan\\": "phpstan/",
+            "Init\\Photon\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Init\\Photon\\RootServiceProvider",
+                "Init\\Photon\\Filament\\FilamentServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/",
+            "Init\\Photon\\VersionedState\\Testing\\Support\\": "tests/Support/VersionedState/"
+        }
+    },
+    "require-dev": {
+        "orchestra/testbench": "^10.0",
+        "phpstan/phpstan": "^2.1",
+        "pestphp/pest": "^4.2",
+        "pestphp/pest-plugin-laravel": "^4.0"
+    }
+}

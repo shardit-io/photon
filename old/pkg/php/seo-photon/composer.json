@@ -1,0 +1,57 @@
+{
+	"name": "init/seo-photon",
+	"version": "dev-main",
+	"description": "Photon page settings integration for init/seo",
+	"type": "library",
+	"license": "MIT",
+	"authors": [
+		{
+			"name": "Init",
+			"email": "dev@init.com"
+		}
+	],
+	"repositories": [
+		{
+			"type": "composer",
+			"url": "https://satis.init.red"
+		},
+		{
+			"type": "path",
+			"url": "../settings-foundation/settings",
+			"options": {
+				"symlink": true
+			}
+		}
+	],
+	"require": {
+		"php": "^8.4",
+		"init/settings": "^1.0",
+		"laravel/framework": "^12.0",
+		"init/seo": "^1.0",
+		"init/spatie-medialibrary-temporary-uploads": "^1.0",
+		"init/photon": "^1.0",
+		"spatie/laravel-package-tools": "^1.16"
+	},
+	"autoload": {
+		"psr-4": {
+			"Init\\SeoPhoton\\": "src/"
+		}
+	},
+	"extra": {
+		"laravel": {
+			"providers": ["Init\\SeoPhoton\\RootServiceProvider"]
+		},
+		"merge-plugin": {
+			"include": ["composer.local.json"],
+			"recurse": true,
+			"replace": true,
+			"ignore-duplicates": false,
+			"merge-dev": true,
+			"merge-extra": false,
+			"merge-extra-deep": false,
+			"merge-scripts": false
+		}
+	},
+	"minimum-stability": "stable",
+	"prefer-stable": true
+}

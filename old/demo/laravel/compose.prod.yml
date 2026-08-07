@@ -1,0 +1,120 @@
+name: ${PROD_COMPOSE_NAME}
+
+x-laravel-app: &laravel-app
+  build:
+    context: .
+    dockerfile: Dockerfile.prod
+    secrets:
+      - composer_auth
+  restart: always
+  env_file:
+    - .env
+  networks:
+    - default
+    - laravel
+  depends_on:
+    - redis
+    - postgres
+    - qdrant
+  volumes:
+    - laravel_storage:/var/www/storage
+
+services:
+  laravel:
+    <<: *laravel-app
+    restart: always
+    command: ["php", "artisan", "octane:frankenphp", "--host=0.0.0.0", "--port=8000", "--workers=auto", "--max-requests=1000"]
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8000/up" ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    ports:
+      - "${APP_EXTERNAL_PORT:-8000}:8000"
+    depends_on:
+      redis:
+        condition: service_started
+      postgres:
+        condition: service_started
+      qdrant:
+        condition: service_started
+
+  horizon:
+    <<: *laravel-app
+    command: ["php", "-d", "memory_limit=512M", "artisan", "horizon"]
+    depends_on:
+      redis:
+        condition: service_started
+      postgres:
+        condition: service_started
+      qdrant:
+        condition: service_started
+
+  scheduler:
+    <<: *laravel-app
+    user: root
+    command: ["/var/www/.docker/prod/scheduler-cron.sh"]
+    depends_on:
+      redis:
+        condition: service_started
+      postgres:
+        condition: service_started
+      qdrant:
+        condition: service_started
+
+  artisan:
+    <<: *laravel-app
+    profiles: ["manual"]
+    restart: "no"
+    entrypoint: ["php", "artisan"]
+    command: ["list"]
+    depends_on:
+      postgres:
+        condition: service_started
+      qdrant:
+        condition: service_started
+      redis:
+        condition: service_started
+
+  redis:
+    image: redis:8.4-alpine
+    restart: always
+    command: redis-server --appendonly yes
+    networks:
+      - laravel
+    volumes:
+      - redis_data:/data
+
+  postgres:
+    image: postgis/postgis:16-3.5
+    restart: no
+    environment:
+      - POSTGRES_DB=${DB_DATABASE:-app}
+      - POSTGRES_USER=${DB_USERNAME:-project_user}
+      - POSTGRES_PASSWORD=${DB_PASSWORD:-secret}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - laravel
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    restart: unless-stopped
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+networks:
+  laravel:
+
+
+secrets:
+  composer_auth:
+    file: ${COMPOSER_AUTH:-/var/www/config/composer/auth.json}
+
+volumes:
+  laravel_storage:
+  redis_data:
+  postgres_data:
+  qdrant_data:

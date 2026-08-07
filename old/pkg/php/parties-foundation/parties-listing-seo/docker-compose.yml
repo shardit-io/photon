@@ -1,0 +1,4 @@
+services:
+  parties-listing-review:
+    build:
+      context: .

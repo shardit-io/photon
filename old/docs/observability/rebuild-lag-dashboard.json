@@ -1,0 +1,26 @@
+{
+  "title": "Photon Rebuild Lag",
+  "description": "Projection rebuild lag, live-target state, and catch-up progress for blue-green schema evolution.",
+  "panels": [
+    {
+      "title": "Projection Lag",
+      "type": "timeseries",
+      "query": "max by (projection_type,rebuild_operation_id,phase) (photon_projection_lag)"
+    },
+    {
+      "title": "Latest Source Head",
+      "type": "table",
+      "query": "photon_rebuilds_source_head_append_order"
+    },
+    {
+      "title": "Latest Applied Head",
+      "type": "table",
+      "query": "photon_rebuilds_applied_append_order"
+    },
+    {
+      "title": "Live Target Selector",
+      "type": "table",
+      "query": "photon_rebuild_live_targets"
+    }
+  ]
+}

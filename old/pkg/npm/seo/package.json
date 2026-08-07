@@ -1,0 +1,34 @@
+{
+	"name": "@init/seo",
+	"version": "0.1.0",
+	"private": false,
+	"type": "module",
+	"files": [
+		"dist",
+		"src"
+	],
+	"main": "./dist/index.js",
+	"module": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js",
+			"default": "./dist/index.js"
+		}
+	},
+	"scripts": {
+		"build": "tsup src/index.ts --format esm --dts --clean",
+		"check:dist": "npm run build && git diff --exit-code -- dist",
+		"prepack": "npm run build"
+	},
+	"peerDependencies": {
+		"next": "^15.0.0 || ^16.0.0"
+	},
+	"devDependencies": {
+		"@types/node": "^20.19.39",
+		"next": "16.2.4",
+		"tsup": "^8.5.0",
+		"typescript": "^5.9.3"
+	}
+}

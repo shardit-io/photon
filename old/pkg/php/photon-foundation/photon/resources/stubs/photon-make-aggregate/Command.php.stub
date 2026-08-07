@@ -1,0 +1,54 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{ base_namespace }};
+
+use Init\Photon\Sdk\AggregateCommand;
+use Init\Photon\Sdk\Command;
+
+final class {{ aggregate }}Command extends Command implements AggregateCommand
+{
+    /**
+     * @param  array<string, mixed>  $payload
+     */
+    private function __construct(
+        public readonly string $aggregateId,
+        public readonly string $action,
+        public readonly array $payload = [],
+        ?int $expectedAggregateVersion = null,
+    ) {
+        parent::__construct($expectedAggregateVersion);
+    }
+
+    /**
+     * @param  array<string, mixed>  $payload
+     */
+    public static function create(string $aggregateId, array $payload): self
+    {
+        return new self($aggregateId, 'create', $payload, 0);
+    }
+
+    /**
+     * @param  array<string, mixed>  $payload
+     */
+    public static function update(string $aggregateId, array $payload, int $expectedAggregateVersion): self
+    {
+        return new self($aggregateId, 'update', $payload, $expectedAggregateVersion);
+    }
+
+    public static function delete(string $aggregateId, int $expectedAggregateVersion): self
+    {
+        return new self($aggregateId, 'delete', [], $expectedAggregateVersion);
+    }
+
+    public function aggregateType(): string
+    {
+        return '{{ aggregate_type }}';
+    }
+
+    public function aggregateId(): string
+    {
+        return $this->aggregateId;
+    }
+}

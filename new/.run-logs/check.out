@@ -1,0 +1,146 @@
+[1;36m[run][0m DNS: adding photon.ln studio.photon.ln api.photon.ln -> 127.0.0.1 to /etc/hosts (needs sudo).
+[1;33m[run][0m DNS: could not edit /etc/hosts automatically. Paste this block yourself (needs root):
+
+# >>> photon.ln dev (run.sh) >>>
+127.0.0.1 photon.ln
+127.0.0.1 studio.photon.ln
+127.0.0.1 api.photon.ln
+# <<< photon.ln dev (run.sh) <<<
+
+[1;36m[run][0m --fresh: docker compose down -v (wipes DB/redis/minio volumes).
+[1;33m[run][0m Host port 5432 is busy — using 5433 for Postgres (override with DB_PORT=…).
+[1;36m[run][0m Postgres host port: 5433
+[1;36m[run][0m Starting backing services: postgres redis minio keycloak (waiting for health)…
+ Network photon-dev_default Creating 
+ Network photon-dev_default Created 
+ Volume photon-dev_redis-data Creating 
+ Volume photon-dev_redis-data Created 
+ Volume photon-dev_minio-data Creating 
+ Volume photon-dev_minio-data Created 
+ Volume photon-dev_postgres-data Creating 
+ Volume photon-dev_postgres-data Created 
+ Container photon-dev-redis-1 Creating 
+ Container photon-dev-keycloak-1 Creating 
+ Container photon-dev-postgres-1 Creating 
+ Container photon-dev-minio-1 Creating 
+ Container photon-dev-postgres-1 Created 
+ Container photon-dev-keycloak-1 Created 
+ Container photon-dev-redis-1 Created 
+ Container photon-dev-minio-1 Created 
+ Container photon-dev-redis-1 Starting 
+ Container photon-dev-keycloak-1 Starting 
+ Container photon-dev-postgres-1 Starting 
+ Container photon-dev-minio-1 Starting 
+ Container photon-dev-redis-1 Started 
+ Container photon-dev-minio-1 Started 
+ Container photon-dev-keycloak-1 Started 
+ Container photon-dev-postgres-1 Started 
+ Container photon-dev-postgres-1 Waiting 
+ Container photon-dev-redis-1 Waiting 
+ Container photon-dev-minio-1 Waiting 
+ Container photon-dev-keycloak-1 Waiting 
+ Container photon-dev-redis-1 Healthy 
+ Container photon-dev-minio-1 Healthy 
+ Container photon-dev-postgres-1 Healthy 
+ Container photon-dev-keycloak-1 Healthy 
+[1;36m[run][0m Backing services healthy.
+[1;36m[run][0m Starting backend (profiles=dev,keycloak, tenancy ON, seed=true) — log: /home/user/ws/apps/photon/new/.run-logs/backend.log
+[1;36m[run][0m Waiting for backend liveness at http://localhost:8080/actuator/health/liveness …
+[1;36m[run][0m Backend is UP (liveness).
+[1;36m[run][0m Verifying anonymous resolve for Host: photon.ln …
+[1;33m[run][0m Public resolve for photon.ln did not return 200 yet (check /home/user/ws/apps/photon/new/.run-logs/backend.log).
+[1;33m[run][0m photon.ln does not resolve — frontend will reach the backend via localhost:8080 (bound to tenant photon).
+[1;36m[run][0m Writing /home/user/ws/apps/photon/new/frontend/apps/web/.env.local
+[1;36m[run][0m Starting frontend (pnpm --filter web dev) — log: /home/user/ws/apps/photon/new/.run-logs/frontend.log
+
+[1;32mPhoton v2 dev is up (prod topology).[0m
+  Public site   : http://photon.ln:3000
+  Studio        : http://studio.photon.ln:3000
+  Backend API   : http://localhost:8080  (public resolve: /api/photon/v1/delivery/pages/resolve?path=/ , Host: photon.ln)
+  Actuator      : http://localhost:8080/actuator/health
+  MinIO console : http://localhost:9001
+  Keycloak      : http://localhost:8081      (only if started with KEYCLOAK=1)
+  Temporal UI   : http://localhost:8233      (only if started with TEMPORAL=1)
+
+  Seeded tenant : "photon"  domain: photon.ln  (home page at route "/")
+  Backend log   : /home/user/ws/apps/photon/new/.run-logs/backend.log
+[1;36m[run][0m Waiting for frontend at http://localhost:3000 …
+[1;36m[run][0m Running E2E runtime checklist (e2e/runtime-checklist.sh)…
+
+[1;36m== 0 · backend liveness ==[0m
+  [1;32mPASS[0m liveness probe (HTTP 200)
+  [1;32mPASS[0m liveness reports UP (body ⊇ '"status":"UP"')
+
+[1;36m== 1 · anonymous public delivery (frozen artifact) ==[0m
+  [1;32mPASS[0m resolve / (Host: photon.ln) (HTTP 200)
+  [1;32mPASS[0m resolved envelope carries a page (body ⊇ '"page"')
+  [1;32mPASS[0m resolved envelope carries a document (body ⊇ '"document"')
+  [1;32mPASS[0m served artifact contains seeded hero block (body ⊇ 'hero-spotlight')
+  [1;32mPASS[0m public catalog (HTTP 200)
+  [1;32mPASS[0m catalog lists pages (body ⊇ '"pages"')
+  [1;32mPASS[0m delivery health (HTTP 200)
+  [1;32mPASS[0m site has a current release (body ⊇ '"healthy":true')
+
+[1;36m== 2 · regression #4 · loopback hosts bind to tenant photon ==[0m
+  [1;32mPASS[0m resolve / via Host: localhost (HTTP 200)
+  [1;32mPASS[0m resolve / via Host: 127.0.0.1 (HTTP 200)
+
+[1;36m== 3 · regression #3 · unknown host fails closed to 404 (not 500) ==[0m
+  [1;32mPASS[0m resolve unknown host (HTTP 404)
+  [1;32mPASS[0m unknown host serves the packaged not-found document (body ⊇ '"document"')
+
+[1;36m== 4 · crawler surface (domain root) ==[0m
+  [1;32mPASS[0m GET /sitemap.xml (HTTP 200)
+  [1;32mPASS[0m sitemap is a urlset (body ⊇ '<urlset')
+  [1;32mPASS[0m GET /robots.txt (HTTP 200)
+  [1;32mPASS[0m robots names the sitemap (body ⊇ 'Sitemap')
+
+[1;36m== 5 · localization read surface ==[0m
+  [1;32mPASS[0m GET /locales (anonymous, HTTP 200)
+  [1;32mPASS[0m locales payload is a list (body ⊇ '[')
+
+[1;36m== 6 · regression #2 · Keycloak password grant mints an admin token ==[0m
+  [1;32mPASS[0m direct-grant token for dev-admin (HTTP 200)
+  [1;32mPASS[0m access_token present
+  [1;32mPASS[0m token 'tenant' claim == photon
+  [1;32mPASS[0m token carries admin/editor role (['editor', 'admin'])
+
+[1;36m== 7 · authenticated studio read (draft-aware) ==[0m
+  [1;32mPASS[0m studio GET /pages (HTTP 200)
+  [1;32mPASS[0m page list carries pages (body ⊇ '"pages"')
+  [1;32mPASS[0m discovered seeded document id (7c81b7f2-3e9e-464b-8f68-f087ac990940)
+  [1;32mPASS[0m studio resolve / (draft-aware) (HTTP 200)
+  [1;32mPASS[0m studio envelope exposes workspace surface (body ⊇ '"workspace"')
+  [1;32mPASS[0m authenticated GET /locales (HTTP 200)
+
+[1;36m== 8 · regression #1 · versioned-state history + preview ==[0m
+  [1;32mPASS[0m versioned-state history (HTTP 200)
+  [1;32mPASS[0m history returns an entries array (body ⊇ '"entries"')
+  [1;32mPASS[0m history has 2 real entry/entries
+  [1;32mPASS[0m versioned-state preview (revision lens) (HTTP 200)
+  [1;32mPASS[0m preview is read-only (body ⊇ '"readonly":true')
+  [1;32mPASS[0m preview carries lens + state (body ⊇ '"lens"')
+  [1;32mPASS[0m versioned-state preview (time lens fails closed 422, never 500) (HTTP 422)
+  [1;32mPASS[0m versioned-state releases (publishing) (HTTP 200)
+
+[1;36m== 9 · regression #2 · studio WRITE through the deny-by-default policy ==[0m
+  [1;32mPASS[0m studio document state (HTTP 200)
+  [1;32mPASS[0m captured document payload + marker for round-trip
+  [1;32mPASS[0m anonymous draft write denied (HTTP 403, fail-closed)
+  [1;32mPASS[0m authenticated admin draft write permitted (HTTP 200)
+  [1;32mPASS[0m authenticated page publish (HTTP 200)
+  [1;32mPASS[0m release publish (recompile delivery artifact) (HTTP 200)
+  [1;32mPASS[0m anonymous public resolve after publish (HTTP 200)
+  [1;32mPASS[0m public site reflects the published studio edit (body ⊇ 'e2e-roundtrip-1783250862-1570627')
+
+[1;36m== 10 · Next frontend SSR renders the public home page ==[0m
+  [1;32mPASS[0m SSR GET / (Host: photon.ln) (HTTP 200)
+  [1;32mPASS[0m SSR output is an HTML document (body ⊇ '<html')
+  [1;32mPASS[0m SSR renders the seeded hero-spotlight CTA (body ⊇ 'Get started')
+  [1;32mPASS[0m SSR renders the seeded rich-text block (body ⊇ 'Seeded home page')
+  [1;32mPASS[0m SSR document is non-trivial (41010 bytes)
+
+[1;36m========================================[0m
+[1;32mRUNTIME CHECKLIST GREEN — 51 checks passed.[0m
+[1;36m[run][0m Checklist finished (rc=0). Tearing down backend/frontend (backing services stay up).
+CHECK EXIT=0

@@ -1,0 +1,27 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('photon_workspace_values', function (Blueprint $table): void {
+            $table->id();
+            $table->string('workspace_key');
+            $table->string('data_key');
+            $table->json('payload');
+            $table->timestamps();
+
+            $table->unique(['workspace_key', 'data_key'], 'photon_workspace_values_unique');
+            $table->index(['workspace_key', 'data_key'], 'photon_workspace_values_lookup');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('photon_workspace_values');
+    }
+};

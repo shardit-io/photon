@@ -1,0 +1,28 @@
+# syntax=docker.io/docker/dockerfile:1
+
+FROM node:22
+
+ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+
+RUN apt-get update && apt-get install -y sudo && rm -rf /var/lib/apt/lists/*
+RUN corepack enable && corepack prepare pnpm@latest --activate
+
+WORKDIR /app
+ARG UID=1000
+ARG GID=1000
+
+
+RUN if [ "$(id -g node)" != "$GID" ]; then groupmod -g $GID node; fi && \
+  if [ "$(id -u node)" != "$UID" ]; then usermod -u $UID -g $GID node; fi && \
+  chown -R node:node /home/node
+
+RUN echo "node ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/node && \
+  chmod 0440 /etc/sudoers.d/node
+
+RUN echo "export PS1='\[\033[01;32m\]\u\[\033[00m\] ➜ \[\033[01;34m\]\w\[\033[00m\] \$(git branch 2>/dev/null | grep \"^*\" | sed \"s/^* //\" | xargs -I {} echo \"({})\") \$ '" >> /home/node/.bashrc
+
+RUN mkdir -p /app /pnpm-store && chown -R node:node /app /pnpm-store
+USER node
+RUN corepack enable pnpm && pnpm config set store-dir /pnpm-store
+
+USER node

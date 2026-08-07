@@ -1,0 +1,38 @@
+{
+	"repositories": [
+		{
+			"type": "path",
+			"url": "/var/pkg/settings-foundation/settings",
+			"options": {
+				"symlink": true
+			}
+		},
+		{
+			"type": "path",
+			"url": "/var/pkg/infra/spatie-medialibrary-temporary-uploads",
+			"options": {
+				"symlink": true
+			}
+		},
+		{
+			"type": "path",
+			"url": "/var/pkg/photon-foundation/photon",
+			"options": {
+				"symlink": true
+			}
+		},
+		{
+			"type": "path",
+			"url": "/var/pkg/commerce-foundation/commerce-catalog",
+			"options": {
+				"symlink": true
+			}
+		}
+	],
+	"require": {
+		"init/commerce-catalog": "dev-main as 1.0.0",
+		"init/photon": "dev-main",
+		"init/settings": "dev-main",
+		"init/spatie-medialibrary-temporary-uploads": "dev-main"
+	}
+}

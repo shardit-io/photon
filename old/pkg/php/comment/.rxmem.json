@@ -1,0 +1,7 @@
+{
+	"project_slug": "comment",
+	"name": "init/comment",
+	"entry_type": "package",
+	"scope": "package:init/comment",
+	"package_name": "init/comment"
+}

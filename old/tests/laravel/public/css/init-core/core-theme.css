@@ -1,0 +1,24 @@
+.fi-main {
+    max-width: 100% !important;
+}
+
+.fi-main.fi-width-7xl,
+.fi-main.fi-width-6xl,
+.fi-main.fi-width-5xl,
+.fi-main.fi-width-4xl,
+.fi-main.fi-width-3xl,
+.fi-main.fi-width-2xl,
+.fi-main.fi-width-xl,
+.fi-main.fi-width-lg,
+.fi-main.fi-width-md,
+.fi-main.fi-width-sm {
+    max-width: 90% !important;
+}
+
+.fi-main-ctn {
+    max-width: 100% !important;
+}
+
+.fi-section-content-ctn {
+    max-width: 100% !important;
+}

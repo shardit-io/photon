@@ -1,0 +1,4 @@
+services:
+  review:
+    build:
+      context: .

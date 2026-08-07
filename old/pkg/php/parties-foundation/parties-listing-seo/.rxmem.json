@@ -1,0 +1,7 @@
+{
+	"project_slug": "parties-listing-seo",
+	"name": "init/parties-listing-seo",
+	"entry_type": "package",
+	"scope": "package:init/parties-listing-seo",
+	"package_name": "init/parties-listing-seo"
+}

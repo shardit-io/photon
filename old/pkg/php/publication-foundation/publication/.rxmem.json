@@ -1,0 +1,7 @@
+{
+	"project_slug": "publication",
+	"name": "init/publication",
+	"entry_type": "package",
+	"scope": "package:init/publication",
+	"package_name": "init/publication"
+}

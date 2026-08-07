@@ -1,0 +1,197 @@
+{
+  "id": "photon-home",
+  "name": "Photon Showcase",
+  "route": "/",
+  "updatedAt": "2026-03-31T00:00:00.000Z",
+  "blocks": [
+    {
+      "id": "hero-spotlight",
+      "module": "marketing-demo",
+      "type": "hero-spotlight",
+      "props": {
+        "eyebrow": "Package-first builder system",
+        "title": "Edit the real website, not a fake admin copy",
+        "body": "Photon turns your actual Next.js surface into the editing canvas. Content mode keeps edits inline, while Builder mode opens a full control room with palette, inspector, autosave and nested layout composition.",
+        "primaryLabel": "Enter builder mode",
+        "primaryHref": "#builder",
+        "secondaryLabel": "See package architecture",
+        "secondaryHref": "#packages",
+        "spotlightLabel": "Target shape",
+        "spotlightValue": "Next.js + Laravel + installable block kits",
+        "imageUrl": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80",
+        "imageAlt": "Creative team controlling digital product surfaces"
+      }
+    },
+    {
+      "id": "proof-strip",
+      "module": "marketing-demo",
+      "type": "proof-strip",
+      "props": {
+        "title": "What the current runtime proves",
+        "items": [
+          {
+            "value": "Live auth",
+            "label": "Admins unlock the builder on the same public website"
+          },
+          {
+            "value": "Autosave",
+            "label": "Drafts sync to backend or stay in browser storage until ready"
+          },
+          {
+            "value": "Split layout",
+            "label": "A true 50/50 horizontal container now ships in the demo document"
+          },
+          {
+            "value": "Installable kits",
+            "label": "Frontend kits and backend integrations stay coordinated but decoupled"
+          }
+        ]
+      }
+    },
+    {
+      "id": "editorial-split-showcase",
+      "module": "photon-system",
+      "type": "split-layout",
+      "props": {
+        "eyebrow": "Horizontal container system",
+        "title": "A visible 50/50 split with one sticky rail and one editorial stack",
+        "body": "This is the exact scenario that was missing from the demo. The left side stays sticky with a visual anchor, the right side stacks richer content blocks, and mobile collapses back to a single readable column.",
+        "gap": 22,
+        "surface": "glass",
+        "columns": [
+          {
+            "areaId": "primary",
+            "label": "Sticky visual",
+            "width": "minmax(0,1fr)",
+            "sticky": true
+          },
+          {
+            "areaId": "secondary",
+            "label": "Editorial stack",
+            "width": "minmax(0,1fr)",
+            "sticky": false
+          }
+        ]
+      },
+      "areas": [
+        {
+          "id": "primary",
+          "label": "Sticky visual",
+          "blocks": [
+            {
+              "id": "sticky-media-frame",
+              "module": "marketing-demo",
+              "type": "media-frame",
+              "props": {
+                "eyebrow": "Sticky media rail",
+                "title": "Horizontal containers finally become obvious in the live demo",
+                "caption": "The left column can stay pinned while the right column scrolls through richer editorial blocks. On mobile the same structure collapses into a clean single-column stack.",
+                "imageUrl": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80",
+                "imageAlt": "Laptop workspace showing a design and editing setup"
+              }
+            }
+          ]
+        },
+        {
+          "id": "secondary",
+          "label": "Editorial stack",
+          "blocks": [
+            {
+              "id": "rich-text",
+              "module": "marketing-demo",
+              "type": "rich-text",
+              "props": {
+                "content": "<h2>Content mode can now persist richer editorial structure</h2><p>The builder no longer has to flatten everything into plain textareas. This block stores real rich text markup, keeps it in the manifest, survives autosave and still renders directly on the public website.</p><p>The point is not a detached CMS page. The point is staying on the live surface while editing:</p><ul><li>short narrative paragraphs</li><li>lists for product proof</li><li>quotes or subheads when a section needs rhythm</li></ul><blockquote>The same saved document feeds preview, content mode and the builder shell.</blockquote>"
+              }
+            },
+            {
+              "id": "publication-spotlight",
+              "module": "marketing-demo",
+              "type": "publication-spotlight",
+              "props": {
+                "tag": "publication-photon",
+                "title": "A publication package should bring its own blocks and backend manifest producers",
+                "excerpt": "This block represents the future integration path: a publication package exposes manifest fragments on Laravel, and the mirrored npm kit renders the same block family in Next.js with zero copy-paste glue.",
+                "author": "Lead package architecture",
+                "readTime": "6 min walkthrough",
+                "imageUrl": "https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=900&q=80",
+                "imageAlt": "Editorial workspace with notebooks and camera",
+                "ctaLabel": "Open package strategy",
+                "ctaHref": "#packages"
+              }
+            },
+            {
+              "id": "media-gallery",
+              "module": "marketing-demo",
+              "type": "media-gallery",
+              "props": {
+                "eyebrow": "Media workflow",
+                "title": "Temporary uploads now have a real home inside the builder",
+                "body": "Upload a few images, reorder them, annotate captions and let autosave finalize them into the document record on the backend.",
+                "items": [
+                  {
+                    "id": "gallery-1",
+                    "media": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80",
+                    "alt": "Product team aligning on a laptop",
+                    "caption": "Live edits happen on the actual website surface."
+                  },
+                  {
+                    "id": "gallery-2",
+                    "media": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80",
+                    "alt": "Desk setup with laptop and keyboard",
+                    "caption": "Sticky rails and dark surfaces keep the canvas legible."
+                  },
+                  {
+                    "id": "gallery-3",
+                    "media": "https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=900&q=80",
+                    "alt": "Hands working in a website editor",
+                    "caption": "Autosave and finalize flow should feel invisible to the editor."
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feature-grid",
+      "module": "marketing-demo",
+      "type": "feature-grid",
+      "props": {
+        "eyebrow": "Editor capabilities",
+        "title": "One framework, two editor personalities",
+        "body": "The same manifest powers public rendering, inline content edits and the full builder chrome. Domain teams can ship their own kits instead of patching a single giant application.",
+        "features": [
+          {
+            "title": "Inline content controls",
+            "body": "Text becomes inputs, rich text surfaces and media controls directly in the live page."
+          },
+          {
+            "title": "Builder chrome in package",
+            "body": "The studio shell now lives in the npm foundation package while the app keeps only auth and backend wiring."
+          },
+          {
+            "title": "Installable kit contract",
+            "body": "Apps consume kit-level runtime entries and document maps instead of registering modules and demo data separately."
+          }
+        ]
+      }
+    },
+    {
+      "id": "command-center-cta",
+      "module": "marketing-demo",
+      "type": "command-center-cta",
+      "props": {
+        "badge": "MVP control room",
+        "title": "Ship the foundation now, then let domain packages plug into it cleanly",
+        "body": "The pragmatic path is to stabilize the contract, show the experience on the real site and keep enough extension points so future kits register themselves instead of editing core app code every time.",
+        "primaryLabel": "Publish foundation packages",
+        "primaryHref": "#publish",
+        "secondaryLabel": "Read manual",
+        "secondaryHref": "#manual",
+        "panelLabel": "Builder chrome online"
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+    "mcpServers": {
+        "laravel-boost": {
+            "command": "docker",
+            "args": [
+                "compose",
+                "-f",
+                "compose.dev.yml",
+                "exec",
+                "-T",
+                "laravel",
+                "php",
+                "artisan",
+                "boost:mcp"
+            ],
+            "cwd": "/var/www/modules/base-laravel"
+        }
+    }
+}

@@ -1,0 +1,385 @@
+{
+  "photon-system::site-header-shell": {
+    "localized": [
+      "brandLabel",
+      "catalogLabel",
+      "categoryLinks.*.label",
+      "contactCaption",
+      "loginLabel",
+      "primaryCtaLabel",
+      "searchPlaceholder",
+      "secondaryCtaLabel",
+      "utilityLinks.*.label"
+    ],
+    "shared": [
+      "brandHref",
+      "categoryLinks.*.href",
+      "compactOnScroll",
+      "contactValue",
+      "disabledExtensionIds",
+      "disabledExtensionItemIds",
+      "logoImage",
+      "mobile.bottomMenu.disableFloatingOnSmallScreens",
+      "mobile.bottomMenu.enabled",
+      "mobile.bottomMenu.floating",
+      "mobile.bottomMenu.showBurger",
+      "mobile.menu.disableFloatingOnSmallScreens",
+      "mobile.menu.floating",
+      "mobile.menu.scrollLock",
+      "mobile.menu.triggerPlacement",
+      "mobile.menu.type",
+      "mobile.sticky",
+      "primaryCtaHref",
+      "secondaryCtaHref",
+      "showLocaleSwitcher",
+      "showLoginAction",
+      "sticky",
+      "utilityLinks.*.href",
+      "variant"
+    ]
+  },
+  "photon-system::site-footer-shell": {
+    "localized": [
+      "brandBody",
+      "brandTitle",
+      "contactItems.*",
+      "copyrightLabel",
+      "developerLabel",
+      "legalLabel",
+      "navigationColumns.*.links.*.label",
+      "navigationColumns.*.title",
+      "subscriptionBody",
+      "subscriptionButtonLabel",
+      "subscriptionPlaceholder",
+      "subscriptionTitle"
+    ],
+    "shared": [
+      "developerHref",
+      "disabledExtensionIds",
+      "disabledExtensionItemIds",
+      "legalHref",
+      "logoImage",
+      "navigationColumns.*.links.*.href",
+      "variant"
+    ]
+  },
+  "photon-system::split-layout": {
+    "localized": [
+      "body",
+      "eyebrow",
+      "title"
+    ],
+    "shared": [
+      "columns.*.areaId",
+      "columns.*.areaId",
+      "columns.*.label",
+      "columns.*.label",
+      "columns.*.sticky",
+      "columns.*.sticky",
+      "columns.*.width",
+      "columns.*.width",
+      "gap",
+      "surface"
+    ]
+  },
+  "photon-system::component-reference": {
+    "localized": [
+      "label"
+    ],
+    "shared": [
+      "itemId"
+    ]
+  },
+  "marketing-demo::hero-spotlight": {
+    "localized": [
+      "body",
+      "eyebrow",
+      "imageAlt",
+      "primaryLabel",
+      "primaryMetaLabel",
+      "secondaryLabel",
+      "spotlightLabel",
+      "spotlightValue",
+      "title"
+    ],
+    "shared": [
+      "imageUrl",
+      "primaryHref",
+      "secondaryHref",
+      "variant"
+    ]
+  },
+  "marketing-demo::proof-strip": {
+    "localized": [
+      "items.*.label",
+      "title"
+    ],
+    "shared": [
+      "items.*.value",
+      "variant"
+    ]
+  },
+  "marketing-demo::feature-grid": {
+    "localized": [
+      "body",
+      "eyebrow",
+      "features.*.body",
+      "features.*.title",
+      "title"
+    ],
+    "shared": [
+      "variant"
+    ]
+  },
+  "marketing-demo::media-frame": {
+    "localized": [
+      "caption",
+      "eyebrow",
+      "imageAlt",
+      "title"
+    ],
+    "shared": [
+      "imageUrl",
+      "variant"
+    ]
+  },
+  "marketing-demo::media-gallery": {
+    "localized": [
+      "body",
+      "emptyBody",
+      "emptyTitle",
+      "eyebrow",
+      "items",
+      "title"
+    ],
+    "shared": [
+      "variant"
+    ]
+  },
+  "marketing-demo::not-found": {
+    "localized": [
+      "body",
+      "eyebrow",
+      "primaryLabel",
+      "secondaryLabel",
+      "title"
+    ],
+    "shared": [
+      "primaryHref",
+      "secondaryHref",
+      "variant"
+    ]
+  },
+  "marketing-demo::rich-text": {
+    "localized": [
+      "content"
+    ],
+    "shared": [
+      "variant"
+    ]
+  },
+  "marketing-demo::publication-spotlight": {
+    "localized": [
+      "author",
+      "ctaLabel",
+      "excerpt",
+      "imageAlt",
+      "readTime",
+      "tag",
+      "title"
+    ],
+    "shared": [
+      "ctaHref",
+      "imageUrl",
+      "variant"
+    ]
+  },
+  "marketing-demo::command-center-cta": {
+    "localized": [
+      "badge",
+      "body",
+      "panelEyebrow",
+      "panelItems.*",
+      "panelLabel",
+      "primaryLabel",
+      "secondaryLabel",
+      "title"
+    ],
+    "shared": [
+      "primaryHref",
+      "secondaryHref",
+      "variant"
+    ]
+  },
+  "marketing-demo::breadcrumbs": {
+    "localized": [
+      "items.*.label"
+    ],
+    "shared": [
+      "items.*.current",
+      "items.*.href"
+    ]
+  },
+  "marketing-demo::init-landing-header": {
+    "localized": [
+      "brandLabel",
+      "cta.label",
+      "loginLabel",
+      "navItems.*.label",
+      "searchPlaceholder"
+    ],
+    "shared": [
+      "cta.href",
+      "disabledExtensionIds",
+      "disabledExtensionItemIds",
+      "homeHref",
+      "mobile.menu.disableFloatingOnSmallScreens",
+      "mobile.menu.fixedTrigger",
+      "mobile.menu.floating",
+      "mobile.menu.scrollLock",
+      "navItems.*.href",
+      "showLocaleSwitcher",
+      "showLoginAction",
+      "variant"
+    ]
+  },
+  "marketing-demo::init-landing-hero": {
+    "localized": [
+      "badge",
+      "featurePills.*.label",
+      "highlightedTitle",
+      "leadCapture.buttonLabel",
+      "leadCapture.helperText",
+      "leadCapture.placeholder",
+      "primaryCta.label",
+      "secondaryCta.label",
+      "stats.*.label",
+      "supportingTexts.*",
+      "title"
+    ],
+    "shared": [
+      "featurePills.*.icon",
+      "primaryCta.href",
+      "secondaryCta.href",
+      "stats.*.suffix",
+      "stats.*.value",
+      "variant"
+    ]
+  },
+  "marketing-demo::init-landing-services": {
+    "localized": [
+      "description",
+      "eyebrow",
+      "items.*.description",
+      "items.*.title",
+      "title"
+    ],
+    "shared": [
+      "items.*.icon",
+      "sectionId",
+      "variant"
+    ]
+  },
+  "marketing-demo::init-landing-pricing": {
+    "localized": [
+      "description",
+      "eyebrow",
+      "note",
+      "noteCta.label",
+      "plans.*.cta",
+      "plans.*.description",
+      "plans.*.features.*",
+      "plans.*.name",
+      "plans.*.period",
+      "title"
+    ],
+    "shared": [
+      "noteCta.href",
+      "plans.*.highlighted",
+      "plans.*.href",
+      "plans.*.price",
+      "sectionId",
+      "variant"
+    ]
+  },
+  "marketing-demo::init-landing-process": {
+    "localized": [
+      "description",
+      "eyebrow",
+      "steps.*.description",
+      "steps.*.title",
+      "title"
+    ],
+    "shared": [
+      "sectionId",
+      "steps.*.number",
+      "variant"
+    ]
+  },
+  "marketing-demo::init-landing-why-us": {
+    "localized": [
+      "body",
+      "description",
+      "eyebrow",
+      "items.*.description",
+      "items.*.title",
+      "title",
+      "trustItems.*"
+    ],
+    "shared": [
+      "items.*.icon",
+      "sectionId",
+      "variant"
+    ]
+  },
+  "marketing-demo::init-landing-testimonials": {
+    "localized": [
+      "eyebrow",
+      "items.*.author",
+      "items.*.initials",
+      "items.*.quote",
+      "items.*.role",
+      "title"
+    ],
+    "shared": [
+      "sectionId",
+      "variant"
+    ]
+  },
+  "marketing-demo::init-landing-cta": {
+    "localized": [
+      "description",
+      "note",
+      "primaryCta.label",
+      "secondaryCta.label",
+      "title"
+    ],
+    "shared": [
+      "primaryCta.href",
+      "secondaryCta.href",
+      "sectionId",
+      "variant"
+    ]
+  },
+  "marketing-demo::init-landing-footer": {
+    "localized": [
+      "brandDescription",
+      "brandLabel",
+      "company.*.name",
+      "contact.location",
+      "legal.*.name",
+      "services.*.name"
+    ],
+    "shared": [
+      "company.*.href",
+      "contact.email",
+      "contact.phone",
+      "disabledExtensionIds",
+      "disabledExtensionItemIds",
+      "homeHref",
+      "legal.*.href",
+      "services.*.href",
+      "variant"
+    ]
+  }
+}

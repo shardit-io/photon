@@ -1,0 +1,25 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{ base_namespace }}\Events;
+
+use Init\Photon\Sdk\Event;
+
+final class {{ aggregate }}Updated extends Event
+{
+    /**
+     * @param  array<string, mixed>  $payload
+     */
+    public function __construct(
+        public readonly string $aggregateId,
+        public readonly array $payload,
+    ) {
+        parent::__construct();
+    }
+
+    public static function schemaVersion(): int
+    {
+        return 1;
+    }
+}

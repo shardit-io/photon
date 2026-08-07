@@ -1,0 +1,44 @@
+name: ${DOCKER_NAME:-photon-nextjs-dev}
+services:
+  next:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+      args:
+        UID: "${UID:-1000}"
+        GID: "${GID:-1000}"
+    env_file:
+      - .env.example
+    working_dir: /workspace/nextjs
+    volumes:
+      - ..:/workspace
+      - ../..:/workspace-root:ro
+      - /home/user/ws/apps/photon/pkg:/home/user/ws/apps/photon/pkg:ro
+      - pnpm_store:/pnpm-store
+    environment:
+      # Package source root for provenance contracts. The monorepo root is
+      # mounted read-only at /workspace-root (with its .git), so git-based
+      # dist-export / artifact-hygiene checks discover the vendored pkg tree.
+      PACKAGE_SOURCE_ROOT: /workspace-root/pkg
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: no
+    ports:
+      - "127.0.0.1:${PHOTON_TEST_NEXTJS_PORT:-3310}:3000"
+    command: >
+      sh -c "if [ ! -d 'node_modules' ]; then
+               corepack enable pnpm && pnpm config set store-dir /pnpm-store && pnpm install --frozen-lockfile;
+             fi;
+             trap 'exit 0' TERM INT; sleep infinity & wait"
+    networks:
+      - next
+      - default
+
+networks:
+  next:
+
+
+volumes:
+  pnpm_store:
+    external: true
+    name: universal_pnpm_store

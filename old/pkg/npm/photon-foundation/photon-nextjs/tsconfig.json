@@ -1,0 +1,28 @@
+{
+	"extends": "../photon/tsconfig.json",
+	"compilerOptions": {
+		"baseUrl": ".",
+		"paths": {
+			"@init/photon": ["../photon/src/index.ts"],
+			"@init/photon/client": ["../photon/src/client.ts"],
+			"@init/photon/public": ["../photon/src/public.tsx"],
+			"@init/photon/sdk": ["../photon/src/sdk.ts"],
+			"@init/photon/server": [
+				"../photon/src/server.ts"
+			],
+			"@init/photon/shared": [
+				"../photon/src/shared.ts"
+			],
+			"@init/photon-base-kit": [
+				"../photon-base-kit/src/index.ts"
+			],
+			"@init/photon-base-kit/documents": [
+				"../photon-base-kit/src/documents.ts"
+			]
+		},
+		"rootDir": "..",
+		"outDir": "dist",
+		"types": ["node", "react", "react-dom"]
+	},
+	"include": ["src/**/*"]
+}

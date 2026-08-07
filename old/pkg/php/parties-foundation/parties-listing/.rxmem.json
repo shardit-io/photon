@@ -1,0 +1,7 @@
+{
+	"project_slug": "parties-listing",
+	"name": "init/parties-listing",
+	"entry_type": "package",
+	"scope": "package:init/parties-listing",
+	"package_name": "init/parties-listing"
+}

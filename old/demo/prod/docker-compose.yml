@@ -1,0 +1,5 @@
+name: template-project-prod
+
+include:
+  - ../nextjs/compose.prod.yml
+  - ../laravel/compose.prod.yml

@@ -1,0 +1,17 @@
+parameters:
+    level: 5
+    paths:
+        - src
+    tmpDir: /tmp/publication-vector-indexing-phpstan
+
+services:
+    -
+        class: Init\Photon\PhpStan\Rules\ReplaySafetyInspector
+    -
+        class: Init\Photon\PhpStan\Rules\NoExternalCallWithoutReplayCheck
+        tags:
+            - phpstan.rules.rule
+    -
+        class: Init\Photon\PhpStan\Rules\NoDirectWritesAnywhere
+        tags:
+            - phpstan.rules.rule

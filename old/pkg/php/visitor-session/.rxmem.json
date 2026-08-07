@@ -1,0 +1,7 @@
+{
+	"project_slug": "visitor-session",
+	"name": "init/visitor-session",
+	"entry_type": "package",
+	"scope": "package:init/visitor-session",
+	"package_name": "init/visitor-session"
+}

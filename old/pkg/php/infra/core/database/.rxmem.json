@@ -1,0 +1,7 @@
+{
+	"project_slug": "database",
+	"name": "init/core-database",
+	"entry_type": "package",
+	"scope": "package:init/core-database",
+	"package_name": "init/core-database"
+}

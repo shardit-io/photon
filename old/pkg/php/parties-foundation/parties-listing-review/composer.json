@@ -1,0 +1,53 @@
+{
+	"name": "init/parties-listing-review",
+	"description": "Review integration package for init/parties-listing",
+	"type": "library",
+	"license": "MIT",
+	"authors": [
+		{
+			"name": "Init",
+			"email": "dev@init.com"
+		}
+	],
+	"repositories": [
+		{
+			"type": "composer",
+			"url": "https://satis.init.red"
+		}
+	],
+	"require": {
+		"php": "^8.4",
+		"laravel/framework": "^12.0",
+		"spatie/laravel-package-tools": "^1.16",
+		"init/parties-listing": "^2",
+		"init/review": "^1"
+	},
+	"autoload": {
+		"psr-4": {
+			"Init\\Parties\\Listing\\Review\\": "src/"
+		}
+	},
+	"extra": {
+		"laravel": {
+			"providers": ["Init\\Parties\\Listing\\Review\\RootServiceProvider"]
+		},
+		"merge-plugin": {
+			"include": ["composer.local.json"],
+			"recurse": true,
+			"replace": true,
+			"ignore-duplicates": false,
+			"merge-dev": true,
+			"merge-extra": false,
+			"merge-extra-deep": false,
+			"merge-scripts": false
+		}
+	},
+	"minimum-stability": "stable",
+	"prefer-stable": true,
+	"config": {
+		"allow-plugins": {
+			"php-http/discovery": true,
+			"tbachert/spi": true
+		}
+	}
+}

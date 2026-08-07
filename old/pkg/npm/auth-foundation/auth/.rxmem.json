@@ -1,0 +1,7 @@
+{
+	"project_slug": "auth",
+	"name": "@init/auth",
+	"entry_type": "package",
+	"scope": "package:@init/auth",
+	"package_name": "@init/auth"
+}

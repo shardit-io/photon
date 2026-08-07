@@ -1,0 +1,26 @@
+{
+	"name": "Next.js",
+	"dockerComposeFile": ["../docker-compose.yaml"],
+	"service": "next-app",
+	"workspaceFolder": "/app",
+	"customizations": {
+		"vscode": {
+			"settings": {
+				"terminal.integrated.defaultProfile.linux": "bash",
+				"terminal.integrated.profiles.linux": {
+					"bash": {
+						"path": "/bin/bash"
+					}
+				}
+			},
+			"extensions": [
+				"dbaeumer.vscode-eslint",
+				"esbenp.prettier-vscode",
+				"bradlc.vscode-tailwindcss",
+				"dsznajder.es7-react-js-snippets"
+			]
+		}
+	},
+	"remoteUser": "root",
+	"shutdownAction": "stopCompose"
+}

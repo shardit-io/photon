@@ -1,0 +1,56 @@
+{
+	"name": "init/taxonomy-seo",
+	"description": "SEO integration package for init/taxonomy",
+	"type": "library",
+	"license": "MIT",
+	"authors": [
+		{
+			"name": "Init",
+			"email": "dev@init.com"
+		}
+	],
+	"repositories": [
+		{
+			"type": "composer",
+			"url": "https://satis.init.red"
+		}
+	],
+	"require": {
+		"php": "^8.4",
+		"laravel/framework": "^12.0",
+		"spatie/laravel-package-tools": "^1.16",
+		"init/core-database": "^1",
+		"init/parties": "^1",
+		"init/taxonomy": "^2",
+		"init/seo": "^1"
+	},
+	"autoload": {
+		"psr-4": {
+			"Init\\TaxonomySeo\\": "src/",
+			"Init\\TaxonomySeo\\Database\\Seeders\\": "database/seeders/"
+		}
+	},
+	"extra": {
+		"laravel": {
+			"providers": ["Init\\TaxonomySeo\\RootServiceProvider"]
+		},
+		"merge-plugin": {
+			"include": ["composer.local.json"],
+			"recurse": true,
+			"replace": true,
+			"ignore-duplicates": false,
+			"merge-dev": true,
+			"merge-extra": false,
+			"merge-extra-deep": false,
+			"merge-scripts": false
+		}
+	},
+	"minimum-stability": "stable",
+	"prefer-stable": true,
+	"config": {
+		"allow-plugins": {
+			"php-http/discovery": true,
+			"tbachert/spi": true
+		}
+	}
+}

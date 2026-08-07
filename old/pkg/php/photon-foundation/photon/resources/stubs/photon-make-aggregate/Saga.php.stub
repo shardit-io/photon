@@ -1,0 +1,31 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{ base_namespace }}\Sagas;
+
+use Generator;
+use Init\Photon\VersionedState\ReplayContext;
+use Init\Photon\VersionedState\Sagas\Saga;
+use Init\Photon\VersionedState\Sagas\SagaStart;
+use Init\Photon\VersionedState\Temporal\WorkflowContext;
+use Init\Photon\VersionedState\Temporal\WorkflowMethod;
+
+final class {{ aggregate }}Saga extends Saga
+{
+    public function __construct(
+        private readonly ReplayContext $replay,
+    ) {}
+
+    #[WorkflowMethod]
+    public function run(WorkflowContext $context, SagaStart $start): Generator
+    {
+        if ($this->replay->isReplaying()) {
+            return;
+        }
+
+        if (false) {
+            yield [$context, $start];
+        }
+    }
+}

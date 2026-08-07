@@ -1,0 +1,7 @@
+{
+	"project_slug": "support",
+	"name": "init/core-support",
+	"entry_type": "package",
+	"scope": "package:init/core-support",
+	"package_name": "init/core-support"
+}

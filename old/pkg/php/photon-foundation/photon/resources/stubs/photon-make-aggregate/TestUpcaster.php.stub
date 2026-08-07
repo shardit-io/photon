@@ -1,0 +1,21 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\VersionedState\Generated\{{ aggregate }};
+
+use Init\Photon\Generated\{{ aggregate }}\Upcasters\{{ aggregate }}CreatedV1ToV2Upcaster;
+use Init\Photon\Sdk\Testing\UpcasterTestCase;
+
+final class {{ aggregate }}UpcasterTest extends UpcasterTestCase
+{
+    public function test_it_upcasts_the_created_payload(): void
+    {
+        $this->assertUpcasts(
+            upcaster: new {{ aggregate }}CreatedV1ToV2Upcaster,
+            fromVersion: 1,
+            input: ['title' => 'Ada'],
+            expected: ['title' => 'Ada'],
+        );
+    }
+}

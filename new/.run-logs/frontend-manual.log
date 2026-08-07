@@ -1,0 +1,999 @@
+
+> web@0.1.0 predev /home/user/ws/apps/photon/new/frontend/apps/web
+> node ./scripts/sync-photon-public-assets.mjs
+
+[sync-photon-public-assets] up-to-date (0 file(s) checked)
+
+> web@0.1.0 dev /home/user/ws/apps/photon/new/frontend/apps/web
+> next dev
+
+▲ Next.js 16.2.4 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.0.20:3000
+- Environments: .env
+✓ Ready in 239ms
+- Experiments (use with caution):
+  ✓ externalDir
+
+⨯ Error [ZodError]: [
+  {
+    "expected": "record",
+    "code": "invalid_type",
+    "path": [
+      "site",
+      "regions"
+    ],
+    "message": "Invalid input: expected record, received undefined"
+  }
+]
+    at Object.resolvePage (../../packages/photon-foundation/photon-nextjs/dist/chunk-PCQYUTDS.js:326:39)
+    at async resolvePhotonPublicRoutePageContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:821:24)
+    at async Module.generateMetadata (../../packages/photon-foundation/photon-nextjs/dist/server.js:1347:48)
+  324 |     );
+  325 |     const parsed = normalizeCollaborationEndpoint(
+> 326 |       resolvePhotonPageResponseSchema.parse(response.data),
+      |                                       ^
+  327 |       config
+  328 |     );
+  329 |     return { {
+  digest: '4069496656'
+}
+⨯ Error [ZodError]: [
+  {
+    "expected": "record",
+    "code": "invalid_type",
+    "path": [
+      "site",
+      "regions"
+    ],
+    "message": "Invalid input: expected record, received undefined"
+  }
+]
+    at Object.resolvePage (../../packages/photon-foundation/photon-nextjs/dist/chunk-PCQYUTDS.js:326:39)
+    at async resolvePhotonPublicRoutePageContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:821:24)
+    at async resolvePhotonPublicRouteRenderContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:855:36)
+    at async (../../packages/photon-foundation/photon-nextjs/dist/server.js:1300:30)
+    at async render (../../packages/photon-foundation/photon-nextjs/dist/server.js:1385:25)
+  324 |     );
+  325 |     const parsed = normalizeCollaborationEndpoint(
+> 326 |       resolvePhotonPageResponseSchema.parse(response.data),
+      |                                       ^
+  327 |       config
+  328 |     );
+  329 |     return { {
+  digest: '2188652152'
+}
+ GET / 500 in 1371ms (next.js: 658ms, proxy.ts: 116ms, application-code: 598ms)
+⨯ Error [ZodError]: [
+  {
+    "expected": "record",
+    "code": "invalid_type",
+    "path": [
+      "site",
+      "regions"
+    ],
+    "message": "Invalid input: expected record, received undefined"
+  }
+]
+    at Object.resolvePage (../../packages/photon-foundation/photon-nextjs/dist/chunk-PCQYUTDS.js:326:39)
+    at async resolvePhotonPublicRoutePageContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:821:24)
+    at async Module.generateMetadata (../../packages/photon-foundation/photon-nextjs/dist/server.js:1347:48)
+  324 |     );
+  325 |     const parsed = normalizeCollaborationEndpoint(
+> 326 |       resolvePhotonPageResponseSchema.parse(response.data),
+      |                                       ^
+  327 |       config
+  328 |     );
+  329 |     return { {
+  digest: '4069496656'
+}
+⨯ Error [ZodError]: [
+  {
+    "expected": "record",
+    "code": "invalid_type",
+    "path": [
+      "site",
+      "regions"
+    ],
+    "message": "Invalid input: expected record, received undefined"
+  }
+]
+    at Object.resolvePage (../../packages/photon-foundation/photon-nextjs/dist/chunk-PCQYUTDS.js:326:39)
+    at async resolvePhotonPublicRoutePageContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:821:24)
+    at async resolvePhotonPublicRouteRenderContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:855:36)
+    at async (../../packages/photon-foundation/photon-nextjs/dist/server.js:1300:30)
+    at async render (../../packages/photon-foundation/photon-nextjs/dist/server.js:1385:25)
+  324 |     );
+  325 |     const parsed = normalizeCollaborationEndpoint(
+> 326 |       resolvePhotonPageResponseSchema.parse(response.data),
+      |                                       ^
+  327 |       config
+  328 |     );
+  329 |     return { {
+  digest: '2188652152'
+}
+ GET / 500 in 103ms (next.js: 20ms, proxy.ts: 4ms, application-code: 80ms)
+⨯ Error [ZodError]: [
+  {
+    "expected": "record",
+    "code": "invalid_type",
+    "path": [
+      "site",
+      "regions"
+    ],
+    "message": "Invalid input: expected record, received undefined"
+  }
+]
+    at Object.resolvePage (../../packages/photon-foundation/photon-nextjs/dist/chunk-PCQYUTDS.js:326:39)
+    at async resolvePhotonPublicRoutePageContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:821:24)
+    at async Module.generateMetadata (../../packages/photon-foundation/photon-nextjs/dist/server.js:1347:48)
+  324 |     );
+  325 |     const parsed = normalizeCollaborationEndpoint(
+> 326 |       resolvePhotonPageResponseSchema.parse(response.data),
+      |                                       ^
+  327 |       config
+  328 |     );
+  329 |     return { {
+  digest: '4069496656'
+}
+⨯ Error [ZodError]: [
+  {
+    "expected": "record",
+    "code": "invalid_type",
+    "path": [
+      "site",
+      "regions"
+    ],
+    "message": "Invalid input: expected record, received undefined"
+  }
+]
+    at Object.resolvePage (../../packages/photon-foundation/photon-nextjs/dist/chunk-PCQYUTDS.js:326:39)
+    at async resolvePhotonPublicRoutePageContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:821:24)
+    at async resolvePhotonPublicRouteRenderContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:855:36)
+    at async (../../packages/photon-foundation/photon-nextjs/dist/server.js:1300:30)
+    at async render (../../packages/photon-foundation/photon-nextjs/dist/server.js:1385:25)
+  324 |     );
+  325 |     const parsed = normalizeCollaborationEndpoint(
+> 326 |       resolvePhotonPageResponseSchema.parse(response.data),
+      |                                       ^
+  327 |       config
+  328 |     );
+  329 |     return { {
+  digest: '2188652152'
+}
+ GET / 500 in 97ms (next.js: 19ms, proxy.ts: 3ms, application-code: 75ms)
+⨯ Error [ZodError]: [
+  {
+    "expected": "record",
+    "code": "invalid_type",
+    "path": [
+      "site",
+      "regions"
+    ],
+    "message": "Invalid input: expected record, received undefined"
+  }
+]
+    at Object.resolvePage (../../packages/photon-foundation/photon-nextjs/dist/chunk-PCQYUTDS.js:326:39)
+    at async resolvePhotonPublicRoutePageContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:821:24)
+    at async Module.generateMetadata (../../packages/photon-foundation/photon-nextjs/dist/server.js:1347:48)
+  324 |     );
+  325 |     const parsed = normalizeCollaborationEndpoint(
+> 326 |       resolvePhotonPageResponseSchema.parse(response.data),
+      |                                       ^
+  327 |       config
+  328 |     );
+  329 |     return { {
+  digest: '4069496656'
+}
+⨯ Error [ZodError]: [
+  {
+    "expected": "record",
+    "code": "invalid_type",
+    "path": [
+      "site",
+      "regions"
+    ],
+    "message": "Invalid input: expected record, received undefined"
+  }
+]
+    at Object.resolvePage (../../packages/photon-foundation/photon-nextjs/dist/chunk-PCQYUTDS.js:326:39)
+    at async resolvePhotonPublicRoutePageContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:821:24)
+    at async resolvePhotonPublicRouteRenderContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:855:36)
+    at async (../../packages/photon-foundation/photon-nextjs/dist/server.js:1300:30)
+    at async render (../../packages/photon-foundation/photon-nextjs/dist/server.js:1385:25)
+  324 |     );
+  325 |     const parsed = normalizeCollaborationEndpoint(
+> 326 |       resolvePhotonPageResponseSchema.parse(response.data),
+      |                                       ^
+  327 |       config
+  328 |     );
+  329 |     return { {
+  digest: '2188652152'
+}
+ GET / 500 in 123ms (next.js: 21ms, proxy.ts: 3ms, application-code: 99ms)
+⨯ Error [ZodError]: [
+  {
+    "expected": "record",
+    "code": "invalid_type",
+    "path": [
+      "site",
+      "regions"
+    ],
+    "message": "Invalid input: expected record, received undefined"
+  }
+]
+    at Object.resolvePage (../../packages/photon-foundation/photon-nextjs/dist/chunk-PCQYUTDS.js:326:39)
+    at async resolvePhotonPublicRoutePageContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:821:24)
+    at async Module.generateMetadata (../../packages/photon-foundation/photon-nextjs/dist/server.js:1347:48)
+  324 |     );
+  325 |     const parsed = normalizeCollaborationEndpoint(
+> 326 |       resolvePhotonPageResponseSchema.parse(response.data),
+      |                                       ^
+  327 |       config
+  328 |     );
+  329 |     return { {
+  digest: '4069496656'
+}
+⨯ Error [ZodError]: [
+  {
+    "expected": "record",
+    "code": "invalid_type",
+    "path": [
+      "site",
+      "regions"
+    ],
+    "message": "Invalid input: expected record, received undefined"
+  }
+]
+    at Object.resolvePage (../../packages/photon-foundation/photon-nextjs/dist/chunk-PCQYUTDS.js:326:39)
+    at async resolvePhotonPublicRoutePageContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:821:24)
+    at async resolvePhotonPublicRouteRenderContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:855:36)
+    at async (../../packages/photon-foundation/photon-nextjs/dist/server.js:1300:30)
+    at async render (../../packages/photon-foundation/photon-nextjs/dist/server.js:1385:25)
+  324 |     );
+  325 |     const parsed = normalizeCollaborationEndpoint(
+> 326 |       resolvePhotonPageResponseSchema.parse(response.data),
+      |                                       ^
+  327 |       config
+  328 |     );
+  329 |     return { {
+  digest: '2188652152'
+}
+ GET / 500 in 107ms (next.js: 19ms, proxy.ts: 3ms, application-code: 85ms)
+⨯ Error [ZodError]: [
+  {
+    "expected": "record",
+    "code": "invalid_type",
+    "path": [
+      "site",
+      "regions"
+    ],
+    "message": "Invalid input: expected record, received undefined"
+  }
+]
+    at Object.resolvePage (../../packages/photon-foundation/photon-nextjs/dist/chunk-PCQYUTDS.js:326:39)
+    at async resolvePhotonPublicRoutePageContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:821:24)
+    at async Module.generateMetadata (../../packages/photon-foundation/photon-nextjs/dist/server.js:1347:48)
+  324 |     );
+  325 |     const parsed = normalizeCollaborationEndpoint(
+> 326 |       resolvePhotonPageResponseSchema.parse(response.data),
+      |                                       ^
+  327 |       config
+  328 |     );
+  329 |     return { {
+  digest: '4069496656'
+}
+⨯ Error [ZodError]: [
+  {
+    "expected": "record",
+    "code": "invalid_type",
+    "path": [
+      "site",
+      "regions"
+    ],
+    "message": "Invalid input: expected record, received undefined"
+  }
+]
+    at Object.resolvePage (../../packages/photon-foundation/photon-nextjs/dist/chunk-PCQYUTDS.js:326:39)
+    at async resolvePhotonPublicRoutePageContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:821:24)
+    at async resolvePhotonPublicRouteRenderContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:855:36)
+    at async (../../packages/photon-foundation/photon-nextjs/dist/server.js:1300:30)
+    at async render (../../packages/photon-foundation/photon-nextjs/dist/server.js:1385:25)
+  324 |     );
+  325 |     const parsed = normalizeCollaborationEndpoint(
+> 326 |       resolvePhotonPageResponseSchema.parse(response.data),
+      |                                       ^
+  327 |       config
+  328 |     );
+  329 |     return { {
+  digest: '2188652152'
+}
+ GET / 500 in 103ms (next.js: 18ms, proxy.ts: 2ms, application-code: 82ms)
+⨯ Error [ZodError]: [
+  {
+    "expected": "record",
+    "code": "invalid_type",
+    "path": [
+      "site",
+      "regions"
+    ],
+    "message": "Invalid input: expected record, received undefined"
+  }
+]
+    at Object.resolvePage (../../packages/photon-foundation/photon-nextjs/dist/chunk-PCQYUTDS.js:326:39)
+    at async resolvePhotonPublicRoutePageContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:821:24)
+    at async Module.generateMetadata (../../packages/photon-foundation/photon-nextjs/dist/server.js:1347:48)
+  324 |     );
+  325 |     const parsed = normalizeCollaborationEndpoint(
+> 326 |       resolvePhotonPageResponseSchema.parse(response.data),
+      |                                       ^
+  327 |       config
+  328 |     );
+  329 |     return { {
+  digest: '4069496656'
+}
+⨯ Error [ZodError]: [
+  {
+    "expected": "record",
+    "code": "invalid_type",
+    "path": [
+      "site",
+      "regions"
+    ],
+    "message": "Invalid input: expected record, received undefined"
+  }
+]
+    at Object.resolvePage (../../packages/photon-foundation/photon-nextjs/dist/chunk-PCQYUTDS.js:326:39)
+    at async resolvePhotonPublicRoutePageContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:821:24)
+    at async resolvePhotonPublicRouteRenderContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:855:36)
+    at async (../../packages/photon-foundation/photon-nextjs/dist/server.js:1300:30)
+    at async render (../../packages/photon-foundation/photon-nextjs/dist/server.js:1385:25)
+  324 |     );
+  325 |     const parsed = normalizeCollaborationEndpoint(
+> 326 |       resolvePhotonPageResponseSchema.parse(response.data),
+      |                                       ^
+  327 |       config
+  328 |     );
+  329 |     return { {
+  digest: '2188652152'
+}
+ GET / 500 in 92ms (next.js: 18ms, proxy.ts: 3ms, application-code: 71ms)
+⨯ Error [ZodError]: [
+  {
+    "expected": "record",
+    "code": "invalid_type",
+    "path": [
+      "site",
+      "regions"
+    ],
+    "message": "Invalid input: expected record, received undefined"
+  }
+]
+    at Object.resolvePage (../../packages/photon-foundation/photon-nextjs/dist/chunk-PCQYUTDS.js:326:39)
+    at async resolvePhotonPublicRoutePageContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:821:24)
+    at async Module.generateMetadata (../../packages/photon-foundation/photon-nextjs/dist/server.js:1347:48)
+  324 |     );
+  325 |     const parsed = normalizeCollaborationEndpoint(
+> 326 |       resolvePhotonPageResponseSchema.parse(response.data),
+      |                                       ^
+  327 |       config
+  328 |     );
+  329 |     return { {
+  digest: '4069496656'
+}
+⨯ Error [ZodError]: [
+  {
+    "expected": "record",
+    "code": "invalid_type",
+    "path": [
+      "site",
+      "regions"
+    ],
+    "message": "Invalid input: expected record, received undefined"
+  }
+]
+    at Object.resolvePage (../../packages/photon-foundation/photon-nextjs/dist/chunk-PCQYUTDS.js:326:39)
+    at async resolvePhotonPublicRoutePageContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:821:24)
+    at async resolvePhotonPublicRouteRenderContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:855:36)
+    at async (../../packages/photon-foundation/photon-nextjs/dist/server.js:1300:30)
+    at async render (../../packages/photon-foundation/photon-nextjs/dist/server.js:1385:25)
+  324 |     );
+  325 |     const parsed = normalizeCollaborationEndpoint(
+> 326 |       resolvePhotonPageResponseSchema.parse(response.data),
+      |                                       ^
+  327 |       config
+  328 |     );
+  329 |     return { {
+  digest: '2188652152'
+}
+ GET / 500 in 89ms (next.js: 18ms, proxy.ts: 2ms, application-code: 68ms)
+⨯ Error [ZodError]: [
+  {
+    "expected": "record",
+    "code": "invalid_type",
+    "path": [
+      "site",
+      "regions"
+    ],
+    "message": "Invalid input: expected record, received undefined"
+  }
+]
+    at Object.resolvePage (../../packages/photon-foundation/photon-nextjs/dist/chunk-PCQYUTDS.js:326:39)
+    at async resolvePhotonPublicRoutePageContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:821:24)
+    at async Module.generateMetadata (../../packages/photon-foundation/photon-nextjs/dist/server.js:1347:48)
+  324 |     );
+  325 |     const parsed = normalizeCollaborationEndpoint(
+> 326 |       resolvePhotonPageResponseSchema.parse(response.data),
+      |                                       ^
+  327 |       config
+  328 |     );
+  329 |     return { {
+  digest: '4069496656'
+}
+⨯ Error [ZodError]: [
+  {
+    "expected": "record",
+    "code": "invalid_type",
+    "path": [
+      "site",
+      "regions"
+    ],
+    "message": "Invalid input: expected record, received undefined"
+  }
+]
+    at Object.resolvePage (../../packages/photon-foundation/photon-nextjs/dist/chunk-PCQYUTDS.js:326:39)
+    at async resolvePhotonPublicRoutePageContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:821:24)
+    at async resolvePhotonPublicRouteRenderContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:855:36)
+    at async (../../packages/photon-foundation/photon-nextjs/dist/server.js:1300:30)
+    at async render (../../packages/photon-foundation/photon-nextjs/dist/server.js:1385:25)
+  324 |     );
+  325 |     const parsed = normalizeCollaborationEndpoint(
+> 326 |       resolvePhotonPageResponseSchema.parse(response.data),
+      |                                       ^
+  327 |       config
+  328 |     );
+  329 |     return { {
+  digest: '2188652152'
+}
+ GET / 500 in 102ms (next.js: 20ms, proxy.ts: 4ms, application-code: 78ms)
+⨯ Error [ZodError]: [
+  {
+    "expected": "record",
+    "code": "invalid_type",
+    "path": [
+      "site",
+      "regions"
+    ],
+    "message": "Invalid input: expected record, received undefined"
+  }
+]
+    at Object.resolvePage (../../packages/photon-foundation/photon-nextjs/dist/chunk-PCQYUTDS.js:326:39)
+    at async resolvePhotonPublicRoutePageContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:821:24)
+    at async Module.generateMetadata (../../packages/photon-foundation/photon-nextjs/dist/server.js:1347:48)
+  324 |     );
+  325 |     const parsed = normalizeCollaborationEndpoint(
+> 326 |       resolvePhotonPageResponseSchema.parse(response.data),
+      |                                       ^
+  327 |       config
+  328 |     );
+  329 |     return { {
+  digest: '4069496656'
+}
+⨯ Error [ZodError]: [
+  {
+    "expected": "record",
+    "code": "invalid_type",
+    "path": [
+      "site",
+      "regions"
+    ],
+    "message": "Invalid input: expected record, received undefined"
+  }
+]
+    at Object.resolvePage (../../packages/photon-foundation/photon-nextjs/dist/chunk-PCQYUTDS.js:326:39)
+    at async resolvePhotonPublicRoutePageContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:821:24)
+    at async resolvePhotonPublicRouteRenderContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:855:36)
+    at async (../../packages/photon-foundation/photon-nextjs/dist/server.js:1300:30)
+    at async render (../../packages/photon-foundation/photon-nextjs/dist/server.js:1385:25)
+  324 |     );
+  325 |     const parsed = normalizeCollaborationEndpoint(
+> 326 |       resolvePhotonPageResponseSchema.parse(response.data),
+      |                                       ^
+  327 |       config
+  328 |     );
+  329 |     return { {
+  digest: '2188652152'
+}
+ GET / 500 in 132ms (next.js: 46ms, proxy.ts: 14ms, application-code: 73ms)
+⨯ Error [ZodError]: [
+  {
+    "expected": "record",
+    "code": "invalid_type",
+    "path": [
+      "site",
+      "regions"
+    ],
+    "message": "Invalid input: expected record, received undefined"
+  }
+]
+    at Object.resolvePage (../../packages/photon-foundation/photon-nextjs/dist/chunk-PCQYUTDS.js:326:39)
+    at async resolvePhotonPublicRoutePageContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:821:24)
+    at async Module.generateMetadata (../../packages/photon-foundation/photon-nextjs/dist/server.js:1347:48)
+  324 |     );
+  325 |     const parsed = normalizeCollaborationEndpoint(
+> 326 |       resolvePhotonPageResponseSchema.parse(response.data),
+      |                                       ^
+  327 |       config
+  328 |     );
+  329 |     return { {
+  digest: '4069496656'
+}
+⨯ Error [ZodError]: [
+  {
+    "expected": "record",
+    "code": "invalid_type",
+    "path": [
+      "site",
+      "regions"
+    ],
+    "message": "Invalid input: expected record, received undefined"
+  }
+]
+    at Object.resolvePage (../../packages/photon-foundation/photon-nextjs/dist/chunk-PCQYUTDS.js:326:39)
+    at async resolvePhotonPublicRoutePageContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:821:24)
+    at async resolvePhotonPublicRouteRenderContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:855:36)
+    at async (../../packages/photon-foundation/photon-nextjs/dist/server.js:1300:30)
+    at async render (../../packages/photon-foundation/photon-nextjs/dist/server.js:1385:25)
+  324 |     );
+  325 |     const parsed = normalizeCollaborationEndpoint(
+> 326 |       resolvePhotonPageResponseSchema.parse(response.data),
+      |                                       ^
+  327 |       config
+  328 |     );
+  329 |     return { {
+  digest: '2188652152'
+}
+ GET / 500 in 87ms (next.js: 18ms, proxy.ts: 2ms, application-code: 68ms)
+⨯ Error [ZodError]: [
+  {
+    "expected": "record",
+    "code": "invalid_type",
+    "path": [
+      "site",
+      "regions"
+    ],
+    "message": "Invalid input: expected record, received undefined"
+  }
+]
+    at Object.resolvePage (../../packages/photon-foundation/photon-nextjs/dist/chunk-PCQYUTDS.js:326:39)
+    at async resolvePhotonPublicRoutePageContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:821:24)
+    at async Module.generateMetadata (../../packages/photon-foundation/photon-nextjs/dist/server.js:1347:48)
+  324 |     );
+  325 |     const parsed = normalizeCollaborationEndpoint(
+> 326 |       resolvePhotonPageResponseSchema.parse(response.data),
+      |                                       ^
+  327 |       config
+  328 |     );
+  329 |     return { {
+  digest: '4069496656'
+}
+⨯ Error [ZodError]: [
+  {
+    "expected": "record",
+    "code": "invalid_type",
+    "path": [
+      "site",
+      "regions"
+    ],
+    "message": "Invalid input: expected record, received undefined"
+  }
+]
+    at Object.resolvePage (../../packages/photon-foundation/photon-nextjs/dist/chunk-PCQYUTDS.js:326:39)
+    at async resolvePhotonPublicRoutePageContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:821:24)
+    at async resolvePhotonPublicRouteRenderContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:855:36)
+    at async (../../packages/photon-foundation/photon-nextjs/dist/server.js:1300:30)
+    at async render (../../packages/photon-foundation/photon-nextjs/dist/server.js:1385:25)
+  324 |     );
+  325 |     const parsed = normalizeCollaborationEndpoint(
+> 326 |       resolvePhotonPageResponseSchema.parse(response.data),
+      |                                       ^
+  327 |       config
+  328 |     );
+  329 |     return { {
+  digest: '2188652152'
+}
+ GET / 500 in 131ms (next.js: 55ms, proxy.ts: 10ms, application-code: 66ms)
+⨯ Error [ZodError]: [
+  {
+    "expected": "record",
+    "code": "invalid_type",
+    "path": [
+      "site",
+      "regions"
+    ],
+    "message": "Invalid input: expected record, received undefined"
+  }
+]
+    at Object.resolvePage (../../packages/photon-foundation/photon-nextjs/dist/chunk-PCQYUTDS.js:326:39)
+    at async resolvePhotonPublicRoutePageContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:821:24)
+    at async Module.generateMetadata (../../packages/photon-foundation/photon-nextjs/dist/server.js:1347:48)
+  324 |     );
+  325 |     const parsed = normalizeCollaborationEndpoint(
+> 326 |       resolvePhotonPageResponseSchema.parse(response.data),
+      |                                       ^
+  327 |       config
+  328 |     );
+  329 |     return { {
+  digest: '4069496656'
+}
+⨯ Error [ZodError]: [
+  {
+    "expected": "record",
+    "code": "invalid_type",
+    "path": [
+      "site",
+      "regions"
+    ],
+    "message": "Invalid input: expected record, received undefined"
+  }
+]
+    at Object.resolvePage (../../packages/photon-foundation/photon-nextjs/dist/chunk-PCQYUTDS.js:326:39)
+    at async resolvePhotonPublicRoutePageContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:821:24)
+    at async resolvePhotonPublicRouteRenderContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:855:36)
+    at async (../../packages/photon-foundation/photon-nextjs/dist/server.js:1300:30)
+    at async render (../../packages/photon-foundation/photon-nextjs/dist/server.js:1385:25)
+  324 |     );
+  325 |     const parsed = normalizeCollaborationEndpoint(
+> 326 |       resolvePhotonPageResponseSchema.parse(response.data),
+      |                                       ^
+  327 |       config
+  328 |     );
+  329 |     return { {
+  digest: '2188652152'
+}
+ GET / 500 in 84ms (next.js: 17ms, proxy.ts: 2ms, application-code: 65ms)
+⨯ Error [ZodError]: [
+  {
+    "expected": "record",
+    "code": "invalid_type",
+    "path": [
+      "site",
+      "regions"
+    ],
+    "message": "Invalid input: expected record, received undefined"
+  }
+]
+    at Object.resolvePage (../../packages/photon-foundation/photon-nextjs/dist/chunk-PCQYUTDS.js:326:39)
+    at async resolvePhotonPublicRoutePageContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:821:24)
+    at async Module.generateMetadata (../../packages/photon-foundation/photon-nextjs/dist/server.js:1347:48)
+  324 |     );
+  325 |     const parsed = normalizeCollaborationEndpoint(
+> 326 |       resolvePhotonPageResponseSchema.parse(response.data),
+      |                                       ^
+  327 |       config
+  328 |     );
+  329 |     return { {
+  digest: '4069496656'
+}
+⨯ Error [ZodError]: [
+  {
+    "expected": "record",
+    "code": "invalid_type",
+    "path": [
+      "site",
+      "regions"
+    ],
+    "message": "Invalid input: expected record, received undefined"
+  }
+]
+    at Object.resolvePage (../../packages/photon-foundation/photon-nextjs/dist/chunk-PCQYUTDS.js:326:39)
+    at async resolvePhotonPublicRoutePageContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:821:24)
+    at async resolvePhotonPublicRouteRenderContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:855:36)
+    at async (../../packages/photon-foundation/photon-nextjs/dist/server.js:1300:30)
+    at async render (../../packages/photon-foundation/photon-nextjs/dist/server.js:1385:25)
+  324 |     );
+  325 |     const parsed = normalizeCollaborationEndpoint(
+> 326 |       resolvePhotonPageResponseSchema.parse(response.data),
+      |                                       ^
+  327 |       config
+  328 |     );
+  329 |     return { {
+  digest: '2188652152'
+}
+ GET / 500 in 113ms (next.js: 17ms, proxy.ts: 2ms, application-code: 94ms)
+⨯ Error [ZodError]: [
+  {
+    "expected": "record",
+    "code": "invalid_type",
+    "path": [
+      "site",
+      "regions"
+    ],
+    "message": "Invalid input: expected record, received undefined"
+  }
+]
+    at Object.resolvePage (../../packages/photon-foundation/photon-nextjs/dist/chunk-PCQYUTDS.js:326:39)
+    at async resolvePhotonPublicRoutePageContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:821:24)
+    at async Module.generateMetadata (../../packages/photon-foundation/photon-nextjs/dist/server.js:1347:48)
+  324 |     );
+  325 |     const parsed = normalizeCollaborationEndpoint(
+> 326 |       resolvePhotonPageResponseSchema.parse(response.data),
+      |                                       ^
+  327 |       config
+  328 |     );
+  329 |     return { {
+  digest: '4069496656'
+}
+⨯ Error [ZodError]: [
+  {
+    "expected": "record",
+    "code": "invalid_type",
+    "path": [
+      "site",
+      "regions"
+    ],
+    "message": "Invalid input: expected record, received undefined"
+  }
+]
+    at Object.resolvePage (../../packages/photon-foundation/photon-nextjs/dist/chunk-PCQYUTDS.js:326:39)
+    at async resolvePhotonPublicRoutePageContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:821:24)
+    at async resolvePhotonPublicRouteRenderContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:855:36)
+    at async (../../packages/photon-foundation/photon-nextjs/dist/server.js:1300:30)
+    at async render (../../packages/photon-foundation/photon-nextjs/dist/server.js:1385:25)
+  324 |     );
+  325 |     const parsed = normalizeCollaborationEndpoint(
+> 326 |       resolvePhotonPageResponseSchema.parse(response.data),
+      |                                       ^
+  327 |       config
+  328 |     );
+  329 |     return { {
+  digest: '2188652152'
+}
+ GET / 500 in 101ms (next.js: 19ms, proxy.ts: 3ms, application-code: 80ms)
+⨯ Error [ZodError]: [
+  {
+    "expected": "record",
+    "code": "invalid_type",
+    "path": [
+      "site",
+      "regions"
+    ],
+    "message": "Invalid input: expected record, received undefined"
+  }
+]
+    at Object.resolvePage (../../packages/photon-foundation/photon-nextjs/dist/chunk-PCQYUTDS.js:326:39)
+    at async resolvePhotonPublicRoutePageContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:821:24)
+    at async Module.generateMetadata (../../packages/photon-foundation/photon-nextjs/dist/server.js:1347:48)
+  324 |     );
+  325 |     const parsed = normalizeCollaborationEndpoint(
+> 326 |       resolvePhotonPageResponseSchema.parse(response.data),
+      |                                       ^
+  327 |       config
+  328 |     );
+  329 |     return { {
+  digest: '4069496656'
+}
+⨯ Error [ZodError]: [
+  {
+    "expected": "record",
+    "code": "invalid_type",
+    "path": [
+      "site",
+      "regions"
+    ],
+    "message": "Invalid input: expected record, received undefined"
+  }
+]
+    at Object.resolvePage (../../packages/photon-foundation/photon-nextjs/dist/chunk-PCQYUTDS.js:326:39)
+    at async resolvePhotonPublicRoutePageContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:821:24)
+    at async resolvePhotonPublicRouteRenderContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:855:36)
+    at async (../../packages/photon-foundation/photon-nextjs/dist/server.js:1300:30)
+    at async render (../../packages/photon-foundation/photon-nextjs/dist/server.js:1385:25)
+  324 |     );
+  325 |     const parsed = normalizeCollaborationEndpoint(
+> 326 |       resolvePhotonPageResponseSchema.parse(response.data),
+      |                                       ^
+  327 |       config
+  328 |     );
+  329 |     return { {
+  digest: '2188652152'
+}
+ GET / 500 in 87ms (next.js: 17ms, proxy.ts: 2ms, application-code: 67ms)
+⨯ Error [ZodError]: [
+  {
+    "expected": "record",
+    "code": "invalid_type",
+    "path": [
+      "site",
+      "regions"
+    ],
+    "message": "Invalid input: expected record, received undefined"
+  }
+]
+    at Object.resolvePage (../../packages/photon-foundation/photon-nextjs/dist/chunk-PCQYUTDS.js:326:39)
+    at async resolvePhotonPublicRoutePageContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:821:24)
+    at async Module.generateMetadata (../../packages/photon-foundation/photon-nextjs/dist/server.js:1347:48)
+  324 |     );
+  325 |     const parsed = normalizeCollaborationEndpoint(
+> 326 |       resolvePhotonPageResponseSchema.parse(response.data),
+      |                                       ^
+  327 |       config
+  328 |     );
+  329 |     return { {
+  digest: '4069496656'
+}
+⨯ Error [ZodError]: [
+  {
+    "expected": "record",
+    "code": "invalid_type",
+    "path": [
+      "site",
+      "regions"
+    ],
+    "message": "Invalid input: expected record, received undefined"
+  }
+]
+    at Object.resolvePage (../../packages/photon-foundation/photon-nextjs/dist/chunk-PCQYUTDS.js:326:39)
+    at async resolvePhotonPublicRoutePageContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:821:24)
+    at async resolvePhotonPublicRouteRenderContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:855:36)
+    at async (../../packages/photon-foundation/photon-nextjs/dist/server.js:1300:30)
+    at async render (../../packages/photon-foundation/photon-nextjs/dist/server.js:1385:25)
+  324 |     );
+  325 |     const parsed = normalizeCollaborationEndpoint(
+> 326 |       resolvePhotonPageResponseSchema.parse(response.data),
+      |                                       ^
+  327 |       config
+  328 |     );
+  329 |     return { {
+  digest: '2188652152'
+}
+ GET / 500 in 87ms (next.js: 18ms, proxy.ts: 2ms, application-code: 67ms)
+⨯ Error [ZodError]: [
+  {
+    "expected": "record",
+    "code": "invalid_type",
+    "path": [
+      "site",
+      "regions"
+    ],
+    "message": "Invalid input: expected record, received undefined"
+  }
+]
+    at Object.resolvePage (../../packages/photon-foundation/photon-nextjs/dist/chunk-PCQYUTDS.js:326:39)
+    at async resolvePhotonPublicRoutePageContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:821:24)
+    at async resolvePhotonPublicRouteRenderContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:855:36)
+    at async (../../packages/photon-foundation/photon-nextjs/dist/server.js:1300:30)
+    at async render (../../packages/photon-foundation/photon-nextjs/dist/server.js:1385:25)
+  324 |     );
+  325 |     const parsed = normalizeCollaborationEndpoint(
+> 326 |       resolvePhotonPageResponseSchema.parse(response.data),
+      |                                       ^
+  327 |       config
+  328 |     );
+  329 |     return { {
+  digest: '2188652152'
+}
+⨯ Error [ZodError]: [
+  {
+    "expected": "record",
+    "code": "invalid_type",
+    "path": [
+      "site",
+      "regions"
+    ],
+    "message": "Invalid input: expected record, received undefined"
+  }
+]
+    at Object.resolvePage (../../packages/photon-foundation/photon-nextjs/dist/chunk-PCQYUTDS.js:326:39)
+    at async resolvePhotonPublicRoutePageContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:821:24)
+    at async Module.generateMetadata (../../packages/photon-foundation/photon-nextjs/dist/server.js:1347:48)
+  324 |     );
+  325 |     const parsed = normalizeCollaborationEndpoint(
+> 326 |       resolvePhotonPageResponseSchema.parse(response.data),
+      |                                       ^
+  327 |       config
+  328 |     );
+  329 |     return { {
+  digest: '4069496656'
+}
+ GET / 500 in 87ms (next.js: 17ms, proxy.ts: 1956µs, application-code: 68ms)
+⨯ Error [ZodError]: [
+  {
+    "expected": "record",
+    "code": "invalid_type",
+    "path": [
+      "site",
+      "regions"
+    ],
+    "message": "Invalid input: expected record, received undefined"
+  }
+]
+    at Object.resolvePage (../../packages/photon-foundation/photon-nextjs/dist/chunk-PCQYUTDS.js:326:39)
+    at async resolvePhotonPublicRoutePageContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:821:24)
+    at async Module.generateMetadata (../../packages/photon-foundation/photon-nextjs/dist/server.js:1347:48)
+  324 |     );
+  325 |     const parsed = normalizeCollaborationEndpoint(
+> 326 |       resolvePhotonPageResponseSchema.parse(response.data),
+      |                                       ^
+  327 |       config
+  328 |     );
+  329 |     return { {
+  digest: '4069496656'
+}
+⨯ Error [ZodError]: [
+  {
+    "expected": "record",
+    "code": "invalid_type",
+    "path": [
+      "site",
+      "regions"
+    ],
+    "message": "Invalid input: expected record, received undefined"
+  }
+]
+    at Object.resolvePage (../../packages/photon-foundation/photon-nextjs/dist/chunk-PCQYUTDS.js:326:39)
+    at async resolvePhotonPublicRoutePageContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:821:24)
+    at async resolvePhotonPublicRouteRenderContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:855:36)
+    at async (../../packages/photon-foundation/photon-nextjs/dist/server.js:1300:30)
+    at async render (../../packages/photon-foundation/photon-nextjs/dist/server.js:1385:25)
+  324 |     );
+  325 |     const parsed = normalizeCollaborationEndpoint(
+> 326 |       resolvePhotonPageResponseSchema.parse(response.data),
+      |                                       ^
+  327 |       config
+  328 |     );
+  329 |     return { {
+  digest: '2188652152'
+}
+ GET / 500 in 108ms (next.js: 18ms, proxy.ts: 2ms, application-code: 88ms)
+⨯ Error [ZodError]: [
+  {
+    "expected": "record",
+    "code": "invalid_type",
+    "path": [
+      "site",
+      "regions"
+    ],
+    "message": "Invalid input: expected record, received undefined"
+  }
+]
+    at Object.resolvePage (../../packages/photon-foundation/photon-nextjs/dist/chunk-PCQYUTDS.js:326:39)
+    at async resolvePhotonPublicRoutePageContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:821:24)
+    at async Module.generateMetadata (../../packages/photon-foundation/photon-nextjs/dist/server.js:1347:48)
+  324 |     );
+  325 |     const parsed = normalizeCollaborationEndpoint(
+> 326 |       resolvePhotonPageResponseSchema.parse(response.data),
+      |                                       ^
+  327 |       config
+  328 |     );
+  329 |     return { {
+  digest: '4069496656'
+}
+⨯ Error [ZodError]: [
+  {
+    "expected": "record",
+    "code": "invalid_type",
+    "path": [
+      "site",
+      "regions"
+    ],
+    "message": "Invalid input: expected record, received undefined"
+  }
+]
+    at Object.resolvePage (../../packages/photon-foundation/photon-nextjs/dist/chunk-PCQYUTDS.js:326:39)
+    at async resolvePhotonPublicRoutePageContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:821:24)
+    at async resolvePhotonPublicRouteRenderContext (../../packages/photon-foundation/photon-nextjs/dist/server.js:855:36)
+    at async (../../packages/photon-foundation/photon-nextjs/dist/server.js:1300:30)
+    at async render (../../packages/photon-foundation/photon-nextjs/dist/server.js:1385:25)
+  324 |     );
+  325 |     const parsed = normalizeCollaborationEndpoint(
+> 326 |       resolvePhotonPageResponseSchema.parse(response.data),
+      |                                       ^
+  327 |       config
+  328 |     );
+  329 |     return { {
+  digest: '2188652152'
+}
+ GET / 500 in 85ms (next.js: 17ms, proxy.ts: 3ms, application-code: 65ms)
+✓ Compiled in 128ms
+[?25h

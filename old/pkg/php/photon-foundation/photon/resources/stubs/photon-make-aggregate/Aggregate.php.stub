@@ -1,0 +1,93 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{ base_namespace }};
+
+use Init\Photon\Sdk\Aggregate;
+use {{ base_namespace }}\Events\{{ aggregate }}Corrected;
+use {{ base_namespace }}\Events\{{ aggregate }}Created;
+use {{ base_namespace }}\Events\{{ aggregate }}Deleted;
+use {{ base_namespace }}\Events\{{ aggregate }}Updated;
+
+final class {{ aggregate }}Aggregate extends Aggregate
+{
+    /**
+     * @var array<int, array<string, mixed>>
+     */
+    private array $timeline = [];
+
+    /**
+     * @var array<string, mixed>
+     */
+    public array $payload = [];
+
+    public ?string $title = null;
+
+    public bool $exists = false;
+
+    public static function reconstitute(iterable $events): self
+    {
+        $aggregate = new self;
+
+        foreach ($events as $event) {
+            $aggregate->apply($event);
+        }
+
+        return $aggregate;
+    }
+
+    protected function apply{{ aggregate }}Created({{ aggregate }}Created $event): void
+    {
+        $this->storeSnapshot($this->version() + 1, $event->payload);
+    }
+
+    protected function apply{{ aggregate }}Updated({{ aggregate }}Updated $event): void
+    {
+        $this->storeSnapshot($this->version() + 1, $event->payload);
+    }
+
+    protected function apply{{ aggregate }}Deleted({{ aggregate }}Deleted $event): void
+    {
+        $this->payload = [];
+        $this->title = null;
+        $this->exists = false;
+    }
+
+    protected function apply{{ aggregate }}Corrected({{ aggregate }}Corrected $event): void
+    {
+        $this->timeline[$event->correctedAggregateVersion] = $event->replacementPayload;
+        $this->payload = $this->latestSnapshot();
+        $this->title = is_string($this->payload['title'] ?? null)
+            ? $this->payload['title']
+            : null;
+        $this->exists = $this->payload !== [];
+    }
+
+    /**
+     * @param  array<string, mixed>  $payload
+     */
+    private function storeSnapshot(int $aggregateVersion, array $payload): void
+    {
+        $this->timeline[$aggregateVersion] = $payload;
+        $this->payload = $payload;
+        $this->title = is_string($payload['title'] ?? null)
+            ? $payload['title']
+            : null;
+        $this->exists = true;
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function latestSnapshot(): array
+    {
+        if ($this->timeline === []) {
+            return [];
+        }
+
+        ksort($this->timeline);
+
+        return $this->timeline[array_key_last($this->timeline)] ?? [];
+    }
+}

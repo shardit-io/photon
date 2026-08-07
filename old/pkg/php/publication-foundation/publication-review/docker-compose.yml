@@ -1,0 +1,4 @@
+services:
+  publication-review:
+    build:
+      context: .

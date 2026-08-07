@@ -1,0 +1,7 @@
+{
+	"project_slug": "parties-listing-review",
+	"name": "init/parties-listing-review",
+	"entry_type": "package",
+	"scope": "package:init/parties-listing-review",
+	"package_name": "init/parties-listing-review"
+}

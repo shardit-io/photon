@@ -1,0 +1,38 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{ base_namespace }}\Events;
+
+use Init\Photon\Sdk\CorrectionEvent;
+use Init\Photon\Sdk\EventMetadata;
+
+final class {{ aggregate }}Corrected extends CorrectionEvent
+{
+    /**
+     * @param  array<string, mixed>  $replacementPayload
+     */
+    public function __construct(
+        public readonly string $aggregateId,
+        public readonly string $correctedEventId,
+        public readonly string $correctedEventType,
+        public readonly int $correctedAggregateVersion,
+        public readonly array $replacementPayload,
+        public readonly string $reason,
+        ?string $eventId = null,
+        ?EventMetadata $metadata = null,
+    ) {
+        parent::__construct($eventId, EventMetadata::fromArray(array_merge(
+            ($metadata ?? new EventMetadata())->toArray(),
+            [
+                'is_correction' => true,
+                'corrects_event_id' => $correctedEventId,
+            ],
+        )));
+    }
+
+    public static function schemaVersion(): int
+    {
+        return 1;
+    }
+}

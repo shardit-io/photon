@@ -1,0 +1,98 @@
+[1;36m[run][0m DNS: photon.ln studio.photon.ln api.photon.ln already resolve — leaving /etc/hosts untouched.
+[1;36m[run][0m --fresh: docker compose down -v (wipes DB/redis/minio volumes).
+[1;33m[run][0m Host port 5432 is busy — using 5433 for Postgres (override with DB_PORT=…).
+[1;36m[run][0m Postgres host port: 5433
+[1;36m[run][0m Starting backing services: postgres redis minio keycloak (waiting for health)…
+ Network photon-dev_default Creating 
+ Network photon-dev_default Created 
+ Volume photon-dev_minio-data Creating 
+ Volume photon-dev_minio-data Created 
+ Volume photon-dev_redis-data Creating 
+ Volume photon-dev_redis-data Created 
+ Volume photon-dev_postgres-data Creating 
+ Volume photon-dev_postgres-data Created 
+ Container photon-dev-redis-1 Creating 
+ Container photon-dev-minio-1 Creating 
+ Container photon-dev-keycloak-1 Creating 
+ Container photon-dev-postgres-1 Creating 
+ Container photon-dev-redis-1 Created 
+ Container photon-dev-keycloak-1 Created 
+ Container photon-dev-postgres-1 Created 
+ Container photon-dev-minio-1 Created 
+ Container photon-dev-keycloak-1 Starting 
+ Container photon-dev-redis-1 Starting 
+ Container photon-dev-postgres-1 Starting 
+ Container photon-dev-minio-1 Starting 
+ Container photon-dev-keycloak-1 Started 
+ Container photon-dev-postgres-1 Started 
+ Container photon-dev-minio-1 Started 
+ Container photon-dev-redis-1 Started 
+ Container photon-dev-keycloak-1 Waiting 
+ Container photon-dev-redis-1 Waiting 
+ Container photon-dev-postgres-1 Waiting 
+ Container photon-dev-minio-1 Waiting 
+ Container photon-dev-postgres-1 Healthy 
+ Container photon-dev-redis-1 Healthy 
+ Container photon-dev-minio-1 Healthy 
+ Container photon-dev-keycloak-1 Healthy 
+[1;36m[run][0m Backing services healthy.
+[1;36m[run][0m Starting backend (profiles=dev,keycloak, tenancy ON, seed=true) — log: /home/user/ws/apps/photon/new/.run-logs/backend.log
+[1;36m[run][0m Waiting for backend liveness at http://localhost:8080/actuator/health/liveness …
+[1;36m[run][0m Backend is UP (liveness).
+[1;36m[run][0m Verifying anonymous resolve for Host: photon.ln …
+[1;33m[run][0m Public resolve for photon.ln did not return 200 yet (check /home/user/ws/apps/photon/new/.run-logs/backend.log).
+[1;36m[run][0m Writing /home/user/ws/apps/photon/new/frontend/apps/web/.env.local
+[1;36m[run][0m Starting frontend (pnpm --filter web dev) — log: /home/user/ws/apps/photon/new/.run-logs/frontend.log
+
+[1;32mPhoton v2 dev is up (prod topology).[0m
+  Public site   : http://photon.ln:3000
+  Studio        : http://studio.photon.ln:3000
+  Backend API   : http://localhost:8080  (public resolve: /api/photon/v1/delivery/pages/resolve?path=/ , Host: photon.ln)
+  Actuator      : http://localhost:8080/actuator/health
+  MinIO console : http://localhost:9001
+  Keycloak      : http://localhost:8081      (only if started with KEYCLOAK=1)
+  Temporal UI   : http://localhost:8233      (only if started with TEMPORAL=1)
+
+  Seeded tenant : "photon"  domain: photon.ln  (home page at route "/")
+  Backend log   : /home/user/ws/apps/photon/new/.run-logs/backend.log
+[1;36m[run][0m Waiting for frontend at http://localhost:3000 …
+[1;36m[run][0m Running REAL-BROWSER checklist (e2e/browser-checklist.mjs)…
+
+[1;36m== 1 · public home renders clean in a real browser (no CORS/console errors, no Unknown-block) ==[0m
+  [1;32mPASS[0m GET / (HTTP 200)
+  [1;32mPASS[0m rendered DOM has zero 'Unknown block:' fallbacks
+  [1;32mPASS[0m zero CORS/cross-origin errors on the public home
+  [1;32mPASS[0m zero uncaught page errors on the public home
+  [1;32mPASS[0m zero console errors on the public home
+  [1;32mPASS[0m zero failed /api requests on the public home
+
+[1;36m== 2 · UI login through the real /login form sets the session (BUG 1 + BUG 2 bite) ==[0m
+  [1;32mPASS[0m the /login form hydrated (client bundle wired the submit handler)
+  [1;32mPASS[0m login set the `token` session cookie
+  [1;32mPASS[0m in-browser /api/auth/v1/me returns the admin (dev-admin@photon.local)
+  [1;32mPASS[0m the `token` cookie is script-readable (the client cookie→Bearer transport precondition)
+  [1;32mPASS[0m zero CORS errors during UI login
+
+[1;36m== 3 · authenticated studio edit → publish is reflected on the public home ==[0m
+  [1;32mPASS[0m authenticated studio builder surface rendered
+  [1;32mPASS[0m authenticated studio draft write accepted from the browser
+  [1;32mPASS[0m studio edit published through the browser (page + release)
+  [1;32mPASS[0m public home reflects the published studio edit (marker in the browser DOM)
+  [1;32mPASS[0m zero CORS errors during the studio write round-trip
+
+[1;36m== 4 · unknown path returns a REAL 404 (BUG 4 soft-404 guard) ==[0m
+  [1;32mPASS[0m GET /does-not-exist-fxf3pl940t → HTTP 404 (not a soft-404)
+
+[1;36m== 5 · seeded default nav is navigable (BUG 3 — no header/footer link hits the not-found page) ==[0m
+  [1;32mPASS[0m seeded nav page /about → HTTP 200
+  [1;32mPASS[0m seeded nav page /services → HTTP 200
+  [1;32mPASS[0m seeded nav page /contacts → HTTP 200
+  [1;32mPASS[0m all 6 internal header/footer nav links resolve to real pages
+
+[1;36m== 6 · same-origin transport (BUG 2 — every browser /api XHR is same-origin, none direct to the backend) ==[0m
+  [1;32mPASS[0m all browser /api XHRs are same-origin (http://photon.ln:3000)
+
+[1;36m========================================[0m
+[1;32mBROWSER CHECKLIST GREEN — 22 checks passed.[0m
+[1;36m[run][0m Browser checklist finished (rc=0). Tearing down backend/frontend (backing services stay up).
+BROWSER-CHECK EXIT=0

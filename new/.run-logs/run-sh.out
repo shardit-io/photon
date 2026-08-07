@@ -1,0 +1,82 @@
+[1;36m[run][0m DNS: photon.ln studio.photon.ln api.photon.ln already resolve — leaving /etc/hosts untouched.
+[1;36m[run][0m --fresh: docker compose down -v (wipes DB/redis/minio volumes).
+ Container photon-dev-createbucket-1 Stopping 
+ Container photon-dev-postgres-1 Stopping 
+ Container photon-dev-redis-1 Stopping 
+ Container photon-dev-createbucket-1 Stopped 
+ Container photon-dev-createbucket-1 Removing 
+ Container photon-dev-postgres-1 Stopped 
+ Container photon-dev-postgres-1 Removing 
+ Container photon-dev-redis-1 Stopped 
+ Container photon-dev-redis-1 Removing 
+ Container photon-dev-createbucket-1 Removed 
+ Container photon-dev-minio-1 Stopping 
+ Container photon-dev-minio-1 Stopped 
+ Container photon-dev-minio-1 Removing 
+ Container photon-dev-redis-1 Removed 
+ Container photon-dev-postgres-1 Removed 
+ Container photon-dev-minio-1 Removed 
+ Volume photon-dev_minio-data Removing 
+ Volume photon-dev_postgres-data Removing 
+ Volume photon-dev_redis-data Removing 
+ Network photon-dev_default Removing 
+ Volume photon-dev_minio-data Removed 
+ Volume photon-dev_postgres-data Removed 
+ Volume photon-dev_redis-data Removed 
+ Network photon-dev_default Removed 
+[1;33m[run][0m Host port 5432 is busy — using 5433 for Postgres (override with DB_PORT=…).
+[1;36m[run][0m Postgres host port: 5433
+[1;36m[run][0m Starting backing services: postgres redis minio keycloak (waiting for health)…
+ Network photon-dev_default Creating 
+ Network photon-dev_default Created 
+ Volume photon-dev_postgres-data Creating 
+ Volume photon-dev_postgres-data Created 
+ Volume photon-dev_minio-data Creating 
+ Volume photon-dev_minio-data Created 
+ Volume photon-dev_redis-data Creating 
+ Volume photon-dev_redis-data Created 
+ Container photon-dev-redis-1 Creating 
+ Container photon-dev-keycloak-1 Creating 
+ Container photon-dev-postgres-1 Creating 
+ Container photon-dev-minio-1 Creating 
+ Container photon-dev-minio-1 Created 
+ Container photon-dev-redis-1 Created 
+ Container photon-dev-postgres-1 Created 
+ Container photon-dev-keycloak-1 Created 
+ Container photon-dev-keycloak-1 Starting 
+ Container photon-dev-postgres-1 Starting 
+ Container photon-dev-minio-1 Starting 
+ Container photon-dev-redis-1 Starting 
+ Container photon-dev-postgres-1 Started 
+ Container photon-dev-redis-1 Started 
+ Container photon-dev-keycloak-1 Started 
+ Container photon-dev-minio-1 Started 
+ Container photon-dev-keycloak-1 Waiting 
+ Container photon-dev-postgres-1 Waiting 
+ Container photon-dev-minio-1 Waiting 
+ Container photon-dev-redis-1 Waiting 
+ Container photon-dev-postgres-1 Healthy 
+ Container photon-dev-redis-1 Healthy 
+ Container photon-dev-minio-1 Healthy 
+ Container photon-dev-keycloak-1 Healthy 
+[1;36m[run][0m Backing services healthy.
+[1;36m[run][0m Starting backend (profiles=dev,keycloak, tenancy ON, seed=true) — log: /home/user/ws/apps/photon/new/.run-logs/backend.log
+[1;36m[run][0m Waiting for backend liveness at http://localhost:8080/actuator/health/liveness …
+[1;36m[run][0m Backend is UP (liveness).
+[1;36m[run][0m Verifying anonymous resolve for Host: photon.ln …
+[1;33m[run][0m Public resolve for photon.ln did not return 200 yet (check /home/user/ws/apps/photon/new/.run-logs/backend.log).
+[1;36m[run][0m Writing /home/user/ws/apps/photon/new/frontend/apps/web/.env.local
+[1;36m[run][0m Starting frontend (pnpm --filter web dev) — log: /home/user/ws/apps/photon/new/.run-logs/frontend.log
+
+[1;32mPhoton v2 dev is up (prod topology).[0m
+  Public site   : http://photon.ln:3000
+  Studio        : http://studio.photon.ln:3000
+  Backend API   : http://localhost:8080  (public resolve: /api/photon/v1/delivery/pages/resolve?path=/ , Host: photon.ln)
+  Actuator      : http://localhost:8080/actuator/health
+  MinIO console : http://localhost:9001
+  Keycloak      : http://localhost:8081      (only if started with KEYCLOAK=1)
+  Temporal UI   : http://localhost:8233      (only if started with TEMPORAL=1)
+
+  Seeded tenant : "photon"  domain: photon.ln  (home page at route "/")
+  Backend log   : /home/user/ws/apps/photon/new/.run-logs/backend.log
+[1;36m[run][0m --detach: leaving processes running. backend PID=1128157 frontend PID=1129038

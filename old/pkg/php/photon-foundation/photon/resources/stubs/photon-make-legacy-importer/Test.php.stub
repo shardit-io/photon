@@ -1,0 +1,23 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{ test_namespace }};
+
+use Init\Photon\VersionedState\Migration\LegacyImporter;
+use Symfony\Component\Console\Command\Command;
+use Tests\TestCase;
+
+final class {{ command_class }}Test extends TestCase
+{
+    public function test_scaffolded_legacy_importer_extends_the_shared_base(): void
+    {
+        $command = new \{{ namespace }}\{{ command_class }};
+
+        self::assertInstanceOf(LegacyImporter::class, $command);
+        self::assertSame('{{ command_signature }}', $command->getName());
+        self::assertTrue($command->getDefinition()->hasOption('json'));
+        self::assertTrue($command->getDefinition()->hasOption('batch'));
+        self::assertSame(Command::SUCCESS, $command::SUCCESS);
+    }
+}

@@ -1,0 +1,28 @@
+{
+	"name": "@init/commerce-profile-templates",
+	"version": "0.1.0",
+	"description": "Ready-to-use commerce profile templates for the package-first photon.",
+	"type": "module",
+	"main": "./src/index.ts",
+	"module": "./src/index.ts",
+	"types": "./src/index.ts",
+	"exports": {
+		".": "./src/index.ts",
+		"./documents": "./src/documents.ts",
+		"./profile-blocks": "./src/profile-blocks/index.ts"
+	},
+	"peerDependencies": {
+		"@init/commerce-photon": "^0.1.0",
+		"@init/photon": "^0.1.0",
+		"@init/photon-base-kit": "^0.1.0"
+	},
+	"devDependencies": {
+		"@init/commerce": "file:../commerce",
+		"@init/commerce-photon": "file:../commerce-photon",
+		"@init/next-data-flow": "file:../../next-data-flow",
+		"@init/photon": "file:../../photon-foundation/photon",
+		"@init/photon-base-kit": "file:../../photon-foundation/photon-base-kit",
+		"@init/ui": "file:../../ui-foundation/ui",
+		"typescript": "^5.9.3"
+	}
+}

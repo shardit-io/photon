@@ -1,0 +1,7 @@
+{
+	"project_slug": "publication-seo",
+	"name": "init/publication-seo",
+	"entry_type": "package",
+	"scope": "package:init/publication-seo",
+	"package_name": "init/publication-seo"
+}

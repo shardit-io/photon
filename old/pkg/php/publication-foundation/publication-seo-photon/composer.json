@@ -1,0 +1,51 @@
+{
+	"name": "init/publication-seo-photon",
+	"version": "dev-main",
+	"description": "Photon SEO bridge for publication templates and records",
+	"type": "library",
+	"license": "MIT",
+	"authors": [
+		{
+			"name": "Init",
+			"email": "dev@init.com"
+		}
+	],
+	"repositories": [
+		{
+			"type": "composer",
+			"url": "https://satis.init.red"
+		}
+	],
+	"require": {
+		"php": "^8.4",
+		"laravel/framework": "^12.0",
+		"init/publication-seo": "^1.0",
+		"init/publication-photon": "^1.0",
+		"init/seo": "^1.0",
+		"init/seo-photon": "^1.0",
+		"init/photon": "^1.0",
+		"spatie/laravel-package-tools": "^1.16"
+	},
+	"autoload": {
+		"psr-4": {
+			"Init\\PublicationSeoPhoton\\": "src/"
+		}
+	},
+	"extra": {
+		"laravel": {
+			"providers": ["Init\\PublicationSeoPhoton\\RootServiceProvider"]
+		},
+		"merge-plugin": {
+			"include": ["composer.local.json"],
+			"recurse": true,
+			"replace": true,
+			"ignore-duplicates": false,
+			"merge-dev": true,
+			"merge-extra": false,
+			"merge-extra-deep": false,
+			"merge-scripts": false
+		}
+	},
+	"minimum-stability": "stable",
+	"prefer-stable": true
+}

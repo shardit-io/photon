@@ -1,0 +1,31 @@
+services:
+  app:
+    image: php-pkg-docker:latest
+    working_dir: /workspace/rx/pkg/php/taxonomy-foundation/taxonomy-vector-indexing
+    depends_on:
+      - postgres
+    environment:
+      DB_CONNECTION: pgsql
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_DATABASE: taxonomy_vector_indexing_test
+      DB_USERNAME: taxonomy
+      DB_PASSWORD: taxonomy
+    volumes:
+      - ${HOME}/workspace/rx/pkg/php:/workspace/rx/pkg/php
+      - ${HOME}/.config/composer/auth.json:/home/laravel/.composer/auth.json:ro
+      - ${HOME}/.config/composer/auth.json:/config/composer/auth.json:ro
+
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: taxonomy_vector_indexing_test
+      POSTGRES_USER: taxonomy
+      POSTGRES_PASSWORD: taxonomy
+    ports:
+      - "54339:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:

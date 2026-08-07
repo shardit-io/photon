@@ -1,0 +1,7 @@
+{
+	"project_slug": "publication-seo-photon",
+	"name": "init/publication-seo-photon",
+	"entry_type": "package",
+	"scope": "package:init/publication-seo-photon",
+	"package_name": "init/publication-seo-photon"
+}

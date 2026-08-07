@@ -1,0 +1,7 @@
+{
+	"project_slug": "taxonomy-seo",
+	"name": "init/taxonomy-seo",
+	"entry_type": "package",
+	"scope": "package:init/taxonomy-seo",
+	"package_name": "init/taxonomy-seo"
+}

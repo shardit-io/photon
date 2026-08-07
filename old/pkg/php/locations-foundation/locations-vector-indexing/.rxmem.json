@@ -1,0 +1,7 @@
+{
+	"project_slug": "locations-vector-indexing",
+	"name": "init/locations-vector-indexing",
+	"entry_type": "package",
+	"scope": "package:init/locations-vector-indexing",
+	"package_name": "init/locations-vector-indexing"
+}

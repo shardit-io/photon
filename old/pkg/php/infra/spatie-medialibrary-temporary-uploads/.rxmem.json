@@ -1,0 +1,7 @@
+{
+	"project_slug": "spatie-medialibrary-temporary-uploads",
+	"name": "init/spatie-medialibrary-temporary-uploads",
+	"entry_type": "package",
+	"scope": "package:init/spatie-medialibrary-temporary-uploads",
+	"package_name": "init/spatie-medialibrary-temporary-uploads"
+}

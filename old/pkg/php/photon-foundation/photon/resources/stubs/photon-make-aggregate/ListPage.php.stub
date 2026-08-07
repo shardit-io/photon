@@ -1,0 +1,22 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{ base_namespace }}\Filament\Pages;
+
+use Filament\Actions\CreateAction;
+use Filament\Resources\Pages\ListRecords;
+use {{ base_namespace }}\Filament\{{ aggregate }}Resource;
+
+final class List{{ plural_aggregate }} extends ListRecords
+{
+    protected static string $resource = {{ aggregate }}Resource::class;
+
+    protected function getHeaderActions(): array
+    {
+        return [
+            CreateAction::make()
+                ->visible(fn (): bool => static::getResource()::canCreate()),
+        ];
+    }
+}

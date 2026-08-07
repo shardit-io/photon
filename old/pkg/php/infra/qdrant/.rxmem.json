@@ -1,0 +1,7 @@
+{
+	"project_slug": "qdrant",
+	"name": "init/qdrant",
+	"entry_type": "package",
+	"scope": "package:init/qdrant",
+	"package_name": "init/qdrant"
+}

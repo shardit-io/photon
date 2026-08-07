@@ -1,0 +1,7 @@
+{
+	"project_slug": "feature-manager",
+	"name": "init/core-feature-manager",
+	"entry_type": "package",
+	"scope": "package:init/core-feature-manager",
+	"package_name": "init/core-feature-manager"
+}

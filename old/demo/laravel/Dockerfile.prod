@@ -1,0 +1,57 @@
+# syntax=docker/dockerfile:1.6
+
+FROM dunglas/frankenphp:php8.4 AS base
+
+COPY --from=mlocati/php-extension-installer /usr/bin/install-php-extensions /usr/local/bin/
+
+RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
+RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash -
+
+RUN sed -i 's/deb.debian.org/ftp.de.debian.org/g' /etc/apt/sources.list.d/debian.sources
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git unzip nodejs procps postgresql-client cron \
+    libpq-dev libzip-dev libicu-dev sudo curl \
+    && install-php-extensions \
+    # opentelemetry \
+    # grpc \
+    pdo_pgsql \
+    intl \
+    bcmath \
+    pcntl \
+    zip \
+    exif \
+    redis \
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
+
+RUN [ -f /usr/local/bin/frankenphp ] || ln -s /usr/bin/frankenphp /usr/local/bin/frankenphp
+
+WORKDIR /var/www
+RUN mkdir -p /data /config && chown -R www-data:www-data /data /config /var/www
+COPY --chown=www-data:www-data . .
+RUN rm -f /var/www/composer.local.json
+RUN rm -f /var/www/bootstrap/cache/*.php
+RUN mkdir -p \
+    /var/www/storage/app/private \
+    /var/www/storage/app/public \
+    /var/www/storage/framework/cache/data \
+    /var/www/storage/framework/sessions \
+    /var/www/storage/framework/testing \
+    /var/www/storage/framework/views \
+    /var/www/storage/logs \
+    /var/www/bootstrap/cache \
+    && chown -R www-data:www-data /var/www/storage /var/www/bootstrap/cache
+
+RUN chmod +x /var/www/.docker/prod/*.sh
+
+USER www-data
+
+RUN --mount=type=secret,id=composer_auth,uid=33,gid=33 \
+    export COMPOSER_AUTH=$(cat /run/secrets/composer_auth) && \
+    export OTEL_PHP_AUTOLOAD_ENABLED=false && \
+    export OTEL_SDK_DISABLED=true && \
+    composer install --no-interaction --prefer-dist --no-scripts && \
+    php artisan package:discover --ansi
+
+RUN npm install && npm run build && rm -rf node_modules
+# ENTRYPOINT ["php", "artisan", "octane:frankenphp"]
+CMD []

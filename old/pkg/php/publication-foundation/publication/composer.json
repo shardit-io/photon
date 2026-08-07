@@ -1,0 +1,98 @@
+{
+	"name": "init/publication",
+	"description": "Config-driven publications foundation package",
+	"type": "library",
+	"license": "MIT",
+	"authors": [
+		{
+			"name": "Init",
+			"email": "dev@init.com"
+		}
+	],
+	"repositories": [
+		{
+			"type": "path",
+			"url": "../../photon-foundation/photon",
+			"options": {
+				"symlink": true
+			}
+		},
+		{
+			"type": "path",
+			"url": "../../taxonomy-foundation/taxonomy",
+			"options": {
+				"symlink": true
+			}
+		},
+		{
+			"type": "path",
+			"url": "../../settings-foundation/settings",
+			"options": {
+				"symlink": true
+			}
+		},
+		{
+			"type": "composer",
+			"url": "https://satis.init.red"
+		}
+	],
+	"require": {
+		"php": "^8.4",
+		"laravel/framework": "^12.0",
+		"spatie/laravel-package-tools": "^1.16",
+		"astrotomic/laravel-translatable": "^11.16",
+		"init/photon": "^1 || dev-main",
+		"init/settings": "^1 || dev-main",
+		"init/core-database": "^1",
+		"init/core-filament": "^1",
+		"init/core-feature-manager": "^1",
+		"init/core-support": "0.*",
+		"init/comment": "^1",
+		"init/reaction": "^1",
+		"init/spatie-medialibrary": "^1",
+		"init/view": "^1",
+		"init/taxonomy": "^2 || dev-main",
+		"codewithdennis/filament-select-tree": "4.x",
+		"spatie/laravel-sluggable": "^3.7"
+	},
+	"autoload": {
+		"psr-4": {
+			"Init\\Publication\\": "src/",
+			"Init\\Publication\\Database\\Seeders\\": "database/seeders/"
+		}
+	},
+	"extra": {
+		"laravel": {
+			"providers": ["Init\\Publication\\RootServiceProvider"]
+		},
+		"merge-plugin": {
+			"include": ["composer.local.json"],
+			"recurse": true,
+			"replace": true,
+			"ignore-duplicates": false,
+			"merge-dev": true,
+			"merge-extra": false,
+			"merge-extra-deep": false,
+			"merge-scripts": false
+		}
+	},
+	"minimum-stability": "stable",
+	"prefer-stable": true,
+	"config": {
+		"allow-plugins": {
+			"php-http/discovery": true,
+			"tbachert/spi": true,
+			"pestphp/pest-plugin": true
+		}
+	},
+	"autoload-dev": {
+		"psr-4": {
+			"Tests\\": "tests/"
+		}
+	},
+	"require-dev": {
+		"orchestra/testbench": "^10.0",
+		"pestphp/pest": "^4.2",
+		"pestphp/pest-plugin-laravel": "^4.0"
+	}
+}

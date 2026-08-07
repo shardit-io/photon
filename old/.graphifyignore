@@ -1,0 +1,35 @@
+# graphify scan excludes — keep the corpus to first-party source.
+#
+# graphify only reads ignore files from the VCS root down to the scan root
+# (ancestors), NOT the nested demo/laravel/.gitignore & tests/laravel/.gitignore
+# that already exclude /vendor. Without this file graphify pulls in ~33k
+# Composer PHP files under vendor/ plus ~10k compiled JS assets under public/js/.
+#
+# NOTE on patterns: a pattern with an internal slash is anchored to THIS dir
+# (repo root), so nested dirs need a `**/` prefix. Bare-name patterns like
+# `vendor/` match at any depth.
+#
+# dist, build, out, .next, coverage, storybook-static, __snapshots__ are skipped
+# by graphify's built-in _SKIP_DIRS. node_modules is too, but we list it
+# explicitly below as belt-and-suspenders so it can never leak in.
+
+# Dependencies — never first-party code
+node_modules/
+.pnpm-store/
+vendor/
+
+# Laravel published / compiled front-end assets (generated, not source)
+**/public/build/
+**/public/js/
+**/public/css/
+**/public/vendor/
+**/public/hot
+
+# Laravel runtime / cache artifacts
+storage/
+**/bootstrap/cache/
+.phpunit.cache/
+
+# misc generated
+*.min.js
+*.map

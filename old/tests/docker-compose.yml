@@ -1,0 +1,125 @@
+name: photon-tests
+
+include:
+  - ./nextjs/compose.dev.yml
+  - ./laravel/compose.dev.yml
+
+services:
+  laravel:
+    environment:
+      APP_KEY: base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+      APP_URL: http://laravel:8000
+      E2E_ENABLE_TEST_ENDPOINTS: "true"
+      E2E_TEST_ENDPOINT_TOKEN: ${E2E_TEST_ENDPOINT_TOKEN:?E2E_TEST_ENDPOINT_TOKEN is required}
+      E2E_ALLOW_DATABASE_RESET: ${E2E_ALLOW_DATABASE_RESET:-false}
+    command: >
+      sh -lc "cd /var/www &&
+              case \"$$E2E_TEST_ENDPOINT_TOKEN\" in
+                ''|change-me|*change-me*) echo 'E2E_TEST_ENDPOINT_TOKEN must be generated per run before starting the test stack.' >&2; exit 64;;
+              esac &&
+              if [ \"$$E2E_ALLOW_DATABASE_RESET\" != 'true' ]; then
+                echo 'E2E_ALLOW_DATABASE_RESET=true is required for the destructive E2E reset endpoint.' >&2; exit 64;
+              fi &&
+              if grep -q '^APP_KEY=' .env; then
+                sed -i 's|^APP_KEY=.*|APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=|' .env;
+              else
+                echo '' >> .env && echo 'APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=' >> .env;
+              fi &&
+              if grep -q '^DB_HOST=' .env; then
+                sed -i \"s|^DB_HOST=.*|DB_HOST=$$DB_HOST|\" .env;
+              else
+                echo '' >> .env && echo \"DB_HOST=$$DB_HOST\" >> .env;
+              fi &&
+              if grep -q '^DB_DATABASE=' .env; then
+                sed -i \"s|^DB_DATABASE=.*|DB_DATABASE=$$DB_DATABASE|\" .env;
+              else
+                echo '' >> .env && echo \"DB_DATABASE=$$DB_DATABASE\" >> .env;
+              fi &&
+              if grep -q '^E2E_ENABLE_TEST_ENDPOINTS=' .env; then
+                sed -i 's|^E2E_ENABLE_TEST_ENDPOINTS=.*|E2E_ENABLE_TEST_ENDPOINTS=true|' .env;
+              else
+                echo '' >> .env && echo 'E2E_ENABLE_TEST_ENDPOINTS=true' >> .env;
+              fi &&
+              if grep -q '^E2E_ALLOW_DATABASE_RESET=' .env; then
+                sed -i 's|^E2E_ALLOW_DATABASE_RESET=.*|E2E_ALLOW_DATABASE_RESET=true|' .env;
+              else
+                echo '' >> .env && echo 'E2E_ALLOW_DATABASE_RESET=true' >> .env;
+              fi &&
+              if grep -q '^E2E_TEST_ENDPOINT_TOKEN=' .env; then
+                sed -i \"s|^E2E_TEST_ENDPOINT_TOKEN=.*|E2E_TEST_ENDPOINT_TOKEN=$$E2E_TEST_ENDPOINT_TOKEN|\" .env;
+              else
+                echo '' >> .env && echo \"E2E_TEST_ENDPOINT_TOKEN=$$E2E_TEST_ENDPOINT_TOKEN\" >> .env;
+              fi &&
+              php artisan optimize:clear --ansi &&
+              if [ ! -f vendor/autoload.php ] || [ ! -f vendor/init/commerce-cart/src/RootServiceProvider.php ] || [ ! -f vendor/init/auth/src/RootServiceProvider.php ]; then
+                composer install --no-interaction --prefer-dist --no-progress --no-ansi;
+              fi &&
+              until pg_isready -h postgres -U ${DB_USERNAME:-project_user} -d ${DB_DATABASE:-photon_e2e_db}; do sleep 1; done &&
+              until pg_isready -h postgres_test -U ${TEST_DB_USERNAME:-project_user} -d ${TEST_DB_DATABASE:-laravel_test_db}; do sleep 1; done &&
+              php artisan migrate:fresh --seed --force &&
+              php artisan serve --host=0.0.0.0 --port=8000"
+    healthcheck:
+      disable: false
+      test:
+        [
+          "CMD-SHELL",
+          "curl -fsS 'http://127.0.0.1:8000/api/photon/v1/pages?locale=en' >/dev/null",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  next:
+    environment:
+      NEXT_PUBLIC_API_ENDPOINT: http://laravel:8000/api
+      API_ENDPOINT: http://laravel:8000/api
+      NEXT_PUBLIC_PHOTON_DEMO_ACCESS: "false"
+      HOST: 0.0.0.0
+      PORT: 3000
+    command: >
+      sh -lc "if [ ! -d 'node_modules' ]; then
+                corepack enable pnpm &&
+                pnpm config set store-dir /pnpm-store &&
+                pnpm install --frozen-lockfile;
+              fi;
+              rm -f /workspace/nextjs/.next/dev/lock;
+              cd /workspace/nextjs &&
+              pnpm dev --hostname 0.0.0.0 --port 3000"
+    depends_on:
+      laravel:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "node -e \"fetch('http://127.0.0.1:3000').then((response) => process.exit(response.ok || response.status === 307 || response.status === 308 ? 0 : 1)).catch(() => process.exit(1))\"",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  e2e:
+    build:
+      context: ./nextjs
+      dockerfile: Dockerfile.e2e
+    working_dir: /home/user/ws/apps/photon/tests/nextjs
+    volumes:
+      - .:/home/user/ws/apps/photon/tests
+      - ..:/workspace-root:ro
+      - /home/user/ws/apps/photon/pkg:/home/user/ws/apps/photon/pkg:ro
+    environment:
+      E2E_BASE_URL: http://next:3000
+      API_ENDPOINT: http://laravel:8000/api
+      E2E_STACK_PRESET: e2e-compose
+      # Monorepo root is mounted read-only at /workspace-root (with its .git);
+      # provenance contracts discover the vendored pkg tree there.
+      PACKAGE_SOURCE_ROOT: /workspace-root/pkg
+      E2E_TEST_ENDPOINT_TOKEN: ${E2E_TEST_ENDPOINT_TOKEN:?E2E_TEST_ENDPOINT_TOKEN is required}
+      E2E_ALLOW_DATABASE_RESET: ${E2E_ALLOW_DATABASE_RESET:-false}
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+      CI: "true"
+    depends_on:
+      laravel:
+        condition: service_healthy
+      next:
+        condition: service_healthy

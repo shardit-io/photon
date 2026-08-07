@@ -1,0 +1,7 @@
+{
+	"project_slug": "publication-review",
+	"name": "init/publication-review",
+	"entry_type": "package",
+	"scope": "package:init/publication-review",
+	"package_name": "init/publication-review"
+}

@@ -1,0 +1,7 @@
+{
+	"project_slug": "locations",
+	"name": "init/locations",
+	"entry_type": "package",
+	"scope": "package:init/locations",
+	"package_name": "init/locations"
+}

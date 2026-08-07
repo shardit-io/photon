@@ -1,0 +1,35 @@
+{
+	"name": "@init/publication-photon",
+	"version": "0.1.0",
+	"description": "Publication block kit for the package-first photon.",
+	"type": "module",
+	"main": "./src/index.ts",
+	"module": "./src/index.ts",
+	"types": "./src/index.ts",
+	"exports": {
+		".": "./src/index.ts",
+		"./app": "./src/app.ts",
+		"./public": "./src/public.tsx"
+	},
+	"dependencies": {
+		"clsx": "^2.1.1"
+	},
+	"peerDependencies": {
+		"@init/publication": "^0.1.0",
+		"@init/photon": "^0.1.0",
+		"react": "^19.0.0",
+		"react-dom": "^19.0.0"
+	},
+	"devDependencies": {
+		"@init/publication": "file:../publication",
+		"@init/photon": "file:../../photon-foundation/photon",
+		"@types/react": "^19.2.14",
+		"@types/react-dom": "^19.2.3",
+		"typescript": "^5.9.3"
+	},
+	"photon": {
+		"installableKitExport": "publicationPhotonKit",
+		"publicInstallableKitExport": "publicationPublicPhotonKit",
+		"publicInstallableKitImportPath": "@init/publication-photon/public"
+	}
+}

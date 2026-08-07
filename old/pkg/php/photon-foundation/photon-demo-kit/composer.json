@@ -1,0 +1,46 @@
+{
+	"name": "init/photon-demo-kit",
+	"description": "Demo integration package for init/photon.",
+	"type": "library",
+	"license": "MIT",
+	"authors": [
+		{
+			"name": "Init",
+			"email": "dev@init.com"
+		}
+	],
+	"repositories": [
+		{
+			"type": "composer",
+			"url": "https://satis.init.red"
+		}
+	],
+	"require": {
+		"php": "^8.4",
+		"laravel/framework": "^12.0",
+		"init/photon": "^1.0",
+		"spatie/laravel-package-tools": "^1.16"
+	},
+	"autoload": {
+		"psr-4": {
+			"Init\\Photon\\DemoKit\\": "src/"
+		}
+	},
+	"extra": {
+		"laravel": {
+			"providers": ["Init\\Photon\\DemoKit\\RootServiceProvider"]
+		}
+	},
+	"minimum-stability": "stable",
+	"prefer-stable": true,
+	"autoload-dev": {
+		"psr-4": {
+			"Tests\\": "tests/"
+		}
+	},
+	"require-dev": {
+		"orchestra/testbench": "^10.0",
+		"pestphp/pest": "^4.2",
+		"pestphp/pest-plugin-laravel": "^4.0"
+	}
+}

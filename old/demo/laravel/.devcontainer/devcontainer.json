@@ -1,0 +1,23 @@
+{
+  "name": "Laravel Dev Container",
+  "dockerComposeFile": ["../compose.dev.yml"],
+  "service": "laravel",
+  "workspaceFolder": "/var/www",
+  "remoteUser": "laravel",
+  "shutdownAction": "stopCompose",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "openai.chatgpt-codex",
+        "bmewburn.vscode-intelephense-client",
+        "amiralizadeh9480.laravel-extra-intellisense",
+        "mikestead.dotenv",
+        "editorconfig.editorconfig"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  }
+}

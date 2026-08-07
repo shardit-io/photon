@@ -1,0 +1,27 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('{{ table }}', function (Blueprint $table): void {
+            $table->uuid('id')->primary();
+            $table->json('payload')->nullable();
+            $table->unsignedInteger('current_aggregate_version')->default(0);
+            $table->json('draft_payload')->nullable();
+            $table->unsignedInteger('draft_aggregate_version')->nullable();
+            $table->uuid('draft_base_event_id')->nullable();
+            $table->timestamp('draft_stale_since')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('{{ table }}');
+    }
+};

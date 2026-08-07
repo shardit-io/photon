@@ -1,0 +1,27 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{ base_namespace }}\Filament\Pages;
+
+use Filament\Resources\Pages\EditRecord;
+use Init\Photon\Filament\Concerns\DispatchesEventSourcedMutations;
+use {{ base_namespace }}\Filament\{{ aggregate }}Resource;
+
+final class Edit{{ aggregate }} extends EditRecord
+{
+    use DispatchesEventSourcedMutations;
+
+    protected static string $resource = {{ aggregate }}Resource::class;
+
+    /**
+     * @param  array<string, mixed>  $data
+     * @return array<string, mixed>
+     */
+    protected function mutateFormDataBeforeFill(array $data): array
+    {
+        return [
+            'title' => (string) ($data['title'] ?? $data['payload']['title'] ?? ''),
+        ];
+    }
+}

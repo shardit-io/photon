@@ -1,0 +1,100 @@
+<?php
+
+return [
+    'queue' => env('PUBLICATION_AI_QUEUE'),
+
+    'poll_seconds' => 5,
+
+    'defaults' => [
+        'locale' => env('PUBLICATION_AI_DEFAULT_LOCALE', 'ru'),
+        'temperament' => 'balanced',
+        'tone' => 'Экспертный, ясный, без воды',
+        'brand_voice' => null,
+        'audience' => null,
+        'objective' => null,
+        'target_word_count' => 1600,
+        'desired_section_count' => 6,
+        'include_introduction' => true,
+        'include_conclusion' => true,
+        'call_to_action' => null,
+        'seo_keywords' => [],
+        'constraints' => [],
+        'source_notes' => null,
+        'additional_instructions' => null,
+        'outline_target' => 'openai:gpt-5.4-mini',
+        'section_target' => 'openai:gpt-5.4-mini',
+    ],
+
+    'targets' => [
+        'openai:gpt-5.4' => [
+            'label' => 'OpenAI / GPT-5.4',
+            'provider' => 'openai',
+            'model' => 'gpt-5.4',
+            'currency' => 'USD',
+            'pricing' => [
+                'per' => 1_000_000,
+                'prompt' => 2.50,
+                'completion' => 15.00,
+                'cache_write' => 2.50,
+                'cache_read' => 0.25,
+                'reasoning' => 15.00,
+            ],
+        ],
+        'openai:gpt-5.4-mini' => [
+            'label' => 'OpenAI / GPT-5.4 mini',
+            'provider' => 'openai',
+            'model' => 'gpt-5.4-mini',
+            'currency' => 'USD',
+            'pricing' => [
+                'per' => 1_000_000,
+                'prompt' => 0.75,
+                'completion' => 4.50,
+                'cache_write' => 0.75,
+                'cache_read' => 0.075,
+                'reasoning' => 4.50,
+            ],
+        ],
+        'openai:gpt-5.4-nano' => [
+            'label' => 'OpenAI / GPT-5.4 nano',
+            'provider' => 'openai',
+            'model' => 'gpt-5.4-nano',
+            'currency' => 'USD',
+            'pricing' => [
+                'per' => 1_000_000,
+                'prompt' => 0.20,
+                'completion' => 1.25,
+                'cache_write' => 0.20,
+                'cache_read' => 0.02,
+                'reasoning' => 1.25,
+            ],
+        ],
+        'anthropic:claude-sonnet-4-6' => [
+            'label' => 'Anthropic / Claude Sonnet 4.6',
+            'provider' => 'anthropic',
+            'model' => 'claude-sonnet-4-6',
+            'currency' => 'USD',
+            'pricing' => [
+                'per' => 1_000_000,
+                'prompt' => 3.00,
+                'completion' => 15.00,
+                'cache_write' => 3.75,
+                'cache_read' => 0.30,
+                'reasoning' => 15.00,
+            ],
+        ],
+        'anthropic:claude-haiku-4-5' => [
+            'label' => 'Anthropic / Claude Haiku 4.5',
+            'provider' => 'anthropic',
+            'model' => 'claude-haiku-4-5',
+            'currency' => 'USD',
+            'pricing' => [
+                'per' => 1_000_000,
+                'prompt' => 1.00,
+                'completion' => 5.00,
+                'cache_write' => 1.25,
+                'cache_read' => 0.10,
+                'reasoning' => 5.00,
+            ],
+        ],
+    ],
+];

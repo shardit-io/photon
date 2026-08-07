@@ -1,0 +1,7 @@
+version: '3'
+
+tasks:
+  enter:
+    cmds:
+      - docker compose -f compose.dev.yml up -d
+      - docker compose -f compose.dev.yml exec -u laravel -it laravel bash

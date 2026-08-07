@@ -1,0 +1,43 @@
+{
+	"name": "init/spatie-medialibrary",
+	"description": "Skeleton package",
+	"type": "library",
+	"license": "MIT",
+	"authors": [
+		{
+			"name": "Init",
+			"email": "dev@init.com"
+		}
+	],
+	"repositories": [
+		{
+			"type": "composer",
+			"url": "https://satis.init.red"
+		}
+	],
+	"require": {
+		"php": "^8.4",
+		"spatie/laravel-package-tools": "^1.16",
+		"spatie/laravel-medialibrary": "^11.21",
+		"filament/spatie-laravel-media-library-plugin": "^5.0",
+		"init/core-support": "0.*"
+	},
+	"autoload": {
+		"psr-4": {
+			"Init\\Spatie\\MediaLibrary\\": "src/"
+		}
+	},
+	"extra": {
+		"laravel": {
+			"providers": ["Init\\Spatie\\MediaLibrary\\RootServiceProvider"]
+		}
+	},
+	"minimum-stability": "stable",
+	"prefer-stable": true,
+	"config": {
+		"allow-plugins": {
+			"php-http/discovery": true,
+			"tbachert/spi": true
+		}
+	}
+}

@@ -1,0 +1,8 @@
+services:
+  app:
+    image: php-pkg-docker:latest
+    volumes:
+      - .:/var/www
+      - /usr/local/bin/init:/usr/local/bin/init
+      - ${HOME}/.config/composer/auth.json:/home/laravel/.composer/auth.json:ro
+      - ${HOME}/.config/composer/auth.json:/config/composer/auth.json:ro

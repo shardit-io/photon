@@ -1,0 +1,29 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Feature\VersionedState\Generated\{{ aggregate }};
+
+use Init\Photon\Generated\{{ aggregate }}\{{ aggregate }}Command;
+use Init\Photon\Generated\{{ aggregate }}\Events\{{ aggregate }}Created;
+use Init\Photon\Sdk\Testing\AggregateTestCase;
+
+final class {{ aggregate }}AggregateTest extends AggregateTestCase
+{
+    protected function aggregateType(): string
+    {
+        return '{{ aggregate_type }}';
+    }
+
+    public function test_it_records_the_created_event_through_the_command_bus(): void
+    {
+        $id = '{{ aggregate_type }}-aggregate-test';
+
+        $this->forAggregate($id)
+            ->given([])
+            ->when({{ aggregate }}Command::create($id, ['title' => 'First {{ aggregate }}']))
+            ->then([
+                new {{ aggregate }}Created($id, ['title' => 'First {{ aggregate }}']),
+            ]);
+    }
+}

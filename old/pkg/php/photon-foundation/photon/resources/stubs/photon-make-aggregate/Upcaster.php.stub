@@ -1,0 +1,21 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{ base_namespace }}\Upcasters;
+
+use Init\Photon\VersionedState\Upcaster;
+
+final class {{ aggregate }}CreatedV1ToV2Upcaster implements Upcaster
+{
+    /**
+     * @param  array<string, mixed>  $payload
+     * @return array<string, mixed>
+     */
+    public function upcast(array $payload, int $fromVersion): array
+    {
+        return [
+            'title' => (string) ($payload['title'] ?? ''),
+        ];
+    }
+}

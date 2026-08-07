@@ -1,0 +1,53 @@
+{
+	"name": "@init/photon-marketplaces-kit",
+	"version": "0.1.0",
+	"description": "Marketplace profile templates for the package-first photon (foodtech, dark-store, local commerce).",
+	"type": "module",
+	"main": "./src/index.ts",
+	"module": "./src/index.ts",
+	"types": "./src/index.ts",
+	"files": [
+		"src",
+		"public",
+		"README.md"
+	],
+	"exports": {
+		".": "./src/index.ts",
+		"./app": "./src/app.ts",
+		"./public": "./src/public.tsx",
+		"./module": "./src/module.tsx",
+		"./documents": "./src/documents.ts",
+		"./templates": "./src/templates/index.ts"
+	},
+	"peerDependencies": {
+		"@init/commerce-photon": "^0.1.0",
+		"@init/photon": "^0.1.0",
+		"@init/photon-nextjs": "^0.1.0",
+		"@init/ui": "^0.1.0",
+		"lucide-react": "^0.556.0",
+		"react": "^19.0.0",
+		"react-dom": "^19.0.0"
+	},
+	"devDependencies": {
+		"@init/commerce": "file:../../commerce-foundation/commerce",
+		"@init/commerce-photon": "file:../../commerce-foundation/commerce-photon",
+		"@init/commerce-profile-templates": "file:../../commerce-foundation/commerce-profile-templates",
+		"@init/next-data-flow": "file:../../next-data-flow",
+		"@init/photon": "file:../../photon-foundation/photon",
+		"@init/photon-nextjs": "file:../../photon-foundation/photon-nextjs",
+		"@init/ui": "file:../../ui-foundation/ui",
+		"@types/node": "^20.19.39",
+		"@types/react": "^19.2.14",
+		"@types/react-dom": "^19.2.3",
+		"lucide-react": "^0.556.0",
+		"next": "16.0.8",
+		"react": "^19.0.0",
+		"react-dom": "^19.0.0",
+		"typescript": "^5.9.3"
+	},
+	"photon": {
+		"installableKitExport": "marketplacesPhotonKit",
+		"publicInstallableKitExport": "marketplacesPublicPhotonKit",
+		"publicInstallableKitImportPath": "@init/photon-marketplaces-kit/public"
+	}
+}

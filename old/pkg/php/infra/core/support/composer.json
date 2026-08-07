@@ -1,0 +1,39 @@
+{
+	"name": "init/core-support",
+	"description": "Support utilities for Init Core",
+	"type": "library",
+	"license": "MIT",
+	"repositories": [
+		{
+			"type": "composer",
+			"url": "https://satis.shardit.io"
+		}
+	],
+	"autoload": {
+		"psr-4": {
+			"Init\\Core\\Support\\": "src/"
+		}
+	},
+	"autoload-dev": {
+		"psr-4": {
+			"Tests\\": "tests/"
+		}
+	},
+	"authors": [
+		{
+			"name": "Init Core Team",
+			"email": "dev@init.core"
+		}
+	],
+	"require": {
+		"php": "^8.2",
+		"illuminate/support": "^10.0|^11.0|^12.0"
+	},
+	"extra": {
+		"laravel": {
+			"providers": ["Init\\Core\\Support\\RootServiceProvider"]
+		}
+	},
+	"minimum-stability": "stable",
+	"prefer-stable": true
+}

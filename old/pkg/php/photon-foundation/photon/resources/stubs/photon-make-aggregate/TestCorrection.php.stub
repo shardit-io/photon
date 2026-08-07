@@ -1,0 +1,35 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Feature\VersionedState\Generated\{{ aggregate }};
+
+use Init\Photon\Generated\{{ aggregate }}\{{ aggregate }}Aggregate;
+use Init\Photon\Generated\{{ aggregate }}\Events\{{ aggregate }}Corrected;
+use Init\Photon\Generated\{{ aggregate }}\Events\{{ aggregate }}Created;
+use Init\Photon\Sdk\Testing\CorrectionTestCase;
+
+final class {{ aggregate }}CorrectionTest extends CorrectionTestCase
+{
+    protected function aggregateType(): string
+    {
+        return '{{ aggregate_type }}';
+    }
+
+    public function test_it_applies_the_latest_correction(): void
+    {
+        $id = '{{ aggregate_type }}-correction-test';
+        $created = new {{ aggregate }}Created($id, ['title' => 'Wrnog {{ aggregate }}']);
+
+        $this->givenAggregate({{ aggregate }}Aggregate::class, $id, [$created])
+            ->whenCorrected(new {{ aggregate }}Corrected(
+                aggregateId: $id,
+                correctedEventId: $created->eventId,
+                correctedEventType: $created::class,
+                correctedAggregateVersion: 1,
+                replacementPayload: ['title' => 'Correct {{ aggregate }}'],
+                reason: 'Fix scaffold typo',
+            ))
+            ->thenLatestCorrectionWins(field: 'title', expected: 'Correct {{ aggregate }}');
+    }
+}

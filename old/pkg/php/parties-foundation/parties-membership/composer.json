@@ -1,0 +1,47 @@
+{
+	"name": "init/parties-membership",
+	"description": "Party to auth user membership integration package",
+	"type": "library",
+	"license": "MIT",
+	"authors": [
+		{
+			"name": "Init",
+			"email": "dev@init.com"
+		}
+	],
+	"repositories": [
+		{
+			"type": "composer",
+			"url": "https://satis.init.red"
+		}
+	],
+	"require": {
+		"php": "^8.4",
+		"laravel/framework": "^12.0",
+		"spatie/laravel-package-tools": "^1.16",
+		"init/parties": "^1",
+		"init/core-database": "^1",
+		"init/core-filament": "^1",
+		"init/core-feature-manager": "^1",
+		"init/core-support": "0.*"
+	},
+	"autoload": {
+		"psr-4": {
+			"Init\\Parties\\Membership\\": "src/",
+			"Init\\Parties\\Membership\\Database\\Seeders\\": "database/seeders/"
+		}
+	},
+	"extra": {
+		"laravel": {
+			"providers": ["Init\\Parties\\Membership\\RootServiceProvider"]
+		}
+	},
+	"minimum-stability": "stable",
+	"prefer-stable": true,
+	"config": {
+		"allow-plugins": {
+			"php-http/discovery": true,
+			"tbachert/spi": true
+		}
+	}
+}

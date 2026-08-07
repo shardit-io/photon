@@ -1,0 +1,27 @@
+
+> web@0.1.0 predev /home/user/ws/apps/photon/new/frontend/apps/web
+> node ./scripts/sync-photon-public-assets.mjs
+
+[sync-photon-public-assets] up-to-date (0 file(s) checked)
+
+> web@0.1.0 dev /home/user/ws/apps/photon/new/frontend/apps/web
+> next dev
+
+⚠ Port 3000 is in use by process 1417678, using available port 3001 instead.
+▲ Next.js 16.2.4 (Turbopack)
+- Local:         http://localhost:3001
+- Network:       http://192.168.0.12:3001
+- Environments: .env.local, .env
+✓ Ready in 354ms
+⨯ Another next dev server is already running.
+
+- Local:        http://localhost:3000
+- PID:          1417678
+- Dir:          /home/user/ws/apps/photon/new/frontend/apps/web
+- Log:          .next/dev/logs/next-development.log
+
+Run kill 1417678 to stop it.
+[?25h
+/home/user/ws/apps/photon/new/frontend/apps/web:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  web@0.1.0 dev: `next dev`
+Exit status 1

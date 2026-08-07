@@ -1,0 +1,5 @@
+name: photon-dev
+
+include:
+  - ./nextjs/compose.dev.yml
+  - ./laravel/compose.dev.yml

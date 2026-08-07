@@ -1,0 +1,7 @@
+/old-nextjs-tests/
+/tmp
+/.pnpm-store
+node_modules
+/pkg
+/prompts
+/issues

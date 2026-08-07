@@ -1,0 +1,7 @@
+{
+	"project_slug": "taxonomy",
+	"name": "init/taxonomy",
+	"entry_type": "package",
+	"scope": "package:init/taxonomy",
+	"package_name": "init/taxonomy"
+}

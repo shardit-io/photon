@@ -1,0 +1,206 @@
+name: ${DEV_COMPOSE_NAME}
+
+services:
+  laravel:
+    restart: no
+    build:
+      context: .
+      dockerfile: ./Dockerfile.dev
+      args:
+        UID: "${UID:-1000}"
+        GID: "${GID:-1000}"
+    env_file:
+      - .env
+    environment:
+      - XDG_CONFIG_HOME=/home/laravel/.config
+    ports:
+      - "${APP_HOST_PORT:-8100}:8000"
+      - "${VITE_PORT:-5173}:${VITE_PORT:-5173}"
+    healthcheck:
+      disable: true
+    volumes:
+      - .:/var/www
+      - ${PKG_DIR:-/home/user/ws/apps/photon/pkg/php}:/var/pkg
+      - .vscode-server:/home/laravel/.vscode-server
+      - ${COMPOSER_AUTH:-~/.config/composer/auth.json}:/home/laravel/.composer/auth.json:ro
+    networks:
+      - laravel
+      - default
+    depends_on:
+      postgres:
+        condition: service_healthy
+      postgres_test:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  redis:
+    image: redis:8.4-alpine
+    restart: no
+    command: redis-server --appendonly yes
+    networks:
+      - laravel
+    volumes:
+      - redis_data:/data
+
+  postgres:
+    image: postgis/postgis:16-3.5
+    restart: no
+    environment:
+      - POSTGRES_DB=${DB_DATABASE:-app}
+      - POSTGRES_USER=${DB_USERNAME:-project_user}
+      - POSTGRES_PASSWORD=${DB_PASSWORD:-secret}
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${DB_USERNAME:-project_user} -d ${DB_DATABASE:-app}",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - laravel
+
+  postgres_test:
+    image: postgis/postgis:16-3.5
+    restart: no
+    environment:
+      - POSTGRES_DB=${TEST_DB_DATABASE:-laravel_test_db}
+      - POSTGRES_USER=${TEST_DB_USERNAME:-project_user}
+      - POSTGRES_PASSWORD=${TEST_DB_PASSWORD:-secret}
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${TEST_DB_USERNAME:-project_user} -d ${TEST_DB_DATABASE:-laravel_test_db}",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - postgres_test_data:/var/lib/postgresql/data
+    networks:
+      - laravel
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    restart: no
+    ports:
+      - "${QDRANT_HOST_PORT:-6333}:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+  # Local OTLP collector + UI for Photon VersionedState telemetry.
+  # Gated behind the 'observability' compose profile so default
+  # `docker compose up -d` is unaffected. Bring it up with:
+  #   docker compose --profile observability up -d
+  jaeger:
+    image: jaegertracing/all-in-one:1
+    restart: no
+    profiles: [observability]
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+    ports:
+      - "${JAEGER_UI_PORT:-16686}:16686"   # Jaeger UI
+      - "${OTLP_HTTP_PORT:-4318}:4318"     # OTLP/HTTP receiver
+      - "${OTLP_GRPC_PORT:-4317}:4317"     # OTLP/gRPC receiver
+    networks:
+      - laravel
+
+  # Temporal cluster for Photon saga / process-manager / scheduled flows.
+  # Gated behind the 'temporal' compose profile so default `docker compose up
+  # -d` is unaffected. Bring it up with:
+  #   docker compose --profile temporal up -d
+  # Advanced visibility (search attributes via Elasticsearch) is gated behind
+  # the additional 'advanced-visibility' profile:
+  #   docker compose --profile temporal --profile advanced-visibility up -d
+  temporal-postgres:
+    image: postgres:16-alpine
+    restart: no
+    profiles: [temporal]
+    environment:
+      POSTGRES_USER: temporal
+      POSTGRES_PASSWORD: temporal
+      POSTGRES_DB: temporal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U temporal -d temporal"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - temporal_postgres_data:/var/lib/postgresql/data
+    networks:
+      - laravel
+
+  temporal:
+    image: temporalio/auto-setup:1.25
+    restart: no
+    profiles: [temporal]
+    environment:
+      DB: postgres12
+      DB_PORT: "5432"
+      POSTGRES_USER: temporal
+      POSTGRES_PWD: temporal
+      POSTGRES_SEEDS: temporal-postgres
+      DYNAMIC_CONFIG_FILE_PATH: /etc/temporal/config/dynamicconfig/development-sql.yaml
+    ports:
+      - "${TEMPORAL_GRPC_PORT:-7233}:7233"
+    depends_on:
+      temporal-postgres:
+        condition: service_healthy
+    networks:
+      - laravel
+
+  temporal-ui:
+    image: temporalio/ui:2.32.0
+    restart: no
+    profiles: [temporal]
+    environment:
+      TEMPORAL_ADDRESS: temporal:7233
+      TEMPORAL_CORS_ORIGINS: "http://localhost:3000"
+    ports:
+      - "${TEMPORAL_UI_PORT:-8233}:8080"
+    depends_on:
+      - temporal
+    networks:
+      - laravel
+
+  # Optional Elasticsearch backend for Temporal advanced visibility (search
+  # attributes). NOTE: this profile only provisions the ES container — the
+  # `temporal` server above is started in the default (memo-only) configuration
+  # and is NOT auto-wired to this ES instance, because the wiring requires
+  # mutually-exclusive env (ENABLE_ES=true / ES_SEEDS / ES_PORT / ES_VERSION /
+  # ES_VIS_INDEX) plus a one-time `tctl admin cluster add-search-attributes`
+  # against a running cluster, which we keep as an explicit operator action.
+  # Operators who need real advanced visibility should:
+  #   1. bring this ES container up first (`--profile advanced-visibility`),
+  #   2. recreate the temporal service with the env vars above (typically via
+  #      a private compose override file), then
+  #   3. register correlation_id and command_id as cluster search attributes.
+  # Until step (2) is performed, WorkflowClient::start() will continue to
+  # gracefully degrade to memo-mode and emit a one-time warning.
+  temporal-elasticsearch:
+    image: elasticsearch:7.17.27
+    restart: no
+    profiles: [advanced-visibility]
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - ES_JAVA_OPTS=-Xms256m -Xmx256m
+    ports:
+      - "${TEMPORAL_ES_PORT:-9200}:9200"
+    networks:
+      - laravel
+
+networks:
+  laravel:
+
+volumes:
+  redis_data:
+  postgres_data:
+  postgres_test_data:
+  qdrant_data:
+  temporal_postgres_data:

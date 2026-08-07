@@ -1,0 +1,17 @@
+name: ${DOCKER_NAME}
+services:
+  next-app:
+    build:
+      context: .
+      dockerfile: Dockerfile.prod
+    restart: always
+    ports:
+      - "${EXTERNAL_NEXTJS_PORT:-3000}:3000"
+    env_file:
+      - .env
+    networks:
+      - nextjs
+      - default
+
+networks:
+  nextjs:

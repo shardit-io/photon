@@ -1,0 +1,142 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{ base_namespace }}\Filament;
+
+use Filament\Forms\Components\TextInput;
+use Filament\Schemas\Schema;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
+use Init\Photon\Contracts\PhotonAuthorizer;
+use Init\Photon\Filament\EventSourcedPages;
+use Init\Photon\Filament\EventSourcedResource;
+use Init\Photon\Sdk\Command;
+use {{ base_namespace }}\{{ aggregate }}Command;
+use {{ base_namespace }}\{{ aggregate }}Projection;
+use {{ base_namespace }}\Filament\Pages\Create{{ aggregate }};
+use {{ base_namespace }}\Filament\Pages\Edit{{ aggregate }};
+use {{ base_namespace }}\Filament\Pages\List{{ plural_aggregate }};
+
+final class {{ aggregate }}Resource extends EventSourcedResource
+{
+    protected static ?string $model = {{ aggregate }}Projection::class;
+
+    public static function getModel(): string
+    {
+        return {{ aggregate }}Projection::class;
+    }
+
+    public static function form(Schema $schema): Schema
+    {
+        return $schema->components([
+            TextInput::make('title')
+                ->required()
+                ->maxLength(255),
+        ]);
+    }
+
+    public static function table(Table $table): Table
+    {
+        return $table->columns([
+            TextColumn::make('title')
+                ->label('Title')
+                ->searchable(),
+            TextColumn::make('current_aggregate_version')
+                ->label('Version'),
+        ]);
+    }
+
+    public static function getEloquentQuery(): Builder
+    {
+        $query = parent::getEloquentQuery();
+
+        if (! static::canViewAny()) {
+            return $query->whereRaw('1 = 0');
+        }
+
+        return $query;
+    }
+
+    public static function eventSourcedPages(): EventSourcedPages
+    {
+        return EventSourcedPages::record(
+            list: List{{ plural_aggregate }}::class,
+            create: Create{{ aggregate }}::class,
+            edit: Edit{{ aggregate }}::class,
+        );
+    }
+
+    public static function commandForCreate(array $data, string $newId): Command
+    {
+        return {{ aggregate }}Command::create($newId, static::payloadFromData($data));
+    }
+
+    public static function commandForUpdate(Model $record, array $data): Command
+    {
+        return {{ aggregate }}Command::update(
+            (string) $record->getKey(),
+            static::payloadFromData($data),
+            (int) ($data['expected_aggregate_version'] ?? $record->current_aggregate_version ?? $record->version ?? 0),
+        );
+    }
+
+    public static function commandForDelete(Model $record): Command
+    {
+        return {{ aggregate }}Command::delete(
+            (string) $record->getKey(),
+            (int) ($record->current_aggregate_version ?? $record->version ?? 0),
+        );
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     * @return array<string, mixed>
+     */
+    private static function payloadFromData(array $data): array
+    {
+        return [
+            'title' => (string) ($data['title'] ?? ''),
+        ];
+    }
+
+    public static function canViewAny(): bool
+    {
+        return static::canManageAggregate();
+    }
+
+    public static function canCreate(): bool
+    {
+        return static::canManageAggregate();
+    }
+
+    public static function canEdit(Model $record): bool
+    {
+        return static::canManageAggregate();
+    }
+
+    public static function canView(Model $record): bool
+    {
+        return static::canManageAggregate();
+    }
+
+    public static function canDelete(Model $record): bool
+    {
+        return static::canManageAggregate();
+    }
+
+    public static function shouldRegisterNavigation(): bool
+    {
+        return static::canViewAny();
+    }
+
+    private static function canManageAggregate(): bool
+    {
+        /** @var PhotonAuthorizer $authorizer */
+        $authorizer = app(PhotonAuthorizer::class);
+
+        return $authorizer->canManage(app('request'), '{{ aggregate_type }}');
+    }
+}

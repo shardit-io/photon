@@ -1,0 +1,16 @@
+{
+  "$comment": "Skill gates. Each entry configures .claude/hooks/skill-gate.py — adding a gate is a config entry, never a new script. A gate stays silent once the transcript proves its skill was invoked. NOTE the key is `skillId`, not `skill`: the detector looks for the Skill tool's own `\"skill\": \"<name>\"` payload, so a config key named `skill` would silence every gate the moment anyone read this file. `triggerPattern` (optional) restricts firing to tool payloads that match; omit it to fire on every matched tool call. Message text must likewise never contain that payload shape.",
+
+  "engineering-rules": {
+    "skillId": "engineering-rules",
+    "message": "MANDATORY — this project has a binding engineering contract that you have not loaded yet. Before you design, write, edit, or review any code here, invoke the `engineering-rules` skill (Skill tool) and follow it: 9-step pipeline, production-grade-by-default, no mocks or hardcoded stand-ins in real code paths, IoC/extension boundaries, fresh-context review, and live proof before you stop. Summarising these rules from memory does not work — load the skill. This applies to subagents too: include the same instruction in the prompt of every subagent you ask to design, implement, review, or test."
+  },
+
+  "flow-grounding": {
+    "skillId": "flow-grounding",
+    "triggerSubagentTypes": ["Explore", "Plan", "flow-mapper", "max-architect"],
+    "triggerFields": ["prompt", "description", "script", "scriptPath", "args"],
+    "triggerPattern": "(?i)(how (does|do|is|are) [^.?!]{0,60}(work|handled|wired|implemented|resolved|generated|built|created|provisioned)|where (is|are|does) [^.?!]{0,60}(implemented|handled|defined|generated|built|created|live|lives|happen|registered|come from)|find [^.?!]{0,50}(flow|pipeline|chain|implementation|entry ?point)|map (out|the) [^.?!]*(flow|pipeline|chain|architecture|subsystem)|trace (the )?[a-z_.-]* ?(flow|call|request|chain|path|pipeline)|explore (the )?(code|codebase|flow|module|architecture|subsystem)|investigate (how|the [^.?!]*(flow|pipeline|architecture))|understand how|figure out how|end.to.end (flow|chain|path)|как (работает|устроен|устроена|устроено|реализован|происходит)|где (находится|лежит|живёт|живет|реализован)|разберись|исследуй|выясни как|найди (flow|где|как|реализацию|метод|класс|точку входа))",
+    "message": "STOP — before spending tokens re-deriving how something works, read doc/flows/INDEX.md. It is the registry of flows that past sessions ALREADY had to work out from raw code (one cost 190k tokens and was thrown away). If your flow is `mapped`, read its doc and verify it with `bash doc/traceability/check-flow-docs.sh <id>` instead of exploring. If it is `stub` or missing, writing the doc is part of this task, not extra credit: spawn `Agent(subagent_type: \"flow-mapper\")`, which returns a filled doc/flows/_TEMPLATE.md with verified anchors — the same tokens, but a durable artifact instead of prose you will discard. Load the `flow-grounding` skill for the full protocol, and pass this instruction to the subagent too."
+  }
+}

@@ -8,7 +8,7 @@ This repo is a **stand** for the Photon framework, not the framework itself. Two
 
 - [demo/](demo/) — the live user-facing stand (Next on `:3100`, Laravel on `:8100`). This is where the user sees changes in the browser.
 - [tests/](tests/) — the test harness mirror (contracts, state, Storybook, real-stack Playwright). Has its own [README](tests/README.md).
-- [pkg/](pkg/) — the shared package workspace, **vendored in-repo** as part of this monorepo (one git tree; no nested `.git`). [demo/pkg/](demo/pkg/) and [tests/pkg/](tests/pkg/) are symlinks into it (`→ /home/user/ws/apps/photon/pkg`). All `@init/*` deps are `file:../pkg/...` references that resolve through those symlinks. (Historically `pkg` was a symlink to an external `~/rx/pkg`; it is now copied in and tracked here.)
+- [pkg/](pkg/) — the shared package workspace, **vendored in-repo** under `old/pkg/` (one git tree; no nested `.git`). [demo/pkg/](demo/pkg/) and [tests/pkg/](tests/pkg/) are symlinks into it (`→ old/pkg`). All `@init/*` deps are `file:../pkg/...` references that resolve through those symlinks. (Historically `pkg` was a symlink to an external `~/rx/pkg`; it is now vendored and tracked here.)
 
 Foundation packages used by both apps:
 - `pkg/npm/photon-foundation/{photon,photon-nextjs,photon-base-kit}` — Photon runtime, Next adapter, base kit

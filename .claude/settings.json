@@ -1,0 +1,35 @@
+{
+  "$comment": "Skill gates. `${CLAUDE_PROJECT_DIR}` resolves to the project root, so no absolute path is baked in and this file is portable as-is. Every hook here ALWAYS exits 0 — a reminder must never block a tool call.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR}/.claude/hooks/skill-gate.py\" engineering-rules SessionStart"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit|Agent|Workflow",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR}/.claude/hooks/skill-gate.py\" engineering-rules PreToolUse"
+          }
+        ]
+      },
+      {
+        "matcher": "Agent|Workflow|Task",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR}/.claude/hooks/skill-gate.py\" flow-grounding PreToolUse"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -11,8 +11,8 @@
 # What it does:
 #   1. ensures photon.ln (+ studio./api. subdomains) resolve to 127.0.0.1
 #      (/etc/hosts by default; dnsmasq wildcard with --wildcard);
-#   2. starts the backing services (postgres, redis, minio+createbucket; keycloak
-#      + temporal optional) from kotlin/compose.dev.yml and waits for health;
+#   2. starts the backing services (postgres, redis, minio+createbucket; temporal
+#      optional) from kotlin/compose.dev.yml and waits for health;
 #   3. runs the Spring Boot backend with the `dev` profile (tenancy ON + seed ON),
 #      waits for http://localhost:8080/actuator/health;
 #   4. the backend SEEDS the one tenant on startup (idempotent) — provision DB +
@@ -34,13 +34,13 @@
 #   --check        after the stack is up, run the E2E runtime checklist
 #                  (e2e/runtime-checklist.sh) headlessly, then tear down and exit
 #                  with its status (0 = all flows green). Composes with --fresh /
-#                  KEYCLOAK=1 (KEYCLOAK=1 enables the authenticated write/authz checks).
+#                  backend is up (the local auth endpoint is always available).
 #   --browser-check after the stack is up, run the REAL-BROWSER checklist
 #                  (e2e/browser-checklist.mjs, headless Chromium) — the browser-level
 #                  guard curl/SSR checks cannot give: zero CORS/console errors, UI
 #                  login, a studio edit->publish reflected on the public home, and a
 #                  real 404. Then tear down and exit with its status. Composes with
-#                  --fresh; needs KEYCLOAK=1 for the login + studio-write gates.
+#                  --fresh; the backend login endpoint is always available.
 #   -h, --help     show this help.
 # =============================================================================
 set -euo pipefail
@@ -62,7 +62,6 @@ HOSTS_MARKER_END="# <<< photon.ln dev (run.sh) <<<"
 
 BACKEND_PORT=8080
 FRONTEND_PORT=3000
-KEYCLOAK_PORT=8081
 MINIO_CONSOLE_PORT=9001
 TEMPORAL_UI_PORT=8233
 
@@ -142,22 +141,18 @@ configure_dnsmasq() {
 if $WILDCARD; then configure_dnsmasq; else configure_hosts; fi
 
 # =============================================================================
-# 2) backing services (postgres, redis, minio + createbucket; keycloak/temporal optional)
+# 2) backing services (postgres, redis, minio + createbucket; temporal optional)
 # =============================================================================
 command -v docker >/dev/null 2>&1 || die "docker is required."
 [ -f "$COMPOSE_FILE" ] || die "compose file not found: $COMPOSE_FILE"
 
-# Optional stacks: enable with KEYCLOAK=1 / TEMPORAL=1 in the environment.
+# Optional stacks: enable with TEMPORAL=1 in the environment.
 CORE_SERVICES=(postgres redis minio)
-[ "${KEYCLOAK:-0}" = "1" ] && CORE_SERVICES+=(keycloak)
 [ "${TEMPORAL:-0}" = "1" ] && CORE_SERVICES+=(temporal temporal-ui)
 
-# Spring profiles: always `dev`; KEYCLOAK=1 additively activates the `keycloak` overlay
-# (application-keycloak.yml) so the login facade + resource-server decoder point at the
-# compose Keycloak. Without it neither issuer property is set (facade 503, no JWT decoder),
-# and the app still boots and serves anonymous reads — no forked auth model, only config.
+# Spring profiles: always `dev`. The local identity provider is active by default
+# (photon.auth.local.enabled=true in application-dev.yml); no Keycloak overlay needed.
 SPRING_PROFILES="dev"
-[ "${KEYCLOAK:-0}" = "1" ] && SPRING_PROFILES="dev,keycloak"
 
 if $FRESH; then
   log "--fresh: docker compose down -v (wipes DB/redis/minio volumes)."
@@ -329,7 +324,6 @@ $(printf '\033[1;32m')Photon v2 dev is up (prod topology).$(printf '\033[0m')
   Backend API   : http://localhost:$BACKEND_PORT  (public resolve: /api/photon/v1/delivery/pages/resolve?path=/ , Host: $PRIMARY_DOMAIN)
   Actuator      : http://localhost:$BACKEND_PORT/actuator/health
   MinIO console : http://localhost:$MINIO_CONSOLE_PORT
-  Keycloak      : http://localhost:$KEYCLOAK_PORT      (only if started with KEYCLOAK=1)
   Temporal UI   : http://localhost:$TEMPORAL_UI_PORT      (only if started with TEMPORAL=1)
 
   Seeded tenant : "photon"  domain: $PRIMARY_DOMAIN  (home page at route "/")
@@ -362,9 +356,7 @@ if $CHECK; then
     "API_BASE=http://localhost:$BACKEND_PORT"
     "SITE_HOST=$PRIMARY_DOMAIN"
     "FRONTEND_BASE=http://localhost:$FRONTEND_PORT"
-    "KC_ISSUER=http://localhost:$KEYCLOAK_PORT/realms/photon"
   )
-  [ "${KEYCLOAK:-0}" = "1" ] || CHECK_ENV+=("SKIP_KEYCLOAK=1")
   $NO_FRONTEND && CHECK_ENV+=("SKIP_FRONTEND=1")
   env "${CHECK_ENV[@]}" "$ROOT_DIR/e2e/runtime-checklist.sh"
   CHECK_RC=$?
@@ -408,17 +400,12 @@ if $BROWSER_CHECK; then
       || { warn "npm install for e2e/ failed — see $LOG_DIR/e2e-npm-install.log"; cleanup_browser_check; exit 1; }
   fi
 
-  if [ "${KEYCLOAK:-0}" != "1" ]; then
-    warn "KEYCLOAK unset — the browser login + studio-write gates (2-3) will be SKIPPED. For full coverage: KEYCLOAK=1 ./run.sh --fresh --browser-check"
-  fi
-
   log "Running REAL-BROWSER checklist (e2e/browser-checklist.mjs)…"
   BROWSER_ENV=(
     "SITE_BASE=http://$local_site_host"
     "STUDIO_BASE=http://$local_site_host/photon-admin"
     "ADMIN_USER=dev-admin@photon.local"
     "ADMIN_PASS=admin"
-    "KC=${KEYCLOAK:-0}"
   )
   env "${BROWSER_ENV[@]}" node "$ROOT_DIR/e2e/browser-checklist.mjs"
   BROWSER_RC=$?

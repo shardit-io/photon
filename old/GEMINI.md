@@ -8,7 +8,7 @@ This repository is a **stand** for the Photon framework, not the framework itsel
 
 - [demo/](file:///home/user/ws/apps/photon/demo/) — the live user-facing stand (Next on `:3100`, Laravel on `:8100`). This is where the user sees changes in the browser.
 - [tests/](file:///home/user/ws/apps/photon/tests/) — the test harness mirror (contracts, state, Storybook, real-stack Playwright). Has its own [README](file:///home/user/ws/apps/photon/tests/README.md).
-- [demo/pkg/](file:///home/user/ws/apps/photon/demo/pkg/) and [tests/pkg/](file:///home/user/ws/apps/photon/tests/pkg/) — symlinks to `/home/user/rx/pkg` (the real shared package workspace). All `@init/*` deps are `file:` references into this tree.
+- [demo/pkg/](file:///home/user/ws/apps/photon/demo/pkg/) and [tests/pkg/](file:///home/user/ws/apps/photon/tests/pkg/) — symlinks into the vendored `old/pkg/` workspace. All `@init/*` deps are `file:` references into this tree.
 
 Foundation packages used by both apps:
 - `pkg/npm/photon-foundation/{photon,photon-nextjs,photon-base-kit}` — Photon runtime, Next adapter, base kit
@@ -25,10 +25,10 @@ Before starting non-trivial work, read:
 
 ## Critical Workflow: Package Dist Build & Sync
 
-Source edits to `@init/photon`, `@init/photon-nextjs`, `@init/photon-base-kit`, and other packages under `/home/user/rx/pkg/npm/...` are invisible at runtime until you rebuild their `dist/` and sync them:
+Source edits to `@init/photon`, `@init/photon-nextjs`, `@init/photon-base-kit`, and other packages under `old/pkg/npm/...` are invisible at runtime until you rebuild their `dist/` and sync them:
 
 1. Rebuild the package:
-   Run `pnpm build` inside the package directory under `/home/user/rx/pkg/npm/...`.
+   Run `pnpm build` inside the package directory under `old/pkg/npm/...`.
 2. Sync built dist into both consumer node_modules (hashes change with lockfile):
    Find target paths using:
    ```bash
@@ -88,7 +88,7 @@ pnpm e2e:real:down            # teardown environment
 
 - **TypeScript / TSX**: Use Biome with tab indentation and double quotes. One component per component file. Keep components focused, reusable, and avoid placing them in ad hoc folders.
 - **PHP / Laravel**: Follow Laravel 12 conventions, specify explicit types, write descriptive method names, and format files via `pint --dirty --format agent`.
-- **Framework Boundaries**: Keep `demo/nextjs` and `demo/laravel` thin adapters. Move complex framework/business logic to package directories under `/home/user/rx/pkg/`.
+- **Framework Boundaries**: Keep `demo/nextjs` and `demo/laravel` thin adapters. Move complex framework/business logic to package directories under `old/pkg/`.
 - **Aesthetics**: Follow the "web_application_development" instructions to maintain rounded, soft, and dark-glass visual styles. Do not introduce harsh edges or technical jargon on product surfaces.
 
 ---

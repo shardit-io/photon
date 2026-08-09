@@ -4,10 +4,9 @@
 #
 # Drives every base flow of the running PROD-TOPOLOGY stack headlessly and asserts
 # REAL status codes + response-body content (never a tautology). It does NOT boot
-# anything itself: the stack is brought up by `run.sh` (ideally `KEYCLOAK=1 ./run.sh
-# --fresh`); this script is the scripted checklist that proves the running stack
-# actually renders pages and lets the studio edit — and that the known regressions
-# stay fixed.
+# anything itself: the stack is brought up by `run.sh` (`./run.sh --fresh`); this
+# script is the scripted checklist that proves the running stack actually renders
+# pages and lets the studio edit — and that the known regressions stay fixed.
 #
 # RENDER assertions target the SERVER-RENDERED DOM, never the embedded hydration/RSC
 # payload: the Next SSR checks (§6 public, §7 studio) STRIP every `<script>…</script>`
@@ -20,7 +19,7 @@
 #
 # The tracked regressions:
 #   #1 versioned-state history + preview implemented (200, real read models),
-#   #2 an authenticated admin (Keycloak password grant, tenant+role claims) can WRITE
+#   #2 an authenticated admin (local identity provider, tenant+role claims) can WRITE
 #      through the real deny-by-default HostAuthorizationPolicy while anonymous cannot,
 #   #3 an unknown/unbound Host resolves to a clean 404 (not a 500),
 #   #4 the dev loopback hosts (localhost / 127.0.0.1) resolve to tenant `photon`.
@@ -33,10 +32,7 @@
 #   STUDIO_PATH    studio route path on FRONTEND_BASE (default /photon-admin — the admin
 #                  route; run.sh's dev stack enables NEXT_PUBLIC_PHOTON_DEMO_ACCESS so it
 #                  SSRs the canvas anonymously)
-#   KC_ISSUER      Keycloak realm issuer          (default http://localhost:8081/realms/photon)
-#   KC_CLIENT      direct-grant public client     (default photon-web)
-#   ADMIN_USER / ADMIN_PASS   demo admin creds    (default dev-admin / admin)
-#   SKIP_KEYCLOAK=1  skip the write/authz + studio-read checks (bare boot, no Keycloak)
+#   ADMIN_EMAIL / ADMIN_PASS   demo admin creds    (default dev-admin@photon.local / admin)
 #   SKIP_FRONTEND=1  skip BOTH Next SSR render checks — public §6 + studio §7 (backend-only run)
 #
 # Exit code is the number of FAILED checks (0 = all green), so it composes in CI and
@@ -48,13 +44,8 @@ API_BASE="${API_BASE:-http://localhost:8080}"
 SITE_HOST="${SITE_HOST:-photon.ln}"
 FRONTEND_BASE="${FRONTEND_BASE:-http://localhost:3000}"
 STUDIO_PATH="${STUDIO_PATH:-/photon-admin}"
-KC_ISSUER="${KC_ISSUER:-http://localhost:8081/realms/photon}"
-KC_CLIENT="${KC_CLIENT:-photon-web}"
-ADMIN_USER="${ADMIN_USER:-dev-admin}"
-ADMIN_PASS="${ADMIN_PASS:-admin}"
-# The auth FACADE (/api/auth/v1/login) authenticates by EMAIL (LoginRequest.@Email), unlike the raw
-# Keycloak direct-grant in §8 which uses the KC username. Default to the dev-admin's seeded email.
 ADMIN_EMAIL="${ADMIN_EMAIL:-dev-admin@photon.local}"
+ADMIN_PASS="${ADMIN_PASS:-admin}"
 AGGREGATE_TYPE="content.document"
 
 TMP="$(mktemp -d)"
@@ -359,26 +350,19 @@ if expect_status "SSR GET $STUDIO_PATH (Host: $SITE_HOST)" 200 "$st"; then
 fi
 fi  # SKIP_FRONTEND
 
-if [ "${SKIP_KEYCLOAK:-0}" = "1" ]; then
-  printf '\n%sSKIP_KEYCLOAK=1 — skipping the authenticated write/authz + studio-read checks (§8-§11).%s\n' "$c_dim" "$c_z"
-  printf '%sWARN: §11 (the backend-edit → rendered-DOM round-trip — the ONLY check that ties a backend MUTATION to the browser pixels) is SKIPPED. §1 (canonical envelope) and the §6 backend-200 gate still require a live backend, but for full render-honesty run: KEYCLOAK=1 ./run.sh --fresh --check%s\n' "$c_no" "$c_z"
-else
 # -----------------------------------------------------------------------------
-section "8 · regression #2 · Keycloak password grant mints an admin token"
+section "8 · login endpoint mints an admin token (local identity provider)"
 # -----------------------------------------------------------------------------
-st="$(http POST "$KC_ISSUER/protocol/openid-connect/token" \
-  -H 'Content-Type: application/x-www-form-urlencoded' \
-  --data-urlencode "grant_type=password" \
-  --data-urlencode "client_id=$KC_CLIENT" \
-  --data-urlencode "username=$ADMIN_USER" \
-  --data-urlencode "password=$ADMIN_PASS")"
+st="$(http POST "$API_BASE/api/auth/v1/login" "${H_HOST[@]}" \
+  -H 'Content-Type: application/json' \
+  --data-binary "{\"email\":\"$ADMIN_EMAIL\",\"password\":\"$ADMIN_PASS\"}")"
 TOKEN=""
-if expect_status "direct-grant token for $ADMIN_USER" 200 "$st"; then
-  TOKEN="$(json "d['access_token']")"
+if expect_status "POST /api/auth/v1/login ($ADMIN_EMAIL)" 200 "$st"; then
+  TOKEN="$(json "d['token']")"
   [ -n "$TOKEN" ] && pass "access_token present" || fail "access_token missing from token response"
   tenant="$(jwt_claim "$TOKEN" "c.get('tenant')")"
   [ "$tenant" = "photon" ] && pass "token 'tenant' claim == photon" || fail "token 'tenant' claim is '$tenant', expected photon"
-  roles="$(jwt_claim "$TOKEN" "c.get('realm_access',{}).get('roles',[])")"
+  roles="$(jwt_claim "$TOKEN" "c.get('roles',[])")"
   case "$roles" in *admin*|*editor*) pass "token carries admin/editor role ($roles)";; *) fail "token missing admin/editor role" "roles=$roles";; esac
 fi
 
@@ -388,17 +372,9 @@ section "8b · auth facade lives under the uniform /api base (moved-path regress
 # BUG 1 regression: the auth module was the ONLY controller NOT under /api (it used the odd
 # `/auth/v1` base), so the frontend's single `/api` base hit a NoResourceFoundException 500 on
 # every browser login/register/logout/restore. The fix moved it to `/api/auth/v1` (uniform with
-# every other module). Prove BOTH halves stay fixed: (a) the facade now answers under /api and
-# proxies the Keycloak password grant to a real token, and (b) the OLD `/auth/v1` base is gone
-# (404 — no handler mapped there), so a silent re-introduction of the split base fails here.
-st="$(http POST "$API_BASE/api/auth/v1/login" "${H_HOST[@]}" \
-  -H 'Content-Type: application/json' \
-  --data-binary "{\"email\":\"$ADMIN_EMAIL\",\"password\":\"$ADMIN_PASS\"}")"
-if expect_status "POST /api/auth/v1/login ($ADMIN_EMAIL, moved uniform /api base)" 200 "$st"; then
-  facade_token="$(json "d['token']")"
-  [ -n "$facade_token" ] && pass "login facade returns an access token" \
-    || fail "login facade 200 but no 'token' in the body" "$(head -c 200 "$TMP/body")"
-fi
+# every other module). Prove BOTH halves stay fixed: (a) the facade answers under /api with the
+# local identity provider, and (b) the OLD `/auth/v1` base is gone (404 — no handler mapped there),
+# so a silent re-introduction of the split base fails here.
 st="$(http GET "$API_BASE/auth/v1/login" "${H_HOST[@]}")"
 expect_status "old un-prefixed /auth/v1/login base is gone (no handler ⇒ 404)" 404 "$st"
 
@@ -556,7 +532,6 @@ print(json.dumps({'document':dp,'expectedAggregateVersion':d.get('aggregateVersi
     fail "no document key — skipping the studio write round-trip"
   fi
 fi  # TOKEN
-fi  # SKIP_KEYCLOAK
 
 # -----------------------------------------------------------------------------
 printf '\n%s========================================%s\n' "$c_hd" "$c_z"

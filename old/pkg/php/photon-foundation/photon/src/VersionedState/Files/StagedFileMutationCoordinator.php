@@ -104,6 +104,11 @@ final class StagedFileMutationCoordinator
     {
         foreach ($data as $key => $value) {
             $path = $prefix === '' ? (string) $key : $prefix.'.'.$key;
+
+            if (is_string($value) && !str_starts_with($value, 'photon-blob:')) {
+                continue;
+            }
+
             $decoded = BlobReferenceCodec::tryDecode($value);
 
             if ($decoded instanceof StagedBlobReference) {

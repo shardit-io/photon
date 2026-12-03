@@ -104,10 +104,16 @@ final class StagedFileMutationCoordinator
     {
         foreach ($data as $key => $value) {
             $path = $prefix === '' ? (string) $key : $prefix.'.'.$key;
-            $decoded = BlobReferenceCodec::tryDecode($value);
 
-            if ($decoded instanceof StagedBlobReference) {
-                $uploads[] = new PendingStagedFileUpload($path, $decoded);
+            if (is_string($value)) {
+                if (str_starts_with($value, 'photon-blob:')) {
+                    $decoded = BlobReferenceCodec::tryDecode($value);
+                    if ($decoded instanceof StagedBlobReference) {
+                        $uploads[] = new PendingStagedFileUpload($path, $decoded);
+                    }
+                }
+            } elseif ($value instanceof StagedBlobReference) {
+                $uploads[] = new PendingStagedFileUpload($path, $value);
             } elseif (is_array($value)) {
                 $this->walk($value, $path, $uploads);
             }

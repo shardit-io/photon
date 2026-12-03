@@ -108,7 +108,8 @@ final class BlobReferenceCodec
         // Ownership check to prevent IDOR: if the blob is owned by a specific user,
         // it cannot be used by a guest or a different user.
         $uploadedBy = $payload['uploadedBy'] ?? null;
-        if ($uploadedBy !== null && (string) $uploadedBy !== (string) Auth::id()) {
+        $authId = Auth::id();
+        if ($uploadedBy !== null && ($authId === null || (string) $uploadedBy !== (string) $authId)) {
             return false;
         }
 
